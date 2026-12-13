@@ -219,6 +219,59 @@ this roadmap does not assume that a global theme switcher is required.
 - [ ] Implement monitoring and corrections.
 - [ ] Evaluate the editorial-pipeline repository.
 
+## Cross-cutting Workstream — AI-Assisted Development Optimization
+
+This workstream supports all website phases. Execute its phases in the order below,
+prioritizing input-token optimization before output-token optimization. All activities
+remain pending; this roadmap update records the plan without implementing optimizations.
+
+### Phase 1 — Input Token Optimization
+
+- [ ] Measure baseline OpenCode token consumption.
+- [ ] Optimize `AGENTS.md` and global instructions.
+- [ ] Remove redundant instructions.
+- [ ] Load skills on demand.
+- [ ] Reduce unnecessary MCP tools.
+- [ ] Implement selective file reading.
+- [ ] Evaluate session strategies, compaction, and cache reuse.
+
+### Phase 2 — Output Token Optimization
+
+- [ ] Evaluate Thinking enabled and disabled.
+- [ ] Adjust reasoning effort to task complexity.
+- [ ] Reduce unnecessary responses and reasoning.
+
+### Phase 3 — Local Model Benchmark
+
+- [ ] Evaluate models compatible with Ryzen 7 7730U and 16 GB of RAM.
+- [ ] Measure input tokens, output tokens, generation speed, latency, RAM usage, and quality.
+- [ ] Use the initial Qwen3.5 4B benchmark below as a reference for comparisons.
+
+Initial benchmark supplied for planning; not rerun during this update.
+Values retain the supplied notation: periods separate thousands and commas mark decimals.
+
+| Metric           | Thinking ON | Thinking OFF |
+| ---------------- | ----------- | ------------ |
+| Input tokens     | 28          | 30           |
+| Generated tokens | 2.085       | 11           |
+| Speed (tok/s)    | 8,26        | 9,54         |
+| Total time       | 252 s       | 6,88 s       |
+
+### Phase 4 — Hybrid Model Strategy
+
+- [ ] Classify tasks by complexity.
+- [ ] Delegate simple tasks to Ollama.
+- [ ] Reserve cloud models for complex tasks.
+- [ ] Evaluate automatic routing through agents and workflows.
+- [ ] Optimize consumption of the ChatGPT Plus usage allowance.
+
+### Phase 5 — Validation and Documentation
+
+- [ ] Compare the initial configuration with the optimized configuration.
+- [ ] Establish performance, quality, and consumption indicators.
+- [ ] Document technical decisions and reproducible results, including model versions,
+  quantization, prompts, configuration, and measurement procedure.
+
 ## Next Action
 
 Complete the first website integration of the prepared brand system:
