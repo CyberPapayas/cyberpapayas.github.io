@@ -24,33 +24,75 @@ automatable, secure editorial platform based on Content as Code.
 - Security by Design.
 - Single Source of Truth.
 
+## Progress Snapshot — 2026-12-13
+
+Checked items describe completed work within the stated scope, not completion
+of the entire phase. This update is based on the local repository and work
+previously verified in this project. The first deployment was validated earlier;
+Actions and the public site were not rechecked during this documentation update.
+
+- The static Astro project and provisional homepage exist, with a GitHub Pages workflow.
+- The current site is configured for `https://cyberpapayas.github.io/`.
+- The brand summary is available in [docs/brand.md](docs/brand.md).
+- The sibling `brand` repository contains the visual references and resource libraries.
+  Their availability does not mean they are integrated into the website.
+- `cyberpapayas.org` remains a target domain. Custom-domain publication is deferred
+  until explicitly requested.
+
+### Brand Readiness vs. Website Integration
+
+| Resource                     | Prepared in `brand`                                       | Website status                                                                                    |
+| ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Identity and editorial modes | Manuals, tokens and three-mode color preview              | Summarized in `docs/brand.md`; editorial mode components remain pending.                          |
+| Typography                   | Local Space Grotesk and IBM Plex Mono files with licenses | CSS names the families, but the website does not load the font files yet.                         |
+| Isotipo                      | Reference SVG and variants                                | SVG appears in the homepage and favicon; reusable component and variant handling remain pending.  |
+| Moodboard and brandboard     | Images and HTML reference boards                          | Available as design references; not website pages or components.                                  |
+| Supergraphics                | Nine SVG resources, three-mode catalog and usage examples | Not yet incorporated into the website.                                                            |
+| Color and typography tokens  | Structured JSON definitions                               | Homepage uses local CSS values; direct consumption or controlled synchronization remains pending. |
+
+### Editorial Mode Mapping
+
+| Mode                           | Editorial purpose                                                          | Website implementation      |
+| ------------------------------ | -------------------------------------------------------------------------- | --------------------------- |
+| `light-mode` / Light Editorial | Accessible, nontechnical explanations and digital self-care — No dé papaya | Pending reusable templates. |
+| `dark-mode` / Dark Laboratory  | Technical explanations, research and labs — Anatomía de un papayazo        | Pending reusable templates. |
+| `papaya-mode` / Alert          | Alerts, news and current events — Papayazos                                | Pending reusable templates. |
+
+Color proportions and visual specifications belong in [docs/brand.md](docs/brand.md)
+and the authoritative brand manuals/tokens. These are editorial treatments;
+this roadmap does not assume that a global theme switcher is required.
+
 ## Phase 1 — Infrastructure
 
-- [ ] Confirm creation of the public repository.
-- [ ] Clone the repository to the local environment.
-- [ ] Initialize the Astro project.
-- [ ] Configure `.gitignore`.
-- [ ] Create `README.md`.
-- [ ] Create `AGENTS.md`.
-- [ ] Create `ROADMAP.md`.
+- [x] Confirm creation of the public repository.
+- [x] Clone the repository to the local environment.
+- [x] Initialize the Astro project.
+- [x] Configure `.gitignore`.
+- [x] Create `README.md`.
+- [x] Create `AGENTS.md`.
+- [x] Create `ROADMAP.md`.
 - [ ] Create architecture documentation.
-- [ ] Configure protection for the default branch.
-- [ ] Configure least-privilege permissions for GitHub Actions.
-- [ ] Configure deployment to GitHub Pages.
-- [ ] Validate the first deployment.
+- [ ] Verify/configure protection for the default branch (remote settings not checked here).
+- [x] Scope workflow permissions: `contents: read` by default; `pages: write` and `id-token: write` only for deployment.
+- [x] Configure deployment to GitHub Pages.
+- [x] Validate the first deployment (previously completed; not a fresh deployment check).
 
 ## Phase 2 — Design System Foundations
 
-- [ ] Define integration with the brand repository.
+- [x] Establish brand context through `docs/brand.md` and references from `AGENTS.md`.
+- [x] Document the three editorial modes and their association with content.
+- [ ] Define a versioned asset/token synchronization process with `brand`, without adding a submodule by default.
 - [ ] Consume the color design tokens.
 - [ ] Consume the typography design tokens.
 - [ ] Incorporate Space Grotesk.
 - [ ] Incorporate IBM Plex Mono.
-- [ ] Incorporate SVG identifiers.
+- [x] Incorporate the reference isotipo into the provisional homepage and favicon.
+- [ ] Extract reusable SVG identity components and support the required variants.
 - [ ] Implement a grid system.
 - [ ] Implement supergraphics.
 - [ ] Implement reusable components.
-- [ ] Implement responsive layouts.
+- [x] Implement responsive layout for the provisional homepage.
+- [ ] Extend responsive layouts to shared components and editorial templates.
 - [ ] Validate visual accessibility.
 
 ## Phase 3 — Content Architecture
@@ -68,7 +110,7 @@ automatable, secure editorial platform based on Content as Code.
 
 ### Papayazos
 
-- [ ] Implement the Alert graphic mode.
+- [ ] Implement Alert / `papaya-mode` for alerts and news.
 - [ ] Implement the news listing.
 - [ ] Implement the publication template.
 - [ ] Add references and dates.
@@ -76,7 +118,7 @@ automatable, secure editorial platform based on Content as Code.
 
 ### No dé papaya
 
-- [ ] Implement Light Editorial mode.
+- [ ] Implement Light Editorial / `light-mode` for nontechnical explanations and digital self-care.
 - [ ] Implement a template for educational articles.
 - [ ] Implement reusable infographics.
 - [ ] Implement educational diagrams.
@@ -84,7 +126,7 @@ automatable, secure editorial platform based on Content as Code.
 
 ### Anatomía de un papayazo
 
-- [ ] Implement Dark Laboratory mode.
+- [ ] Implement Dark Laboratory / `dark-mode` for technical explanations and labs.
 - [ ] Implement a technical research template.
 - [ ] Implement code highlighting.
 - [ ] Implement Mermaid diagrams.
@@ -100,8 +142,10 @@ automatable, secure editorial platform based on Content as Code.
 
 ## Phase 5 — Navigation and Experience
 
-- [ ] Implement the homepage.
-- [ ] Implement primary navigation.
+- [x] Implement a provisional homepage introducing the editorial products.
+- [ ] Build the editorial homepage with real content listings.
+- [x] Add provisional navigation to the editorial section and GitHub.
+- [ ] Implement full primary navigation across site pages.
 - [ ] Implement navigation by product.
 - [ ] Implement navigation by topic.
 - [ ] Implement content search.
@@ -113,7 +157,8 @@ automatable, secure editorial platform based on Content as Code.
 
 ## Phase 6 — Graphic Production
 
-- [ ] Define programmable templates.
+- [x] Prepare brandboard, moodboard and supergraphic examples in `brand` as references.
+- [ ] Integrate programmable editorial templates with website content and tokens.
 - [ ] Implement asset rendering with Playwright.
 - [ ] Implement 1:1 export.
 - [ ] Implement 4:5 export.
@@ -124,18 +169,22 @@ automatable, secure editorial platform based on Content as Code.
 
 ## Phase 7 — SEO and Distribution
 
-- [ ] Configure SEO metadata.
-- [ ] Configure Open Graph.
+- [x] Add title and description metadata to the provisional homepage.
+- [ ] Implement reusable SEO metadata for editorial pages.
+- [x] Add basic Open Graph text metadata to the homepage.
+- [ ] Add Open Graph images and per-publication metadata.
 - [ ] Configure a sitemap.
 - [ ] Configure RSS.
-- [ ] Configure canonical URLs.
+- [x] Configure the homepage canonical URL from `Astro.site`.
+- [ ] Configure canonical URLs for future editorial routes.
 - [ ] Implement structured data.
 - [ ] Validate indexing.
 - [ ] Define a multichannel distribution strategy.
 
 ## Phase 8 — Security and Quality
 
-- [ ] Validate dependencies.
+- [x] Record the initial dependency audit findings in `README.md`.
+- [ ] Review and resolve the recorded dependency findings; retain the current Astro version unless an update is explicitly authorized.
 - [ ] Configure Dependabot.
 - [ ] Implement static analysis.
 - [ ] Implement secret detection.
@@ -172,8 +221,17 @@ automatable, secure editorial platform based on Content as Code.
 
 ## Next Action
 
-Initialize Astro and complete the first working deployment
-through GitHub Actions and GitHub Pages.
+Complete the first website integration of the prepared brand system:
+
+1. Document the asset/token synchronization decision and source version.
+2. Load the local Space Grotesk and IBM Plex Mono fonts with their licenses.
+3. Integrate color and typography tokens, reusable identity components and selected supergraphics.
+4. Build the three editorial treatments using the mode mapping above.
+5. Validate accessibility and desktop/mobile layouts, then run the existing Astro build.
+
+Keep the current Astro version and default GitHub Pages domain. Content Collections,
+the editorial schema and product templates follow this foundation. Publication of
+new changes requires an explicit request; local completion does not imply deployment.
 
 ## Maintenance Policy
 
