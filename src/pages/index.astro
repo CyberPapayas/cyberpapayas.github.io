@@ -1,8 +1,8 @@
 ---
 const principles = [
-  { number: '01', title: 'Aprender', description: 'Entender cómo funcionan los sistemas. Hacer preguntas y volver a los fundamentos.' },
-  { number: '02', title: 'Investigar', description: 'Explorar con curiosidad, analizar con criterio y respetar los límites de cada entorno.' },
-  { number: '03', title: 'Compartir', description: 'Convertir lo aprendido en conocimiento útil para otras personas.' },
+  { number: '01', title: 'Papayazos', description: 'Actualidad en ciberseguridad: qué pasó y a quién afecta.' },
+  { number: '02', title: 'No dé papaya', description: 'Divulgación y cibercuidados: qué significa un riesgo y qué podemos hacer.' },
+  { number: '03', title: 'Anatomía de un papayazo', description: 'Investigación técnica: cómo funciona un sistema y cómo se demuestra.' },
 ];
 ---
 <!doctype html>
@@ -10,16 +10,16 @@ const principles = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="CyberPapayas. Ciberseguridad desde la raíz: aprender, investigar y compartir. Estamos construyendo nuestro espacio." />
-    <meta name="theme-color" content="#F7F6F0" />
+    <meta name="description" content="CyberPapayas es un medio editorial independiente de ciberseguridad y cultura digital. Ciberseguridad para tod@s." />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={Astro.site} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
-    <meta property="og:title" content="CyberPapayas — Ciberseguridad desde la raíz" />
-    <meta property="og:description" content="Aprender, investigar y compartir. Estamos construyendo nuestro espacio." />
+    <meta property="og:title" content="CyberPapayas — Ciberseguridad para tod@s" />
+    <meta property="og:description" content="Actualidad, divulgación, investigación técnica y aprendizaje práctico en ciberseguridad." />
     <meta property="og:url" content={Astro.site} />
-    <title>CyberPapayas — Ciberseguridad desde la raíz</title>
+    <title>CyberPapayas — Ciberseguridad para tod@s</title>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -30,34 +30,34 @@ const principles = [
           <span>Cyber<span class="papayas">Papayas</span></span>
         </a>
         <nav aria-label="Navegación principal">
-          <a class="focus-link" href="#enfoque">Nuestro enfoque</a>
+          <a class="focus-link" href="#lineas">Líneas editoriales</a>
           <a href="https://github.com/CyberPapayas">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
       <main id="contenido">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Sitio en construcción</p>
-            <h1 id="hero-title">Ciberseguridad,<br />desde la <span>raíz.</span></h1>
-            <p class="intro">La curiosidad es el punto de partida. Aprender, investigar y compartir es el camino.</p>
-            <p class="coming-soon">Estamos construyendo el espacio de CyberPapayas. Mientras tanto, nos encuentras en GitHub.</p>
-            <a class="button" href="https://github.com/CyberPapayas">Explorar CyberPapayas <span aria-hidden="true">↗</span></a>
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Medio editorial independiente</p>
+            <h1 id="hero-title">Ciberseguridad<br />para <span>tod@s.</span></h1>
+            <p class="intro">Actualidad, divulgación, investigación y aprendizaje práctico para entender la tecnología y cuidar nuestra vida digital.</p>
+            <p class="coming-soon">Estamos construyendo este espacio. Mientras tanto, puedes conocer el proyecto en GitHub.</p>
+            <a class="button" href="https://github.com/CyberPapayas">Conoce el proyecto <span aria-hidden="true">↗</span></a>
           </div>
           <div class="identity" aria-hidden="true">
-            <div class="identity-label"><span>CYBERPAPAYAS</span><span>APRENDER / COMPARTIR</span></div>
+            <div class="identity-label"><span>CYBERPAPAYAS</span><span>SEGURIDAD + CULTURA DIGITAL</span></div>
             <svg viewBox="0 0 200 200" fill="none">
               <path d="M74 35 H64 Q48 35 48 56 V77 Q48 100 28 100 Q48 100 48 123 V144 Q48 165 64 165 H74 M126 35 H136 Q152 35 152 56 V77 Q152 100 172 100 Q152 100 152 123 V144 Q152 165 136 165 H126" stroke="#FF6A00" stroke-width="10" />
               <circle cx="112" cy="48" r="7" fill="#111814" />
               <circle cx="88" cy="82" r="7" fill="#111814" />
               <circle cx="112" cy="150" r="7" fill="#111814" />
             </svg>
-            <div class="identity-caption"><span>Curiosidad con propósito.</span><span>↗</span></div>
+            <div class="identity-caption"><span>Precisión científica en la forma.</span><span>01</span></div>
           </div>
         </section>
-        <section class="approach" id="enfoque" aria-labelledby="approach-title">
+        <section class="approach" id="lineas" aria-labelledby="approach-title">
           <div class="section-heading">
-            <p class="eyebrow">Nuestro enfoque</p>
-            <h2 id="approach-title">Todo empieza por entender.</h2>
+            <p class="eyebrow">Líneas editoriales</p>
+            <h2 id="approach-title">Informar. Explicar. Investigar.</h2>
           </div>
           <div class="principles">
             {principles.map(({ number, title, description }) => (
@@ -68,58 +68,111 @@ const principles = [
               </article>
             ))}
           </div>
+          <aside class="workshop" aria-label="Aprendizaje práctico">
+            <span class="workshop-index">04 / TALLERES</span>
+            <div>
+              <h3>Cazando papayas</h3>
+              <p>Aprendizaje práctico y experimentación en entornos autorizados.</p>
+            </div>
+            <span class="workshop-arrow" aria-hidden="true">↗</span>
+          </aside>
         </section>
       </main>
       <footer>
         <span>© 2026 CyberPapayas</span>
-        <span>Curiosidad. Criterio. Comunidad.</span>
+        <span>Ciberseguridad para tod@s.</span>
         <a href="https://github.com/CyberPapayas">Encuéntranos en GitHub <span aria-hidden="true">↗</span></a>
       </footer>
     </div>
   </body>
 </html>
 <style is:global>
-  :root { font-family: 'Segoe UI', system-ui, sans-serif; color: #111814; background: #f7f6f0; font-synthesis: none; }
+  :root {
+    --color-safety-orange: #ff6a00;
+    --color-pure-white: #ffffff;
+    --color-carbon-black: #111814;
+    --color-rule: rgb(17 24 20 / 24%);
+    --color-muted: rgb(17 24 20 / 74%);
+    color: var(--color-carbon-black);
+    background: var(--color-pure-white);
+    font-family: 'Space Grotesk', Arial, sans-serif;
+    font-synthesis: none;
+  }
   * { box-sizing: border-box; }
   body { margin: 0; }
   a { color: inherit; text-decoration: none; }
-  a:focus-visible { outline: 3px solid #ac4600; outline-offset: 6px; }
-  a:hover { text-decoration: underline; text-underline-offset: 5px; }
-  .shell { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
-  .skip-link { position: absolute; top: -100px; left: 16px; padding: 12px; background: #111814; color: white; z-index: 2; }
+  a:focus-visible { outline: 3px solid var(--color-carbon-black); outline-offset: 5px; }
+  a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .shell { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
+  .skip-link { position: absolute; top: -100px; left: 16px; padding: 12px 16px; background: var(--color-carbon-black); color: var(--color-pure-white); z-index: 2; }
   .skip-link:focus { top: 16px; }
-  header { min-height: 108px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #d7d9d1; gap: 24px; }
-  .wordmark { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 750; letter-spacing: -1px; }
+  header { min-height: 104px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-rule); gap: 24px; }
+  .wordmark { display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 700; letter-spacing: -1.2px; }
   .papayas { font-weight: 400; }
-  nav { display: flex; align-items: center; gap: 32px; font-size: 14px; font-weight: 600; }
-  nav span { margin-left: 8px; }
-  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; padding-block: 82px 90px; align-items: center; }
-  .eyebrow { display: flex; align-items: center; gap: 9px; font-size: 11px; line-height: 1.6; text-transform: uppercase; letter-spacing: 1.8px; font-weight: 650; margin: 0 0 24px; }
-  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #bd4e00; }
-  h1 { font-size: clamp(44px, 4.7vw, 68px); line-height: 1.07; letter-spacing: -3.2px; font-weight: 650; margin: 0 0 28px; }
-  h1 span { color: #b74900; }
-  .intro { max-width: 440px; font-size: 20px; line-height: 1.6; margin: 0 0 18px; }
-  .coming-soon { max-width: 420px; font-size: 15px; line-height: 1.8; color: #586259; margin: 0 0 30px; }
-  .button { display: inline-flex; align-items: center; gap: 30px; padding: 18px 23px; background: #111814; color: #f7f6f0; font-size: 14px; font-weight: 600; border-radius: 4px; }
-  .button:hover { background: #29372c; text-decoration: none; }
-  .button span { font-size: 20px; }
-  .identity { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #dadcd3; background-color: #eeefe6; background-image: linear-gradient(#d7d9ce66 1px, transparent 1px), linear-gradient(90deg, #d7d9ce66 1px, transparent 1px); background-size: 32px 32px; padding: 24px; border-radius: 6px; }
-  .identity svg { width: 83%; align-self: center; }
+  nav { display: flex; align-items: center; gap: 36px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; }
+  nav span { margin-left: 8px; color: var(--color-safety-orange); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); gap: clamp(48px, 8vw, 116px); padding-block: clamp(72px, 10vw, 136px) clamp(84px, 10vw, 132px); align-items: center; }
+  .hero-copy { max-width: 670px; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.6; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 500; margin: 0 0 26px; }
+  .status-dot { width: 9px; height: 9px; flex: 0 0 auto; background: var(--color-safety-orange); }
+  h1 { max-width: 760px; font-size: clamp(54px, 7.3vw, 104px); line-height: .99; letter-spacing: -.075em; font-weight: 700; margin: 0 0 32px; }
+  h1 span { display: inline-block; border-bottom: .075em solid var(--color-safety-orange); padding-bottom: .04em; }
+  .intro { max-width: 530px; font-size: clamp(19px, 2vw, 23px); line-height: 1.55; margin: 0 0 18px; }
+  .coming-soon { max-width: 480px; font-size: 15px; line-height: 1.8; color: var(--color-muted); margin: 0 0 30px; }
+  .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 54px; padding: 14px 18px; background: var(--color-carbon-black); color: var(--color-pure-white); font-size: 14px; font-weight: 600; border: 1px solid var(--color-carbon-black); }
+  .button:hover { background: var(--color-pure-white); color: var(--color-carbon-black); text-decoration: none; }
+  .button span { font-size: 20px; color: var(--color-safety-orange); }
+  .identity { aspect-ratio: 1 / .96; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--color-rule); background-color: var(--color-pure-white); background-image: linear-gradient(rgb(17 24 20 / 8%) 1px, transparent 1px), linear-gradient(90deg, rgb(17 24 20 / 8%) 1px, transparent 1px); background-size: 36px 36px; padding: clamp(16px, 2.5vw, 30px); }
+  .identity svg { width: min(76%, 340px); align-self: center; }
   .identity-label, .identity-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .identity-label { font-family: monospace; font-size: 10px; letter-spacing: 1px; color: #586259; }
-  .identity-caption { font-size: 12px; color: #455047; }
-  .identity-caption span:last-child { font-size: 22px; }
-  .approach { padding-block: 50px 68px; border-top: 1px solid #d7d9d1; scroll-margin-top: 30px; }
-  .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 35px; }
+  .identity-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; line-height: 1.6; letter-spacing: .06em; }
+  .identity-label span:last-child { text-align: right; }
+  .identity-caption { border-top: 1px solid var(--color-rule); padding-top: 14px; font-size: 12px; }
+  .identity-caption span:last-child { font-family: 'IBM Plex Mono', monospace; color: var(--color-safety-orange); }
+  .approach { padding-block: 50px 72px; border-top: 1px solid var(--color-carbon-black); scroll-margin-top: 30px; }
+  .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 40px; }
   .section-heading .eyebrow { margin: 0; }
-  h2 { margin: 0; font-size: 27px; letter-spacing: -.7px; font-weight: 550; }
-  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  article { border-top: 1px solid #d7d9d1; padding-top: 24px; }
-  .number { font-family: monospace; font-size: 12px; color: #a94300; }
-  h3 { font-size: 24px; font-weight: 550; margin: 18px 0 12px; letter-spacing: -.5px; }
-  article p { font-size: 15px; color: #586259; line-height: 1.8; margin: 0; max-width: 320px; }
-  footer { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 25px 32px; border-top: 1px solid #d7d9d1; font-size: 12px; line-height: 1.7; color: #586259; }
-  @media (min-width: 1500px) { .hero { padding-block: 100px; } }
-  @media (max-width: 900px) { .shell { width: calc(100% - 48px); } .hero { gap: 30px; } h1 { font-size: 46px; letter-spacing: -2px; } .intro { font-size: 18px; } .identity { padding: 16px; } .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; } }
-  @media (max-width: 640px) { header { min-height: 86px; gap: 16px; } .wordmark { font-size: 20px; gap: 5px; } .wordmark img { width: 36px; height: 36px; } nav { gap: 12px; } .focus-link { display: none; } .hero { grid-template-columns: 1fr; padding-block: 48px; gap: 40px; } h1 { font-size: clamp(40px, 10vw, 60px); } .identity { max-width: 420px; width: 100%; justify-self: center; padding: 22px; } .principles { grid-template-columns: 1fr; gap: 28px; } article p { max-width: none; } .approach { padding-block: 36px 46px; } h2 { font-size: 25px; } footer { flex-direction: column; gap: 10px; } }
+  h2 { max-width: 690px; margin: 0; font-size: clamp(25px, 3.2vw, 38px); line-height: 1.2; letter-spacing: -.045em; font-weight: 600; }
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+  article { border-top: 1px solid var(--color-carbon-black); padding-top: 20px; }
+  .number { font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  .number::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 10px; background: var(--color-safety-orange); }
+  h3 { font-size: clamp(20px, 2.3vw, 27px); line-height: 1.2; font-weight: 600; margin: 22px 0 12px; letter-spacing: -.035em; }
+  article p, .workshop p { font-size: 15px; color: var(--color-muted); line-height: 1.75; margin: 0; max-width: 340px; }
+  .workshop { display: grid; grid-template-columns: 1fr 2fr auto; align-items: center; gap: 28px; margin-top: 50px; padding: 24px 0; border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+  .workshop-index { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .05em; }
+  .workshop h3 { margin: 0 0 8px; }
+  .workshop p { max-width: 620px; }
+  .workshop-arrow { font-size: 25px; color: var(--color-safety-orange); }
+  footer { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 24px 32px; border-top: 1px solid var(--color-carbon-black); font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.7; }
+  @media (min-width: 1500px) { .hero { padding-block: 150px; } }
+  @media (max-width: 900px) {
+    .shell { width: calc(100% - 56px); }
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr); gap: 36px; }
+    h1 { font-size: clamp(52px, 8vw, 72px); }
+    .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  }
+  @media (max-width: 640px) {
+    .shell { width: calc(100% - 40px); }
+    header { min-height: 82px; gap: 12px; }
+    .wordmark { font-size: 19px; gap: 7px; letter-spacing: -.8px; }
+    .wordmark img { width: 36px; height: 36px; }
+    nav { gap: 14px; font-size: 10px; }
+    .focus-link { display: none; }
+    .hero { grid-template-columns: 1fr; padding-block: 64px 72px; gap: 44px; }
+    .eyebrow { margin-bottom: 20px; font-size: 10px; }
+    h1 { font-size: clamp(48px, 12vw, 72px); margin-bottom: 24px; }
+    .intro { font-size: 19px; }
+    .identity { aspect-ratio: 1 / .92; width: 100%; justify-self: center; padding: 18px; background-size: 30px 30px; }
+    .identity-label { font-size: 8px; }
+    .identity-caption { font-size: 11px; }
+    .approach { padding-block: 38px 48px; }
+    .principles { grid-template-columns: 1fr; gap: 30px; }
+    article p { max-width: none; }
+    .workshop { grid-template-columns: 1fr auto; gap: 12px 18px; margin-top: 36px; }
+    .workshop-index { grid-column: 1 / -1; }
+    .workshop h3 { font-size: 22px; }
+    .workshop p { font-size: 14px; }
+    footer { flex-direction: column; gap: 8px; }
+  }
 </style>
