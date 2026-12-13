@@ -9,7 +9,8 @@ Resumen de implementación para personas y agentes de IA. `brand` sigue siendo l
 - Commit: `03892398eb3d3cce36df20670ac88254f2fadb08`.
 - Manual: versión `0.1.0`, en desarrollo.
 - Fecha de extracción: 2026-12-13.
-- Los diez archivos consultados coinciden en contenido con ese commit, normalizando BOM y finales de línea.
+- Los diez archivos de la extracción inicial coincidían en contenido con ese commit, normalizando BOM y finales de línea.
+- Actualización local 2026-12-13: papaya-mode y la asociación editorial de los tres modos incorporados desde los cambios de brand aún sin commit, según la decisión del usuario. El commit anterior corresponde a la extracción inicial; esta ampliación figura en Unreleased.
 
 Este resumen distingue decisiones aprobadas, valores provisionales y propuestas. La portada implementada no es una fuente normativa de identidad. Los enlaces finales requieren acceso al repositorio privado; las reglas esenciales se incluyen aquí para que el resumen sea autónomo.
 
@@ -75,7 +76,7 @@ Evitar cyberpunk, estética gamer, neones excesivos, glitch ornamental, grunge, 
 
 | Color         | HEX       | Estado      | Función                                      |
 | ------------- | --------- | ----------- | -------------------------------------------- |
-| Safety Orange | `#FF6A00` | Aprobado    | Identidad, llaves, acentos y puntos focales. |
+| Safety Orange | `#FF6A00` | Aprobado    | Identidad y llaves; acento o base según el modo. |
 | Pure White    | `#FFFFFF` | Aprobado    | Fondo editorial claro y contraste.           |
 | Carbon Black  | `#111814` | Provisional | Texto sobre claro y fondo técnico oscuro.    |
 
@@ -85,9 +86,29 @@ Evitar cyberpunk, estética gamer, neones excesivos, glitch ornamental, grunge, 
 --color-carbon-black: #111814;
 ```
 
-**Light Editorial utiliza blanco puro, no crema.** El naranja es un acento transversal. Safety Orange es una denominación de identidad; no implica certificación bajo una norma industrial.
+**Light Editorial utiliza blanco puro, no crema.** Safety Orange es el color de identidad: acento en light-mode y dark-mode, y base dominante en papaya-mode. Safety Orange es una denominación de identidad; no implica certificación bajo una norma industrial.
 
-La proporción orientativa es 60 % base, 30 % apoyo y 10 % acento. En claro: blanco / carbón / naranja. En oscuro: carbón / blanco / naranja. Es una guía de equilibrio, no un conteo de píxeles. En fotografía se aplica a la superficie gráfica de marca.
+La proporción orientativa es 60 % base, 30 % apoyo y 10 % acento:
+
+| Modo cromático | Base 60% | Apoyo 30% | Acento 10% |
+| --- | --- | --- | --- |
+| `light-mode` | Blanco | Carbón | Naranja |
+| `dark-mode` | Carbón | Blanco | Naranja |
+| `papaya-mode` | Naranja | Carbón | Blanco |
+
+Los modos cromáticos se vinculan al propósito editorial:
+
+| Modo cromático | Modo editorial | Uso |
+| --- | --- | --- |
+| `light-mode` | Light Editorial | Explicaciones no técnicas, ligeras y accesibles; divulgación y cibercuidados. |
+| `dark-mode` | Dark Laboratory | Explicaciones técnicas, análisis y laboratorios. |
+| `papaya-mode` | Alert | Alertas, noticias y actualidad. |
+
+Una misma temática puede tratarse como noticia en papaya-mode, explicación accesible en light-mode o análisis técnico en dark-mode.
+
+En papaya-mode, usar texto carbón sobre naranja y blanco sobre carbón. Evitar texto blanco pequeño sobre naranja. Colocar el isotipo sobre soporte blanco o carbón para conservar sus llaves naranjas y las variantes existentes.
+
+Es una guía de equilibrio, no un conteo de píxeles. En fotografía se aplica a la superficie gráfica de marca.
 
 Verificar contraste y accesibilidad. No comunicar información únicamente mediante color. La paleta secundaria sigue pendiente de formalización.
 
@@ -114,11 +135,11 @@ Los tokens incluyen pesos 400, 500, 600 y 700. Son asignaciones iniciales dispon
 | Anatomía de un papayazo | `lab`       | ¿Cómo funciona, por qué ocurre y cómo se demuestra? | Dark Laboratory (`dark-laboratory`).      |
 | Cazando papayas         | `workshop`  | ¿Cómo lo ponemos en práctica?                       | Flexible; reutiliza los modos anteriores. |
 
-- **Alert:** fotografía dominante, banner pequeño superpuesto, titular breve e intervención gráfica mínima.
-- **Light Editorial:** blanco puro, texto carbón, acentos naranjas, espacio negativo, retículas y diagramas accesibles.
-- **Dark Laboratory:** carbón, texto blanco, acentos naranjas, código, cuadrículas y diagramas técnicos.
+- **Alert / papaya-mode:** alertas y noticias; 60% naranja, 30% carbón y 10% blanco en la superficie gráfica de marca. En piezas fotográficas, la fotografía conserva protagonismo y colores propios, con banner pequeño, titular breve e intervención gráfica mínima.
+- **Light Editorial / light-mode:** explicaciones no técnicas, ligeras y accesibles, y cibercuidados; blanco puro, texto carbón, acentos naranjas, espacio negativo, retículas y diagramas accesibles.
+- **Dark Laboratory / dark-mode:** explicaciones técnicas y laboratorios; carbón, texto blanco, acentos naranjas, código, cuadrículas y diagramas técnicos.
 
-Los talleres son un producto formativo, no un cuarto modo gráfico. Mantener separados producto, tema, modo visual y canal de distribución. Los identificadores técnicos no dependen del nombre editorial.
+Los talleres son un producto formativo, no un cuarto modo gráfico. Sus materiales usan light-mode para cibercuidados y explicaciones no técnicas, dark-mode para contenido técnico y laboratorios, y papaya-mode para alertas y noticias. Mantener separados producto, tema, modo visual y canal de distribución. Los identificadores técnicos no dependen del nombre editorial.
 
 Las áreas temáticas incluyen amenazas e incidentes, cibercuidados, hacking ético, privacidad, seguridad de IA, seguridad de aplicaciones, arquitectura de seguridad y cultura digital.
 
