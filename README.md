@@ -22,19 +22,28 @@ npm.cmd run preview
 
 Astro genera el sitio estático en `dist/`. No se versionan `dist/`, `.astro/` ni `node_modules/`.
 
-## Paquete de marca
+## Paquete `@cyberpapayas/brand`
 
-El proyecto incluye `@cyberpapayas/brand` como dependencia local, empaquetada desde
-`../brand/cyberpapayas-brand-0.1.0.tgz`. El paquete proporciona los tokens de marca
-en `@cyberpapayas/brand/tokens` (`colors.json`, `logo.json` y `typography.json`).
-La versión del archivo `.tgz` queda registrada en `package.json` y `package-lock.json`;
-para instalar dependencias se debe usar `npm.cmd ci`.
+El sitio consume el paquete privado de identidad visual y verbal CyberPapayas.
+Actualmente `package.json` lo resuelve desde `../brand/cyberpapayas-brand-0.1.0.tgz`,
+un archivo generado en el repositorio hermano `brand`.
 
-El paquete se genera en el repositorio privado `brand` y no está incluido en este
-repositorio. Para una instalación limpia, el archivo `.tgz` debe estar disponible
-en la ruta relativa indicada antes de ejecutar `npm.cmd ci`. Consulta
-[docs/brand.md](docs/brand.md) para las reglas de identidad y el estado de integración
-de estos recursos.
+Incluye tokens (`tokens/colors.json`, `tokens/typography.json`, `tokens/logo.json`),
+identidad (`identity/`) y recursos gráficos (`assets/`). Para importar los tokens
+desde código, usa las rutas públicas del paquete, por ejemplo:
+
+```js
+import colors from '@cyberpapayas/brand/tokens/colors.json';
+```
+
+Para instalar dependencias desde cero, el `.tgz` debe existir en esa ruta relativa y
+ser accesible para npm; luego ejecuta `npm.cmd ci`. Si el archivo se actualiza,
+genera o copia la nueva versión al repositorio `brand`, actualiza la referencia de
+dependencia y el lockfile, y verifica con `npm.cmd run build`. No uses una ruta de
+ejemplo como `C:\ruta\al\brand\...`: debe ser la ruta real del archivo.
+
+La fuente normativa y las instrucciones para consultar o generar el paquete están en
+el [repositorio privado CyberPapayas/brand](https://github.com/CyberPapayas/brand).
 
 ## GitHub Pages
 

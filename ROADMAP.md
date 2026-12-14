@@ -33,7 +33,7 @@ Actions and the public site were not rechecked during this documentation update.
 
 - The static Astro project and provisional homepage exist, with a GitHub Pages workflow.
 - The current site is configured for `https://cyberpapayas.github.io/`.
-- The brand summary is available in [docs/brand.md](docs/brand.md).
+- The [CyberPapayas/brand repository](https://github.com/CyberPapayas/brand) is the source of truth.
 - The sibling `brand` repository contains the visual references and resource libraries.
   Their availability does not mean they are integrated into the website.
 - `cyberpapayas.org` remains a target domain. Custom-domain publication is deferred
@@ -43,7 +43,7 @@ Actions and the public site were not rechecked during this documentation update.
 
 | Resource                     | Prepared in `brand`                                       | Website status                                                                                    |
 | ---------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Identity and editorial modes | Manuals, tokens and three-mode color preview              | Summarized in `docs/brand.md`; editorial mode components remain pending.                          |
+| Identity and editorial modes | Manuals, tokens and three-mode color preview              | Editorial mode components remain pending.                          |
 | Typography                   | Local Space Grotesk and IBM Plex Mono files with licenses | CSS names the families, but the website does not load the font files yet.                         |
 | Isotipo                      | Reference SVG and variants                                | SVG appears in the homepage and favicon; reusable component and variant handling remain pending.  |
 | Moodboard and brandboard     | Images and HTML reference boards                          | Available as design references; not website pages or components.                                  |
@@ -58,8 +58,7 @@ Actions and the public site were not rechecked during this documentation update.
 | `dark-mode` / Dark Laboratory  | Technical explanations, research and labs — Anatomía de un papayazo        | Pending reusable templates. |
 | `papaya-mode` / Alert          | Alerts, news and current events — Papayazos                                | Pending reusable templates. |
 
-Color proportions and visual specifications belong in [docs/brand.md](docs/brand.md)
-and the authoritative brand manuals/tokens. These are editorial treatments;
+Color proportions and visual specifications are documented in the brand manuals and tokens. These are editorial treatments;
 this roadmap does not assume that a global theme switcher is required.
 
 ## Phase 1 — Infrastructure
@@ -79,7 +78,7 @@ this roadmap does not assume that a global theme switcher is required.
 
 ## Phase 2 — Design System Foundations
 
-- [x] Establish brand context through `docs/brand.md` and references from `AGENTS.md`.
+- [x] Link `AGENTS.md` to the authoritative brand repository.
 - [x] Document the three editorial modes and their association with content.
 - [ ] Define a versioned asset/token synchronization process with `brand`, without adding a submodule by default.
 - [ ] Consume the color design tokens.
