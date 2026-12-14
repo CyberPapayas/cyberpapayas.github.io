@@ -22,6 +22,20 @@ npm.cmd run preview
 
 Astro genera el sitio estático en `dist/`. No se versionan `dist/`, `.astro/` ni `node_modules/`.
 
+## Paquete de marca
+
+El proyecto incluye `@cyberpapayas/brand` como dependencia local, empaquetada desde
+`../brand/cyberpapayas-brand-0.1.0.tgz`. El paquete proporciona los tokens de marca
+en `@cyberpapayas/brand/tokens` (`colors.json`, `logo.json` y `typography.json`).
+La versión del archivo `.tgz` queda registrada en `package.json` y `package-lock.json`;
+para instalar dependencias se debe usar `npm.cmd ci`.
+
+El paquete se genera en el repositorio privado `brand` y no está incluido en este
+repositorio. Para una instalación limpia, el archivo `.tgz` debe estar disponible
+en la ruta relativa indicada antes de ejecutar `npm.cmd ci`. Consulta
+[docs/brand.md](docs/brand.md) para las reglas de identidad y el estado de integración
+de estos recursos.
+
 ## GitHub Pages
 
 - URL: https://cyberpapayas.github.io/
