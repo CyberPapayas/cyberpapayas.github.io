@@ -1,6 +1,8 @@
 # CyberPapayas
 
 Sitio web oficial de CyberPapayas, construido con Astro y preparado para GitHub Pages.
+La interfaz se diseña con enfoque **mobile-first**: se prioriza la experiencia móvil
+y se amplía progresivamente para pantallas mayores.
 
 ## Desarrollo local
 

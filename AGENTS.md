@@ -78,6 +78,7 @@ The equivalent `npm` commands are valid on Ubuntu and in PowerShell if its execu
 
 When modifying the interface:
 
+- Use a mobile-first approach: design and validate the narrow viewport first, then enhance layouts for wider screens.
 - Check contrast for text, controls, and interactive states.
 - Preserve keyboard navigation, the skip-to-content link, and visible focus states.
 - Use semantic HTML: heading hierarchy, landmarks, lists, and buttons/links according to their actions.
