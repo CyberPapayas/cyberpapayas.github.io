@@ -2,6 +2,7 @@
 import editorial from '@cyberpapayas/brand/identity/editorial.json';
 import identity from '@cyberpapayas/brand/identity/identity.json';
 import registers from '@cyberpapayas/brand/assets/supergraphics/crosshair-asterisks.svg?url';
+import type { MarkdownInstance } from 'astro';
 import SiteLayout from './SiteLayout.astro';
 
 interface Props {
@@ -9,37 +10,62 @@ interface Props {
     title: string;
     description: string;
     label?: string;
+    technical?: string;
   };
 }
 
-const { title, description, label } = Astro.props.frontmatter;
+const { title, description, label, technical } = Astro.props.frontmatter;
+const technicalSections = import.meta.glob<MarkdownInstance<Record<string, unknown>>['Content']>(
+  '../partials/blog/*.md',
+  { eager: true, import: 'Content' },
+);
+const TechnicalContent = technical ? technicalSections[`../partials/blog/${technical}.md`] : undefined;
+
+if (technical && !TechnicalContent) {
+  throw new Error(`No se encontró la parte técnica «${technical}» de «${title}».`);
+}
 ---
 
 <SiteLayout title={`${title} — ${identity.name}`} {description} type="article">
-  <article class="shell entry">
-    <a class="text-link" href="/#blog"><span aria-hidden="true">←</span> Volver al blog</a>
-    <header>
-      <div>
-        <p class="entry-meta">{editorial.products.awareness.name}{label && ` · ${label}`}</p>
-        <h1>{title}</h1>
-        <p class="entry-description">{description}</p>
+  <article class="entry">
+    <div class="shell entry-main">
+      <a class="text-link" href="/#blog"><span aria-hidden="true">←</span> Volver al blog</a>
+      <header>
+        <div>
+          <p class="entry-meta">{editorial.products.awareness.name}{label && ` · ${label}`}</p>
+          <h1>{title}</h1>
+          <p class="entry-description">{description}</p>
+        </div>
+        <div class="entry-graphic" aria-hidden="true">
+          <img src={registers} width="720" height="480" alt="" />
+        </div>
+      </header>
+      <div class="entry-body">
+        <slot />
       </div>
-      <div class="entry-graphic" aria-hidden="true">
-        <img src={registers} width="720" height="480" alt="" />
-      </div>
-    </header>
-    <div class="entry-body">
-      <slot />
     </div>
-    <a class="text-link manual-link" href="/#manual">Ver el manual de cibercuidados <span aria-hidden="true">→</span></a>
+    {TechnicalContent && (
+      <section id="parte-tecnica" class="entry-technical" aria-labelledby="technical-label">
+        <div class="shell">
+          <p id="technical-label" class="entry-meta">Parte técnica</p>
+          <div class="entry-body">
+            <TechnicalContent />
+          </div>
+        </div>
+      </section>
+    )}
+    <div class="shell entry-actions">
+      <a class="text-link manual-link" href="/#manual">Ver el manual de cibercuidados <span aria-hidden="true">→</span></a>
+    </div>
   </article>
 </SiteLayout>
 
 <style>
   .entry {
-    padding-block: clamp(1.25rem, 4vw, 3.5rem) clamp(2.5rem, 7vw, 6rem);
     border-bottom: 1px solid var(--rule);
   }
+  .entry-main { padding-top: clamp(1.25rem, 4vw, 3.5rem); }
+  .entry-actions { padding-block: 1.5rem clamp(2.5rem, 7vw, 6rem); }
   .entry header {
     display: grid;
     gap: clamp(1rem, 3vw, 2.5rem);
@@ -99,8 +125,22 @@ const { title, description, label } = Astro.props.frontmatter;
     font-size: clamp(1.45rem, 3vw, 2.2rem);
     line-height: 1.13;
   }
+  .entry-technical {
+    margin-top: clamp(2rem, 5vw, 4.5rem);
+    padding-block: clamp(1.75rem, 5vw, 4rem);
+    background: var(--dark-bg);
+    color: var(--dark-ink);
+    color-scheme: dark;
+    overflow-wrap: anywhere;
+  }
+  .entry-technical .entry-meta { color: var(--dark-accent); }
+  .entry-technical .entry-meta::before { background: currentColor; }
+  .entry-technical .entry-body > :global(h2:first-child) {
+    margin-top: .45rem;
+    font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+  }
+  .entry-technical :global(pre) { overflow-x: auto; }
   .manual-link {
-    margin-top: 1.5rem;
     padding-inline: .65rem;
     background: var(--papaya-bg);
     color: var(--papaya-ink);

@@ -1,0 +1,9 @@
+## Balizas, sondeos y reasociación
+
+IEEE 802.11-2024 define las **tramas de gestión** (*management frames*), mensajes que los equipos Wi-Fi usan para anunciar redes, buscarlas y conectarse. Las balizas, las solicitudes de sondeo y las solicitudes de reasociación son tres tipos de estas tramas. [IEEE 802.11-2024, estándar para redes locales inalámbricas](https://standards.ieee.org/ieee/1531/10548/).
+
+Un punto de acceso, como un router, emite **balizas** (*beacons*) a intervalos regulares. El glosario de Microsoft describe su propósito como «<span lang="en">to announce the presence of the network</span>» («anunciar la presencia de la red», traducción propia). Una baliza puede incluir el **SSID** (*Service Set Identifier*), el nombre con el que la red aparece en tu celular aunque nadie esté conectado. [Glosario de Microsoft sobre balizas Wi-Fi](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nct/00fd86a7-4a07-473d-802e-652e67c181b0).
+
+Cuando un celular busca redes de forma activa, puede enviar una **solicitud de sondeo** (*probe request*). Algunas solicitudes mencionan una red por nombre y otras preguntan qué redes hay cerca. Si la solicitud incluye un SSID, eso solo indica que el equipo preguntó por ese nombre en ese momento. Confirmar una conexión o reconstruir un historial requiere otro tipo de evidencia. [Guía de Apple sobre privacidad de Wi-Fi](https://support.apple.com/es-lamr/guide/security/sec31e483abf/web).
+
+Un celular que ya está conectado puede buscar otro punto de acceso de la misma red. La **solicitud de reasociación** (*reassociation request*) le pide al nuevo punto de acceso que acepte el cambio. Por ejemplo, al subir al segundo piso de una biblioteca, puedes seguir usando el mismo Wi-Fi aunque el celular cambie al equipo que da cobertura en ese piso. [Guía de Apple sobre cambios de punto de acceso](https://support.apple.com/es-lamr/guide/deployment/dep98f116c0f/web).

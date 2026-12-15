@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import editorial from '@cyberpapayas/brand/identity/editorial.json';
 import identity from '@cyberpapayas/brand/identity/identity.json';
+import visual from '@cyberpapayas/brand/identity/visual.json';
 import arcs from '@cyberpapayas/brand/assets/supergraphics/concentric-arcs.svg?raw';
 import photography from '@cyberpapayas/brand/assets/editorial/catalog.json';
 import telescope from '@cyberpapayas/brand/assets/editorial/parkes-radio-telescope.webp';
@@ -17,6 +18,17 @@ const description = 'Actualidad, divulgación, investigación y aprendizaje prá
 const manualTitle = 'Manual de cibercuidados en tiempos de persecución';
 const coverPhoto = photography.images.find(({ id }) => id === 'parkes-radio-telescope')!;
 const [heroLead, ...heroTitle] = slogan.split(' ');
+const { background, foreground, accent } = visual.colorComposition.percentByRole;
+const copyWidth = 54;
+const photoWidth = 100 - copyWidth;
+// En escritorio, el pie blanco ocupa solo la columna de la foto.
+// Su fila también aporta carbón en la columna de texto.
+const captionTrack = accent * copyWidth / photoWidth;
+const openingGrid = {
+  '--opening-mobile-rows': `${background}fr ${foreground}fr auto ${accent}fr`,
+  '--opening-desktop-columns': `${copyWidth}% minmax(0, 1fr)`,
+  '--opening-desktop-rows': `${background}fr ${foreground - captionTrack}fr ${captionTrack}fr`,
+};
 const blogPosts = [
   { ...wifiPost, url: wifiPostUrl },
   { ...samplePost, url: samplePostUrl },
@@ -38,50 +50,45 @@ const steps = messages.map((message) => ({
 const firstStep = steps[0];
 ---
 <SiteLayout {title} {description}>
-  <section class="brand-opening" aria-labelledby="hero-title">
-    <div class="shell hero">
-      <div class="hero-copy">
+  <section class="brand-opening" aria-labelledby="hero-title" style={openingGrid}>
+    <div class="hero-copy">
+      <div class="hero-heading">
         <p class="eyebrow">Medio editorial independiente</p>
         <h1 id="hero-title">{heroLead}{' '}<span>{heroTitle.join(' ')}</span></h1>
         <p class="intro">Entiende qué pasa en el mundo digital, cómo funciona y qué puedes hacer al respecto.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#manual">{manualTitle} <span aria-hidden="true">↓</span></a>
-          <div class="hero-links">
-            <a class="text-link" href="#lineas">Explorar las líneas <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#demo">Ver un ejemplo <span aria-hidden="true">↘</span></a>
-          </div>
-        </div>
       </div>
-      <figure class="cover">
-        <div class="cover-image">
-          <Image
-            class="cover-photo"
-            src={telescope}
-            alt={coverPhoto.alt}
-            width={1200}
-            widths={[400, 640, 800, 1200]}
-            sizes="(min-width: 90rem) 450px, (min-width: 53rem) 32vw, 69vw"
-            format="webp"
-            loading="eager"
-            fetchpriority="high"
-          />
-          <div class="cover-arcs" aria-hidden="true" set:html={arcs}></div>
-        </div>
-        <figcaption>
-          <span class="cover-note">
-            <span class="cover-title">{coverPhoto.title}</span>
-            <span>Ondas ilustrativas</span>
-          </span>
-          <span class="cover-credit">
-            <span class="cover-source">
-              <a href={coverPhoto.source}>{coverPhoto.credit}</a>
-              <a class="cover-license" href={coverPhoto.licenseUrl}>{coverPhoto.license}</a>
-            </span>
-            <span class="cover-treatment">Recorte y blanco y negro</span>
-          </span>
-        </figcaption>
-      </figure>
     </div>
+    <div class="hero-actions">
+      <a class="hero-primary" href="#manual">{manualTitle} <span aria-hidden="true">↓</span></a>
+      <div class="hero-links">
+        <a class="text-link" href="#lineas">Explorar las líneas <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#demo">Ver un ejemplo <span aria-hidden="true">↘</span></a>
+      </div>
+    </div>
+    <figure class="cover">
+      <div class="cover-image">
+        <Image
+          class="cover-photo"
+          src={telescope}
+          alt={coverPhoto.alt}
+          width={1200}
+          widths={[400, 640, 800, 1200, 1600]}
+          sizes={`(min-width: 53rem) ${photoWidth}vw, 100vw`}
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="cover-arcs" aria-hidden="true" set:html={arcs}></div>
+      </div>
+      <figcaption>
+        <p><strong>{coverPhoto.title}</strong> · Ondas ilustrativas</p>
+        <p>
+          <a href={coverPhoto.source}>{coverPhoto.credit}</a>{' · '}
+          <a class="cover-license" href={coverPhoto.licenseUrl}>{coverPhoto.license}</a>{' · '}
+          Recorte y blanco y negro
+        </p>
+      </figcaption>
+    </figure>
   </section>
 
   <section class="shell manual-section" id="manual" tabindex="-1" aria-labelledby="manual-title">
@@ -254,18 +261,26 @@ const firstStep = steps[0];
   h2 { font-size: clamp(2.15rem, 5vw, 4.15rem); line-height: 1; }
 
   .brand-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--opening-mobile-rows);
+    container-type: inline-size;
     margin-bottom: clamp(1.9rem, 4vw, 3.65rem);
+  }
+  .hero-copy, .hero-actions {
+    min-width: 0;
+    display: grid;
+    align-content: center;
+    padding-inline: clamp(1rem, 4cqi, 4rem);
+  }
+  .hero-copy {
+    grid-row: 1;
+    padding-block: clamp(1.65rem, 4.6cqi, 4.65rem);
     background: var(--papaya-bg);
     color: var(--papaya-ink);
   }
-  .hero {
-    display: grid;
-    align-items: center;
-    gap: clamp(1.35rem, 3.8vw, 3.6rem);
-    padding-block: clamp(1.55rem, 4vw, 4.15rem) clamp(2rem, 4.5vw, 4.2rem);
-  }
-  .hero-copy { min-width: 0; container-type: inline-size; }
-  .eyebrow, .metadata, figcaption {
+  .hero-heading { min-width: 0; container-type: inline-size; }
+  .eyebrow, .metadata, .cover figcaption {
     font: 400 .75rem/1.45 var(--font-mono);
   }
   .eyebrow, .metadata { letter-spacing: .055em; text-transform: uppercase; }
@@ -276,15 +291,15 @@ const firstStep = steps[0];
     height: .2rem;
     background: var(--papaya-bg);
   }
-  .hero .eyebrow::before { background: var(--papaya-accent); }
-  .hero h1 {
+  .hero-copy .eyebrow::before { background: var(--papaya-accent); }
+  .hero-copy h1 {
     margin-top: .75rem;
     font-size: clamp(1.72rem, 14.7cqi, 5.2rem);
     line-height: .99;
     letter-spacing: -.075em;
     overflow-wrap: anywhere;
   }
-  .hero h1 span {
+  .hero-copy h1 span {
     display: block;
     font-weight: var(--weight-subheading);
   }
@@ -294,9 +309,16 @@ const firstStep = steps[0];
     font-size: clamp(1.04rem, 1.65vw, 1.32rem);
     line-height: 1.45;
   }
-  .hero-actions { display: grid; justify-items: start; gap: .25rem; margin-top: 1.3rem; }
+  .hero-actions {
+    grid-row: 2;
+    justify-items: start;
+    gap: .35rem;
+    padding-block: 1rem;
+    background: var(--papaya-ink);
+    color: var(--papaya-accent);
+  }
   .hero-links { display: flex; flex-wrap: wrap; gap: 0 clamp(.85rem, 2.3vw, 1.8rem); }
-  .button {
+  .hero-primary {
     display: inline-flex;
     min-height: 3rem;
     max-width: 100%;
@@ -304,30 +326,32 @@ const firstStep = steps[0];
     align-items: center;
     justify-content: space-between;
     padding: .6rem .85rem;
+    border: 1px solid var(--papaya-bg);
     font-weight: var(--weight-subheading);
     text-decoration: none;
   }
-  .primary { background: var(--papaya-ink); color: var(--papaya-accent); }
-  .primary:hover { background: var(--papaya-accent); color: var(--papaya-ink); }
-  .primary:focus-visible { outline-color: var(--papaya-ink); }
+  .hero-primary span { color: var(--papaya-bg); }
+  .hero-primary:hover { text-decoration: underline; }
 
   .cover {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 3 / 5;
     min-width: 0;
-    border: 1px solid var(--papaya-ink);
   }
   .cover-image {
-    --cover-grid: color-mix(in srgb, var(--papaya-ink) 25%, var(--papaya-bg));
+    --cover-grid: color-mix(in srgb, var(--papaya-accent) 28%, transparent);
     position: relative;
     overflow: hidden;
     isolation: isolate;
     aspect-ratio: 1.28;
-    background: var(--papaya-bg);
+    background: var(--papaya-ink);
   }
   .cover-image::after {
     content: "";
     position: absolute;
     inset: 0 0 0 74%;
-    border-inline-start: 1px solid var(--papaya-ink);
+    border-inline-start: 1px solid var(--cover-grid);
     background-image:
       linear-gradient(to bottom, var(--cover-grid) 1px, transparent 1px),
       linear-gradient(to right, var(--cover-grid) 1px, transparent 1px);
@@ -335,7 +359,9 @@ const firstStep = steps[0];
     background-position: -1px -1px;
   }
   .cover-photo {
-    width: 74%;
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 33%;
@@ -358,20 +384,16 @@ const firstStep = steps[0];
     height: auto;
     filter: drop-shadow(0 0 1px var(--papaya-accent));
   }
-  figcaption {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: .45rem 1rem;
-    padding: .6rem .75rem;
-    border-top: 1px solid var(--papaya-ink);
+  .cover figcaption {
+    align-content: center;
+    padding: .375rem clamp(1rem, 4cqi, 4rem);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
     background: var(--papaya-accent);
     color: var(--muted);
   }
-  .cover-note { display: grid; }
-  .cover-title { color: var(--light-ink); }
-  .cover-source { display: flex; flex-wrap: wrap; gap: .05rem .65rem; }
+  .cover figcaption strong { color: var(--papaya-ink); }
   .cover-license { white-space: nowrap; }
-  .cover-treatment { display: block; }
 
   .editorial-section { padding-bottom: clamp(2.6rem, 6vw, 5.5rem); }
   .editorial-title {
@@ -524,18 +546,24 @@ const firstStep = steps[0];
     .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 53rem) {
-    .hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
-    .hero h1 { font-size: clamp(1.72rem, 14.7cqi, 6.5rem); }
+    .brand-opening {
+      grid-template-columns: var(--opening-desktop-columns);
+      grid-template-rows: var(--opening-desktop-rows);
+    }
+    .hero-copy, .hero-actions {
+      grid-column: 1;
+      padding-inline-start: max(clamp(1rem, 4cqi, 4rem), calc((100cqi - 83rem) / 2));
+    }
+    .hero-copy h1 { font-size: clamp(1.72rem, 14.7cqi, 6.5rem); }
+    .hero-actions { grid-row: 2 / 4; }
+    .cover { grid-area: 1 / 2 / 4; }
+    .cover-image { grid-row: 1 / 3; aspect-ratio: auto; }
+    .cover figcaption { padding-inline: clamp(1rem, 2.8cqi, 2.75rem); }
     .manual-panel { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
     .manual-copy { border-inline-start: 1px solid var(--rule); padding-inline-start: clamp(1.2rem, 3.5vw, 3.5rem); }
     .demo-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
   }
   @media (min-width: 68rem) {
     .editorial-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, .85fr); }
-  }
-  @media (min-width: 78rem) {
-    figcaption { grid-template-columns: auto 1fr; }
-    .cover-source { justify-content: end; }
-    .cover-credit { text-align: end; }
   }
 </style>

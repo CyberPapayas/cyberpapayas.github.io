@@ -27,7 +27,7 @@ Astro genera el sitio estático en `dist/`. No se versionan `dist/`, `.astro/` n
 ## Paquete `@cyberpapayas/brand`
 
 El sitio consume el paquete privado de identidad visual y verbal CyberPapayas.
-Actualmente `package.json` lo resuelve desde `../brand/cyberpapayas-brand-0.4.0.tgz`,
+Actualmente `package.json` lo resuelve desde `../brand/cyberpapayas-brand-0.5.1.tgz`,
 un archivo generado en el repositorio hermano `brand`.
 
 Incluye tokens (`tokens/colors.json`, `tokens/typography.json`, `tokens/logo.json`),
