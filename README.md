@@ -45,6 +45,22 @@ ejemplo como `C:\ruta\al\brand\...`: debe ser la ruta real del archivo.
 La fuente normativa y las instrucciones para consultar o generar el paquete están en
 el [repositorio privado CyberPapayas/brand](https://github.com/CyberPapayas/brand).
 
+## Paquete `@cyberpapayas/production`
+
+El proyecto también incluye el paquete privado de procesos editoriales, actualmente
+resuelto desde `../production/cyberpapayas-production-0.1.0.tgz`. Contiene la
+composición y los flujos de producción, esquemas JSON, plantillas, ejemplos y
+scripts de validación. Sus rutas públicas se definen en el `package.json` del paquete;
+por ejemplo:
+
+```js
+import workflow from '@cyberpapayas/production/workflow.json';
+```
+
+Para una instalación limpia, el archivo `.tgz` debe estar disponible en la ruta
+relativa indicada antes de ejecutar `npm.cmd ci`. Al actualizarlo, actualiza la
+dependencia y `package-lock.json`, y valida el sitio con `npm.cmd run build`.
+
 ## GitHub Pages
 
 - URL: https://cyberpapayas.github.io/
