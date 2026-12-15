@@ -38,9 +38,23 @@ jobs:
             exit 1
           fi
 
-          mkdir -p ../brand ../production
-          gh release download v0.5.1 --repo CyberPapayas/brand --pattern cyberpapayas-brand-0.5.1.tgz --dir ../brand
-          gh release download v0.1.0 --repo CyberPapayas/production --pattern cyberpapayas-production-0.1.0.tgz --dir ../production
+          download_package() {
+            local package="$1" repo="CyberPapayas/$1"
+            local version asset destination tag
+            version=$(node -p 'require("./package-lock.json").packages["node_modules/@cyberpapayas/" + process.argv[1]].version' "$package")
+            tag="v$version"
+            asset="cyberpapayas-$package-$version.tgz"
+            destination="../$package"
+            mkdir -p "$destination"
+            echo "Downloading $asset from $repo $tag"
+            if ! gh release download "$tag" --repo "$repo" --pattern "$asset" --dir "$destination"; then
+              echo "::error::Could not download $asset from $repo $tag. Check that the release is published, the asset is attached, and CYBERPAPAYAS_PACKAGES_TOKEN has Contents read access to $repo."
+              return 1
+            fi
+          }
+
+          download_package brand
+          download_package production
       - name: Install locked dependencies
         run: npm ci
       - name: Build Astro site

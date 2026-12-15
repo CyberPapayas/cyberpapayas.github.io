@@ -89,7 +89,12 @@ relativas del lockfile antes de ejecutar `npm ci` y desactiva la caché de npm p
 mantener los paquetes privados fuera de la caché compartida de Actions.
 
 Al actualizar un paquete, publica el archivo con una nueva etiqueta y actualiza
-su referencia en `package.json`, `package-lock.json` y `.github/workflows/deploy.yml`.
+su referencia en `package.json` y `package-lock.json`. El workflow lee la versión
+del lockfile para localizar el release y su archivo adjunto.
+
+Para descargar e instalar los paquetes de los releases marcados como **Latest**
+y compilar el sitio, ejecuta `npm.cmd run update:cyberpapaya-packages` con GitHub
+CLI autenticada y acceso a ambos repositorios privados.
 
 ## Estado inicial
 
