@@ -67,10 +67,29 @@ dependencia y `package-lock.json`, y valida el sitio con `npm.cmd run build`.
 
 - URL: https://cyberpapayas.github.io/
 - En Settings > Pages, Source debe ser GitHub Actions.
-- `.github/workflows/deploy.yml` compila los pull requests y publica los cambios enviados a `main`. También admite ejecución manual desde Actions.
+- `.github/workflows/deploy.yml` compila los pull requests de ramas del propio repositorio y publica los cambios enviados a `main`. También admite ejecución manual desde Actions. Las compilaciones de pull requests de forks y de Dependabot se omiten porque requieren acceso a paquetes privados.
 - Se usa `package-lock.json` para instalar las versiones bloqueadas. No ejecutar actualizaciones de Astro sin revisarlas.
 - El sitio se publica en la raíz: no requiere `base` con el nombre del repositorio.
 - No se ha configurado un dominio personalizado ni un archivo `CNAME`.
+
+### Paquetes privados en GitHub Actions
+
+Adjunta los `.tgz` que coinciden con el `integrity` de `package-lock.json` a los
+releases de los repositorios privados:
+
+| Repositorio | Etiqueta | Archivo adjunto |
+| --- | --- | --- |
+| `CyberPapayas/brand` | `v0.5.1` | `cyberpapayas-brand-0.5.1.tgz` |
+| `CyberPapayas/production` | `v0.1.0` | `cyberpapayas-production-0.1.0.tgz` |
+
+En el repositorio del sitio, crea el secreto de Actions `CYBERPAPAYAS_PACKAGES_TOKEN`
+con un token de acceso personal de granularidad fina para esos dos repositorios y
+permiso **Contents: Read-only**. El workflow descarga los archivos en las rutas
+relativas del lockfile antes de ejecutar `npm ci` y desactiva la caché de npm para
+mantener los paquetes privados fuera de la caché compartida de Actions.
+
+Al actualizar un paquete, publica el archivo con una nueva etiqueta y actualiza
+su referencia en `package.json`, `package-lock.json` y `.github/workflows/deploy.yml`.
 
 ## Estado inicial
 

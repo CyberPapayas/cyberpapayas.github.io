@@ -16,6 +16,10 @@ concurrency:
 
 jobs:
   build:
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,7 +28,19 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
+          package-manager-cache: false
+      - name: Download locked private packages
+        env:
+          GH_TOKEN: ${{ secrets.CYBERPAPAYAS_PACKAGES_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Set the CYBERPAPAYAS_PACKAGES_TOKEN Actions secret with read access to CyberPapayas/brand and CyberPapayas/production."
+            exit 1
+          fi
+
+          mkdir -p ../brand ../production
+          gh release download v0.5.1 --repo CyberPapayas/brand --pattern cyberpapayas-brand-0.5.1.tgz --dir ../brand
+          gh release download v0.1.0 --repo CyberPapayas/production --pattern cyberpapayas-production-0.1.0.tgz --dir ../production
       - name: Install locked dependencies
         run: npm ci
       - name: Build Astro site
