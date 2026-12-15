@@ -1,17 +1,23 @@
 ---
+import { Image } from 'astro:assets';
 import colors from '@cyberpapayas/brand/tokens/colors.json';
 import typography from '@cyberpapayas/brand/tokens/typography.json';
 import editorial from '@cyberpapayas/brand/identity/editorial.json';
 import identity from '@cyberpapayas/brand/identity/identity.json';
-import wordmark from '@cyberpapayas/brand/assets/logos/imagotipo-dark.svg?url';
-import isotype from '@cyberpapayas/brand/assets/logos/isotipo-papaya.svg?url';
-import grid from '@cyberpapayas/brand/assets/supergraphics/grid-modular.svg?url';
+import '@cyberpapayas/brand/assets/fonts/fonts.css';
+import wordmark from '@cyberpapayas/brand/assets/logos/imagotipo.svg?url';
+import isotype from '@cyberpapayas/brand/assets/logos/isotipo.svg?url';
+import arcs from '@cyberpapayas/brand/assets/supergraphics/concentric-arcs.svg?url';
+import photography from '@cyberpapayas/brand/assets/editorial/catalog.json';
+import telescope from '@cyberpapayas/brand/assets/editorial/parkes-radio-telescope.webp';
 import example from '@cyberpapayas/production/examples/papayazo.json';
 
 const { name, slogan, brandProfile } = identity;
 const title = `${name} — ${slogan}`;
 const description = 'Actualidad, divulgación, investigación y aprendizaje práctico en ciberseguridad y cultura digital.';
 const github = 'https://github.com/CyberPapayas';
+const coverPhoto = photography.images.find(({ id }) => id === 'parkes-radio-telescope')!;
+const [heroLead, ...heroTitle] = slogan.split(' ');
 const products = [
   { ...editorial.products.news, mode: 'papaya', description: 'Qué pasó, a quién afecta y por qué importa.' },
   { ...editorial.products.awareness, mode: 'light', description: 'Explicaciones y hábitos para cuidar tu vida digital.' },
@@ -59,7 +65,7 @@ const firstStep = steps[0];
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={cssTokens['--dark-bg']} />
+    <meta name="theme-color" content={cssTokens['--light-bg']} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={Astro.site} />
     <meta property="og:type" content="website" />
@@ -71,43 +77,63 @@ const firstStep = steps[0];
   </head>
   <body style={cssTokens}>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="masthead">
-      <header class="shell site-header">
+    <header class="site-header">
+      <div class="shell header-layout">
         <a class="wordmark" href="/" aria-label={`${name}, inicio`}>
-          <img src={wordmark} width="194" height="27" alt="" />
+          <img src={wordmark} width="220" height="31" alt="" />
         </a>
         <nav aria-label="Navegación principal">
-          <a href="#lineas">Líneas editoriales</a>
-          <a href={github}>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="nav-section" href="#lineas">Líneas editoriales</a>
+          <a class="nav-section" href="#demo">Demostración</a>
+          <a class="nav-github" href={github}>GitHub <span aria-hidden="true">↗</span></a>
         </nav>
-      </header>
-    </div>
-    <main id="contenido" tabindex="-1">
-      <div class="masthead">
-        <section class="shell hero" aria-labelledby="hero-title">
-          <div class="hero-copy">
-            <p class="kicker">Medio editorial independiente</p>
-            <h1 id="hero-title">Ciberseguridad <span>para tod@s.</span></h1>
-            <p class="intro">Entiende qué pasa en el mundo digital, cómo funciona y qué puedes hacer al respecto.</p>
-            <div class="hero-actions">
-              <a class="button primary" href="#lineas">Líneas editoriales <span aria-hidden="true">↓</span></a>
-              <a class="text-link" href="#demo">Ver un ejemplo <span aria-hidden="true">↘</span></a>
-            </div>
-          </div>
-          <div class="hero-graphic" aria-hidden="true">
-            <img class="grid-art" src={grid} width="720" height="480" alt="" />
-            <img class="isotype" src={isotype} width="200" height="200" alt="" />
-          </div>
-        </section>
       </div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <section class="shell hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Medio editorial independiente</p>
+          <h1 id="hero-title">{heroLead}{' '}<span>{heroTitle.join(' ')}</span></h1>
+          <p class="intro">Entiende qué pasa en el mundo digital, cómo funciona y qué puedes hacer al respecto.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#lineas">Explorar las líneas <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#demo">Ver un ejemplo <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <figure class="cover">
+          <div class="cover-image">
+            <Image
+              class="cover-photo"
+              src={telescope}
+              alt={coverPhoto.alt}
+              width={1200}
+              widths={[400, 640, 800, 1200]}
+              sizes="(min-width: 90rem) 600px, (min-width: 53rem) 42vw, 92vw"
+              format="webp"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <img class="cover-arcs" src={arcs} width="720" height="480" alt="" />
+          </div>
+          <figcaption>
+            <span class="cover-title">{coverPhoto.title}</span>
+            <span class="cover-credit">
+              <a href={coverPhoto.source}>{coverPhoto.credit}</a>
+              <span aria-hidden="true"> · </span>
+              <a href={coverPhoto.licenseUrl}>{coverPhoto.license}</a>
+              <span class="cover-treatment">Recorte y blanco y negro</span>
+            </span>
+          </figcaption>
+        </figure>
+      </section>
 
       <section class="editorial-section" id="lineas" aria-labelledby="editorial-title">
         <div class="shell">
-          <h2 id="editorial-title">Líneas editoriales</h2>
+          <h2 class="editorial-title" id="editorial-title">Líneas editoriales</h2>
           <ul class="editorial-grid" role="list">
             {products.map(({ name, category, description, mode }) => (
               <li class="editorial-card" data-mode={mode}>
-                <p class="kicker">{category}</p>
+                <p class="metadata">{category}</p>
                 <h3>{name}</h3>
                 <p>{description}</p>
               </li>
@@ -119,13 +145,13 @@ const firstStep = steps[0];
       <section class="demo-section" id="demo" aria-labelledby="demo-title">
         <div class="shell demo-layout">
           <div class="demo-copy">
-            <p class="kicker">Demostración interactiva</p>
+            <p class="eyebrow">Demostración interactiva</p>
             <h2 id="demo-title">{example.editorialPiece.content.coverTitle}</h2>
             <p>{example.editorialPiece.content.explainer}</p>
           </div>
 
           <div class="diagram" data-diagram data-steps={JSON.stringify(steps)}>
-            <div class="diagram-visual" aria-hidden="true">
+            <div class="diagram-visual" aria-hidden="true" style={{ '--participant-count': participants.length }}>
               <div class="message-track"><span class="packet" data-packet style={{ left: firstStep.end }}></span></div>
               <ul class="participants" role="list">
                 {participants.map(({ id, label }) => (
@@ -158,8 +184,10 @@ const firstStep = steps[0];
 
     <footer class="site-footer">
       <div class="shell footer-layout">
-        <span>© 2026 {name}</span>
-        <span>{slogan}</span>
+        <div class="footer-signature">
+          <img src={isotype} width="38" height="38" alt="" />
+          <span>© 2026 {name}</span>
+        </div>
         <a href={github}>Encuéntranos en GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </footer>
@@ -258,20 +286,26 @@ const firstStep = steps[0];
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
   body {
+    --muted: color-mix(in srgb, var(--light-ink) 76%, var(--light-bg));
+    --rule: color-mix(in srgb, var(--light-ink) 25%, var(--light-bg));
+    --dark-rule: color-mix(in srgb, var(--dark-ink) 38%, var(--dark-bg));
+    --paper: color-mix(in srgb, var(--light-bg) 96%, var(--light-ink));
     margin: 0;
     font: 400 1rem/1.55 var(--font-body);
     color: var(--light-ink);
     background: var(--light-bg);
   }
-  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3, p, figure { margin: 0; }
+  h1, h2, h3 { font-weight: var(--weight-heading); letter-spacing: -.055em; }
+  h2 { font-size: clamp(2.15rem, 5vw, 4.15rem); line-height: 1; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .24em; }
   button { font: inherit; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   [hidden] { display: none !important; }
-  .shell { width: min(100% - 2.5rem, 77rem); margin-inline: auto; }
+  .shell { width: min(100% - clamp(2rem, 8vw, 8rem), 83rem); margin-inline: auto; }
   .skip-link {
-    position: absolute;
+    position: fixed;
     z-index: 2;
     inset: .75rem auto auto .75rem;
     padding: .75rem 1rem;
@@ -281,177 +315,243 @@ const firstStep = steps[0];
   }
   .skip-link:focus { transform: none; }
 
-  .masthead, .site-footer { background: var(--dark-bg); color: var(--dark-ink); }
-  .site-header, .footer-layout {
+  .site-header { border-top: 4px solid var(--papaya-bg); }
+  .header-layout, .footer-layout {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: .35rem 1rem;
-    padding-block: .9rem;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
   }
-  .site-header { border-bottom: 1px solid color-mix(in srgb, var(--dark-ink) 23%, transparent); }
+  .header-layout { min-height: 4.35rem; border-bottom: 1px solid var(--rule); }
   .wordmark, nav, .hero-actions { display: flex; align-items: center; }
   .wordmark { min-height: 2.75rem; }
-  .wordmark img { width: clamp(8.75rem, 17vw, 12.125rem); height: auto; }
-  nav { flex-wrap: wrap; gap: .35rem 1rem; }
+  .wordmark img { width: clamp(10rem, 20vw, 13.75rem); height: auto; }
+  nav { flex-wrap: wrap; gap: clamp(.7rem, 2.8vw, 2.5rem); }
   nav a, .text-link {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     gap: .5rem;
-    font-size: .875rem;
+    font-size: .94rem;
+    font-weight: var(--weight-subheading);
     text-decoration: none;
   }
+  nav .nav-section { display: none; }
   nav a:hover, .text-link:hover { text-decoration: underline; }
-  nav span, .text-link span { color: var(--papaya-bg); }
+  .nav-github { padding-inline: .7rem; box-shadow: inset 0 0 0 1px var(--rule); }
+  .nav-github:hover { background: var(--paper); }
 
   .hero {
     display: grid;
     align-items: center;
-    gap: clamp(2rem, 5vw, 5rem);
-    padding-block: clamp(2.75rem, 7vw, 6.5rem);
+    gap: clamp(1.6rem, 4vw, 4rem);
+    padding-block: clamp(1.9rem, 4.5vw, 4.75rem) clamp(2.5rem, 5.5vw, 5.25rem);
   }
-  .hero-copy { min-width: 0; }
-  .kicker {
-    font: 500 .75rem/1.4 var(--font-mono);
-    letter-spacing: .07em;
-    text-transform: uppercase;
+  .hero-copy { min-width: 0; container-type: inline-size; }
+  .eyebrow, .metadata, figcaption, .footer-layout {
+    font: 400 .75rem/1.45 var(--font-mono);
   }
-  .hero .kicker { color: var(--papaya-bg); }
-  h1, h2, h3 { font-weight: var(--weight-heading); letter-spacing: -.055em; }
+  .eyebrow, .metadata { letter-spacing: .055em; text-transform: uppercase; }
+  .eyebrow { display: flex; align-items: center; gap: .65rem; }
+  .eyebrow::before {
+    content: "";
+    flex: 0 0 1.35rem;
+    height: .2rem;
+    background: var(--papaya-bg);
+  }
   h1 {
     margin-top: .75rem;
-    font-size: clamp(2.45rem, 7.9vw, 6.1rem);
+    font-size: clamp(1.72rem, 14.7cqi, 5.2rem);
     line-height: .99;
+    letter-spacing: -.075em;
+    overflow-wrap: anywhere;
   }
-  h1 span { display: block; color: var(--papaya-bg); }
+  h1 span { display: block; }
   .intro {
     max-width: 34ch;
-    margin-top: 1.4rem;
-    color: color-mix(in srgb, var(--dark-ink) 82%, var(--dark-bg));
-    font-size: clamp(1.06rem, 1.9vw, 1.35rem);
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    color: var(--muted);
+    font-size: clamp(1.04rem, 1.65vw, 1.32rem);
+    line-height: 1.45;
   }
-  .hero-actions { flex-wrap: wrap; gap: .55rem 1.4rem; margin-top: 1.65rem; }
+  .hero-actions { flex-wrap: wrap; gap: .3rem clamp(.85rem, 2.3vw, 1.8rem); margin-top: 1.3rem; }
   .button {
     display: inline-flex;
     min-height: 3rem;
-    gap: 1.6rem;
+    gap: .8rem;
     align-items: center;
     justify-content: space-between;
-    padding: .6rem .9rem;
+    padding: .6rem .85rem;
     font-weight: var(--weight-subheading);
     text-decoration: none;
   }
   .primary { background: var(--papaya-bg); color: var(--papaya-ink); }
-  .primary:hover { background: var(--dark-ink); }
-  .hero-graphic {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1.24;
-    background: var(--papaya-bg);
-    color: var(--papaya-ink);
+  .primary:hover { background: var(--light-ink); color: var(--light-bg); }
+  .primary:focus-visible { outline-color: var(--light-ink); }
+
+  .cover { min-width: 0; }
+  .cover-image {
+    position: relative;
     overflow: hidden;
     isolation: isolate;
+    aspect-ratio: 1.27;
+    background: var(--paper);
   }
-  .hero-graphic img { grid-area: 1 / 1; }
-  .grid-art { width: 100%; height: 100%; object-fit: cover; opacity: .32; mix-blend-mode: multiply; }
-  .isotype { width: 62%; height: auto; }
+  .cover-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    filter: grayscale(1) contrast(1.1);
+  }
+  .cover-arcs {
+    position: absolute;
+    left: 56%;
+    top: 41%;
+    width: 49%;
+    height: auto;
+    transform: translate(-37.5%, -50%);
+    pointer-events: none;
+  }
+  figcaption {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .15rem .8rem;
+    padding-top: .6rem;
+    color: var(--muted);
+  }
+  .cover-title { color: var(--light-ink); }
+  .cover-treatment { display: block; }
 
-  .editorial-section, .demo-section { padding-block: clamp(2.9rem, 6vw, 5.35rem); }
-  h2 { font-size: clamp(2rem, 4.3vw, 3.65rem); line-height: 1.05; }
+  .editorial-section { padding-bottom: clamp(2.6rem, 6vw, 5.5rem); }
+  .editorial-title {
+    padding-top: .7rem;
+    border-top: 2px solid var(--light-ink);
+  }
   .editorial-grid {
     display: grid;
-    gap: .65rem;
+    gap: 1px;
     padding: 0;
-    margin: 1.6rem 0 0;
+    margin: clamp(1.2rem, 2.5vw, 1.9rem) 0 0;
+    border: 1px solid var(--rule);
+    background: var(--rule);
     list-style: none;
   }
   .editorial-card {
+    display: flex;
     min-width: 0;
-    border: 1px solid color-mix(in srgb, var(--light-ink) 16%, transparent);
-    padding: clamp(1rem, 2.4vw, 1.65rem);
+    flex-direction: column;
+    padding: clamp(1rem, 2vw, 1.65rem);
+    background: var(--light-bg);
   }
   .editorial-card[data-mode="papaya"] { background: var(--papaya-bg); color: var(--papaya-ink); }
   .editorial-card[data-mode="dark"] { background: var(--dark-bg); color: var(--dark-ink); }
-  .editorial-card h3 { font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.12; margin-block: .65rem .45rem; }
-  .editorial-card p:last-child { max-width: 35ch; }
+  .editorial-card h3 {
+    margin-block: clamp(.75rem, 2.7vw, 2.35rem) .4rem;
+    font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+    line-height: 1.04;
+  }
+  .editorial-card p:last-child { max-width: 28ch; }
 
-  .demo-section { background: color-mix(in srgb, var(--light-bg) 94%, var(--light-ink)); }
-  .demo-layout { display: grid; align-items: center; gap: clamp(1.55rem, 4.2vw, 4rem); }
-  .demo-copy h2 { margin-block: .5rem .85rem; }
-  .demo-copy > p:last-child { max-width: 42ch; font-size: 1.08rem; }
+  .demo-section {
+    padding-block: clamp(2.75rem, 6.5vw, 6rem);
+    background: var(--dark-bg);
+    color: var(--dark-ink);
+  }
+  .demo-layout { display: grid; align-items: center; gap: clamp(1.65rem, 5vw, 5rem); }
+  .demo-copy h2 { max-width: 14ch; margin-block: .6rem .85rem; }
+  .demo-copy > p:last-child {
+    max-width: 40ch;
+    color: color-mix(in srgb, var(--dark-ink) 83%, var(--dark-bg));
+    font-size: 1.08rem;
+  }
   .diagram {
     min-width: 0;
-    padding: clamp(.7rem, 2.2vw, 1.6rem);
-    border: 1px solid color-mix(in srgb, var(--light-ink) 20%, transparent);
-    background: var(--light-bg);
+    padding: clamp(.85rem, 2.4vw, 1.85rem);
+    border: 1px solid var(--dark-rule);
   }
-  .diagram-visual { border-bottom: 1px solid color-mix(in srgb, var(--light-ink) 17%, transparent); padding-block: .8rem 1.15rem; }
-  .message-track { position: relative; height: 1.6rem; }
+  .diagram-visual { border-bottom: 1px solid var(--dark-rule); }
+  .message-track { position: relative; height: 1.9rem; }
   .message-track::before {
     position: absolute;
-    inset: 50% 16.6667% auto;
-    border-top: 1px dashed color-mix(in srgb, var(--light-ink) 40%, transparent);
+    inset: 50% calc(50% / var(--participant-count)) auto;
+    border-top: 1px dashed color-mix(in srgb, var(--dark-ink) 55%, var(--dark-bg));
     content: "";
   }
   .packet {
     position: absolute;
     top: 50%;
-    width: .72rem;
+    width: .8rem;
     aspect-ratio: 1;
     background: var(--papaya-bg);
-    border: 1px solid var(--papaya-ink);
+    border: 1px solid var(--dark-bg);
     border-radius: 100%;
     transform: translate(-50%, -50%);
   }
   .participants {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--participant-count), minmax(0, 1fr));
     padding: 0;
     margin: 0;
     list-style: none;
   }
   .participants li {
-    padding: .4rem .1rem;
+    padding: .35rem .1rem .65rem;
     text-align: center;
     overflow-wrap: anywhere;
-    font: 500 clamp(.64rem, 1.3vw, .84rem)/1.3 var(--font-mono);
+    font: 400 clamp(.7rem, 1.3vw, .85rem)/1.3 var(--font-mono);
     border-bottom: 2px solid transparent;
   }
-  .participants .active { border-bottom-color: var(--papaya-bg); font-weight: 700; }
-  .step-caption { min-height: 5rem; padding-block: .8rem .55rem; overflow-wrap: anywhere; }
-  .step-label, .step-count { font: 500 .8rem/1.4 var(--font-mono); }
-  .step-caption p { margin-top: .25rem; font-size: .95rem; }
+  .participants .active { border-bottom-color: var(--papaya-bg); color: var(--papaya-bg); }
+  .step-caption { min-height: 5.5rem; padding-block: .85rem .65rem; overflow-wrap: anywhere; }
+  .step-label, .step-count { font: 400 .8rem/1.4 var(--font-mono); }
+  .step-label { color: var(--papaya-bg); }
+  .step-caption p { margin-top: .25rem; }
   .diagram-controls, .playback { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
-  .diagram-controls { justify-content: space-between; padding-top: .5rem; }
+  .diagram-controls { justify-content: space-between; gap: .65rem; }
   .diagram-controls button {
     min-width: 2.75rem;
     min-height: 2.75rem;
-    padding-inline: .55rem;
-    border: 1px solid var(--light-ink);
-    background: var(--light-bg);
-    color: var(--light-ink);
+    padding-inline: .65rem;
+    border: 1px solid var(--dark-rule);
+    background: var(--dark-bg);
+    color: var(--dark-ink);
     cursor: pointer;
   }
-  .diagram-controls .play { background: var(--dark-bg); color: var(--dark-ink); min-width: 6.6rem; }
-  .diagram-controls .play:focus-visible { outline-color: var(--light-ink); }
-  .diagram-controls button:enabled:hover { background: var(--papaya-bg); color: var(--papaya-ink); }
+  .diagram-controls .play {
+    min-width: 6.8rem;
+    background: var(--papaya-bg);
+    border-color: var(--papaya-bg);
+    color: var(--papaya-ink);
+    font-weight: var(--weight-subheading);
+  }
+  .diagram-controls button:enabled:hover { background: var(--dark-ink); color: var(--dark-bg); }
+  .diagram-controls button:focus-visible { outline-color: var(--dark-ink); }
   .diagram-controls button:disabled { opacity: .45; cursor: default; }
-  .static-steps { padding-inline-start: 1.2rem; }
-  .footer-layout { padding-block: 1.5rem; font: 500 .75rem/1.5 var(--font-mono); }
-  .footer-layout a { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .4rem; }
+  .static-steps { padding-inline-start: 1.25rem; }
 
-  @media (min-width: 37rem) {
+  .footer-layout { padding-block: 1.1rem; }
+  .footer-layout a, .footer-signature { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .55rem; }
+
+  @media (min-width: 34rem) {
     .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (min-width: 53rem) {
-    .shell { width: min(100% - 4.5rem, 77rem); }
-    .hero { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); }
-    h1 { font-size: clamp(2.9rem, 6.15vw, 6.1rem); }
-    .demo-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  @media (min-width: 42rem) {
+    .header-layout { min-height: 4.8rem; }
+    nav .nav-section { display: inline-flex; }
+    .nav-github { padding-inline: .95rem; }
   }
-  @media (min-width: 69rem) {
+  @media (min-width: 53rem) {
+    .hero { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+    h1 { font-size: clamp(1.72rem, 14.7cqi, 6.5rem); }
+    .demo-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  }
+  @media (min-width: 68rem) {
     .editorial-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (min-width: 78rem) {
+    figcaption { grid-template-columns: auto 1fr; }
+    .cover-credit { text-align: end; }
   }
 </style>
