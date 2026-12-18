@@ -41,16 +41,26 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     </section>
     <section class="panel" hidden>
       <h2 tabindex="-1">Revisa tus prácticas actuales</h2>
-      <p>Elige «No sé» cuando necesites comprobar algo. Quedará pendiente de revisión.</p>
+      <p>Elige «No sé» para dejar algo por confirmar. Usa «No aplica» si no utilizas esa aplicación o servicio.</p>
       {data.activos.map(asset => (
         <article data-asset={asset.id}>
           <h3>{asset.nombre}</h3>
-          <fieldset>
-            <legend>{asset.pregunta}</legend>
-            {['Sí', 'No', 'No sé'].map(value => (
-              <label><input type="radio" name={`care-${asset.id}`} value={value} />{value}</label>
-            ))}
-          </fieldset>
+          {[asset, ...data.controles.filter(control => control.activo === asset.id)].map(control => (
+            <fieldset>
+              <legend>{control.pregunta}</legend>
+              {['Sí', 'No', 'No sé', ...('activo' in control && control.id !== 'phishing' ? ['No aplica'] : [])].map(value => (
+                <label><input type="radio" name={`care-${control.id}`} value={value} />{value}</label>
+              ))}
+            </fieldset>
+          ))}
+          {asset.id === 'correo' && (
+            <fieldset id="signals">
+              <legend>¿Reconoces alguna de estas señales en un mensaje reciente? Marca las que recuerdes, sin copiar el mensaje.</legend>
+              {['Menciona un proyecto o contacto real', 'Presiona para actuar con urgencia', 'El dominio o remitente cambia ligeramente', 'Pide abrir un adjunto inesperado o entregar un código'].map(signal => (
+                <label><input type="checkbox" name="signal" value={signal} />{signal}</label>
+              ))}
+            </fieldset>
+          )}
         </article>
       ))}
     </section>
@@ -78,7 +88,14 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
       <p id="profile"></p>
       <p>Ordenamos tus prioridades multiplicando importancia por probabilidad. El resultado refleja tu valoración. Las situaciones sin puntuación quedan al final para que puedas revisarlas.</p>
       <div id="results"></div>
-      <p>Como referencia para revisar tu plan, consulta la <a href="https://ssd.eff.org/module/your-security-plan" rel="noreferrer">guía de seguridad de EFF (en inglés)</a>.</p>
+      <h3>Guías de referencia en inglés</h3>
+      <ul>
+        <li><a href="https://ssd.eff.org/module/your-security-plan" rel="noreferrer">EFF · Plan de seguridad</a></li>
+        <li><a href="https://pages.nist.gov/800-63-4/sp800-63b.html" rel="noreferrer">NIST · Autenticación y contraseñas</a></li>
+        <li><a href="https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself" rel="noreferrer">FTC · Sustitución de SIM</a></li>
+        <li><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" rel="noreferrer">EFF · Elección de una VPN</a></li>
+        <li><a href="https://cpj.org/2023/06/digital-safety-guidance-for-journalists-in-exile/" rel="noreferrer">CPJ · Protección de periodistas</a></li>
+      </ul>
     </section>
     <p id="warning" role="alert"></p>
     <div class="actions">
@@ -116,11 +133,28 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     previousSuggestions = suggested;
   }
 
-  function finding(asset: typeof data.activos[number], answers: FormData) {
-    const answer = answers.get('care-' + asset.id);
-    if (answer === 'Sí') return 'Según tu respuesta, ya aplicas este cuidado.';
-    if (answer === 'No') return asset.debilidad;
-    return 'Por confirmar · ' + asset.pregunta;
+  type Asset = typeof data.activos[number];
+
+  function checks(asset: Asset, answers: FormData) {
+    const controls = data.controles.filter(control => control.activo === asset.id);
+    return [asset, ...controls].map(control => ({
+      control, answer: answers.get('care-' + control.id),
+    })).filter(check => check.answer !== 'No aplica');
+  }
+
+  function finding(asset: Asset, answers: FormData) {
+    const items = checks(asset, answers);
+    const pending = items.filter(item => item.answer === 'No sé').length;
+    const gaps = items.filter(item => item.answer === 'No').length;
+    return `Prácticas que ya aplicas · ${items.length - gaps - pending} de ${items.length}. Por revisar · ${gaps}. Por confirmar · ${pending}.`;
+  }
+
+  function addLine(parent: HTMLElement, label: string, text: string) {
+    const line = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = label + ' · ';
+    line.append(strong, text);
+    parent.append(line);
   }
 
   function manual(answers: FormData) {
@@ -138,19 +172,29 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
       heading.textContent = asset.nombre;
       article.append(heading);
       const priority = score ? `${value} × ${chance} = ${score} de 25` : 'Por valorar';
-      const care = answers.get('care-' + asset.id);
-      for (const [label, text] of [
-        ['Prioridad', priority],
-        ['Posible situación', asset.amenaza],
-        ['Tu práctica', finding(asset, answers)],
-        ['Qué hacer', care === 'Sí' ? asset.revision : asset.cuidado],
-        ['Si ocurre', asset.respuesta],
-      ]) {
-        const line = document.createElement('p');
-        const strong = document.createElement('strong');
-        strong.textContent = label + ' · ';
-        line.append(strong, text);
-        article.append(line);
+      addLine(article, 'Prioridad', priority);
+      addLine(article, 'Posible situación', asset.amenaza);
+      for (const { control, answer } of checks(asset, answers)) {
+        const section = document.createElement('section');
+        if (control.id !== asset.id) {
+          const title = document.createElement('h4');
+          title.textContent = control.nombre;
+          section.append(title);
+        }
+        if (answer === 'Sí') {
+          addLine(section, 'Ya lo aplicas', control.pregunta + ' Sí.');
+          addLine(section, 'Mantenimiento', control.revision);
+        } else {
+          if (answer === 'No') addLine(section, 'Exposición', control.debilidad);
+          else addLine(section, 'Por confirmar', control.pregunta);
+          addLine(section, 'Qué hacer', control.cuidado);
+        }
+        if (control.id === 'phishing' && answers.has('signal')) {
+          addLine(section, 'Señales que reconoces', answers.getAll('signal').join(' · '));
+          addLine(section, 'Cómo interpretarlas', 'Son motivos para comprobar el origen del mensaje. Por sí solas no confirman un ataque dirigido. Verifica la solicitud por una vía que ya conocías antes de abrir enlaces o enviar datos.');
+        }
+        addLine(section, 'Si ocurre', control.respuesta);
+        article.append(section);
       }
       results.append(article);
     }
@@ -221,7 +265,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
       panel.querySelector('input')!.focus();
       return;
     }
-    for (const field of panel.querySelectorAll('article:not([hidden]) fieldset')) {
+    for (const field of panel.querySelectorAll('article:not([hidden]) fieldset:not(#signals)')) {
       if (!field.querySelector('input:checked')) {
         warning.textContent = 'Falta una respuesta. Puedes elegir «No sé».';
         field.querySelector('input')!.focus();
@@ -244,6 +288,8 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   #assessment :global(h3) { font-size: 1.45rem; line-height: 1.15; }
   #assessment :global(article) { border-top: 1px solid var(--rule); padding-block: 1.25rem; }
   #assessment :global(p) { margin-block: .6rem; }
+  #results :global(h4) { margin: 1.25rem 0 .5rem; font-size: 1.15rem; }
+  #results :global(section + section) { border-top: 1px solid var(--rule); margin-top: 1.25rem; }
   .options { display: grid; gap: .5rem; margin-block: 1.5rem; }
   label, button { cursor: pointer; min-height: 2.8rem; padding: .65rem; border: 1px solid var(--rule); }
   label { display: flex; align-items: baseline; gap: .5rem; }
@@ -260,6 +306,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   @media (min-width: 38rem) { .options { grid-template-columns: 1fr 1fr; } }
   @media print {
     .toolbar, .track, .actions { display: none; }
-    #results :global(article) { break-inside: avoid; }
+    #results :global(section) { break-inside: avoid; }
+    #results :global(h3) { break-after: avoid; }
   }
 </style>

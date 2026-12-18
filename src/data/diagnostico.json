@@ -1,11 +1,11 @@
 {
   "perfiles": {
-    "Vida personal o familiar": ["correo", "movil", "dinero"],
-    "Periodismo e investigación": ["fuentes", "archivos", "correo"],
-    "Fotografía y video en terreno": ["material", "movil", "ubicacion"],
-    "Defensa de derechos humanos y activismo": ["fuentes", "ubicacion", "movil"],
-    "Trabajo en una ONG": ["archivos", "correo", "dinero"],
-    "Difusión y redes sociales": ["redes", "correo"]
+    "Vida personal o familiar": ["correo", "movil", "dinero", "linea", "programas"],
+    "Periodismo e investigación": ["fuentes", "archivos", "correo", "mensajes", "linea", "nube"],
+    "Fotografía y video en terreno": ["material", "movil", "ubicacion", "conexion", "programas"],
+    "Defensa de derechos humanos y activismo": ["fuentes", "ubicacion", "movil", "mensajes", "linea"],
+    "Trabajo en una ONG": ["archivos", "correo", "dinero", "equipo", "nube", "programas"],
+    "Difusión y redes sociales": ["redes", "correo", "mensajes", "movil"]
   },
   "actividades": {
     "Recibir mensajes y recuperar cuentas": ["correo", "movil"],
@@ -14,22 +14,158 @@
     "Grabar o fotografiar": ["material"],
     "Organizar encuentros o desplazamientos": ["ubicacion"],
     "Compartir documentos": ["archivos"],
-    "Publicar en redes": ["redes"]
+    "Publicar en redes": ["redes", "correo"],
+    "Gestionar claves de un equipo": ["equipo", "correo"],
+    "Recibir códigos o llamadas en mi línea móvil": ["linea", "movil"],
+    "Conversar sobre asuntos sensibles por chat o llamadas": ["mensajes", "linea"],
+    "Guardar archivos o copias en la nube": ["nube", "archivos"],
+    "Usar redes públicas o conectarme al trabajo a distancia": ["conexion"],
+    "Instalar aplicaciones o programas": ["programas"]
   },
   "contextos": {
     "Uso equipos compartidos": ["movil", "correo"],
     "Trabajo fuera de casa o de la oficina": ["movil", "material"],
     "Manejo información confidencial de otras personas": ["fuentes", "archivos"],
-    "Varias personas administramos cuentas": ["redes", "correo"],
+    "Varias personas administramos cuentas": ["redes", "correo", "equipo"],
+    "Recibo enlaces o solicitudes de personas que dicen conocerme": ["correo"],
+    "Necesito decidir en qué país se guardan los datos": ["nube"],
     "Publico sobre lugares o actividades en tiempo real": ["ubicacion"]
   },
+  "controles": [
+    {
+      "id": "sms", "activo": "movil", "nombre": "Bloqueo de SMS",
+      "pregunta": "¿Proteges la app de SMS con un bloqueo adicional y ocultas los códigos en las notificaciones?",
+      "debilidad": "Un código puede quedar visible incluso con la pantalla bloqueada.",
+      "cuidado": "Oculta las vistas previas y activa el bloqueo de la app de mensajes con código o biometría si tu sistema lo permite. Para MFA, considera una llave de seguridad o una app autenticadora.",
+      "revision": "Comprueba qué se ve al llegar un SMS con la pantalla bloqueada.",
+      "respuesta": "Si un código quedó expuesto, revisa el acceso a la cuenta que lo envió y cierra las sesiones desconocidas."
+    },
+    {
+      "id": "app-correo", "activo": "movil", "nombre": "Bloqueo de la app de correo",
+      "pregunta": "¿La app de correo exige otra verificación para abrirse aunque el celular esté desbloqueado?",
+      "debilidad": "Los enlaces de recuperación podrían quedar accesibles al prestar el celular.",
+      "cuidado": "Activa un bloqueo adicional de la app por código o biometría cuando esté disponible y oculta el contenido de las notificaciones.",
+      "revision": "Verifica que la app vuelva a bloquearse al salir.",
+      "respuesta": "Revisa avisos de recuperación y cierra los accesos ajenos desde un equipo de confianza."
+    },
+    {
+      "id": "whatsapp", "activo": "movil", "nombre": "Bloqueo de WhatsApp",
+      "pregunta": "¿WhatsApp exige una verificación adicional para abrirse en tu celular?",
+      "debilidad": "Un celular desbloqueado podría dejar a la vista conversaciones y códigos de verificación.",
+      "cuidado": "Configura el bloqueo de WhatsApp con huella, rostro o código según lo que permita el equipo. Oculta las vistas previas y revisa los dispositivos vinculados.",
+      "revision": "Comprueba el tiempo de bloqueo de WhatsApp y revisa los equipos vinculados.",
+      "respuesta": "Cierra las vinculaciones que no reconozcas y avisa por otra vía a tus contactos si detectas suplantación."
+    },
+    {
+      "id": "mfa", "activo": "correo", "nombre": "Autenticación multifactor (MFA)",
+      "pregunta": "¿Exiges un segundo factor al iniciar sesión en tus cuentas importantes?",
+      "debilidad": "Una contraseña robada podría bastar para entrar.",
+      "cuidado": "Activa MFA primero en el correo y después en las cuentas que recuperas desde él. Prefiere una llave de seguridad compatible con FIDO2 o una app autenticadora si el servicio lo permite.",
+      "revision": "Revisa los factores inscritos y retira los que ya no controlas después de comprobar el acceso con otro método.",
+      "respuesta": "Rechaza las solicitudes que no iniciaste y revisa las sesiones desde un dispositivo de confianza."
+    },
+    {
+      "id": "recuperacion", "activo": "correo", "nombre": "Recuperación antes del incidente",
+      "pregunta": "¿Ya configuraste una forma de recuperar la cuenta si pierdes el teléfono?",
+      "debilidad": "Perder el equipo podría dejarte sin acceso.",
+      "cuidado": "Antes de un incidente, configura un correo alternativo protegido y genera códigos de respaldo si están disponibles. Guárdalos en un lugar seguro separado del teléfono.",
+      "revision": "Comprueba que aún controlas el canal alternativo y sabes dónde están los códigos.",
+      "respuesta": "Usa el canal oficial de recuperación y renueva los códigos que pudieran haber quedado expuestos."
+    },
+    {
+      "id": "phishing", "activo": "correo", "nombre": "Cómo reconocer el phishing dirigido (spear phishing)",
+      "pregunta": "Si un mensaje menciona tu trabajo o a alguien cercano y pide abrir un enlace, ¿confirmas la solicitud por otra vía?",
+      "debilidad": "Los detalles personales pueden hacer creíble una suplantación.",
+      "cuidado": "Busca señales como urgencia, un dominio casi idéntico al habitual o un archivo inesperado. Confirma por un canal conocido y entra al servicio desde su sitio oficial.",
+      "revision": "Comprueba el remitente completo y el destino real del enlace. Incluso una cuenta conocida puede estar comprometida.",
+      "respuesta": "Si entregaste credenciales, cámbialas desde un equipo de confianza, cierra las sesiones ajenas y alerta al contacto suplantado."
+    },
+    {
+      "id": "rotacion", "activo": "equipo", "nombre": "Política de rotación de contraseñas",
+      "pregunta": "¿El equipo sabe cuándo cambiar una clave y quién se encarga de hacerlo?",
+      "debilidad": "Una clave expuesta podría seguir vigente.",
+      "cuidado": "Define responsables y cambia las contraseñas ante indicios de compromiso. Al retirar a alguien, revoca su acceso y rota los secretos compartidos que conocía. Evita imponer cambios periódicos arbitrarios a las contraseñas personales.",
+      "revision": "Revisa las bajas recientes y confirma que se retiraron los accesos y se actualizaron los secretos compartidos afectados.",
+      "respuesta": "Revoca accesos, cambia los secretos expuestos y comprueba que los servicios dependientes sigan funcionando."
+    },
+    {
+      "id": "llamadas", "activo": "linea", "nombre": "Posible interceptación de llamadas",
+      "pregunta": "¿Has revisado con tu operador si los desvíos de llamadas activos son los que autorizaste?",
+      "debilidad": "Un desvío desconocido podría redirigir llamadas entrantes.",
+      "cuidado": "Consulta los desvíos y cambios de la línea por el canal oficial del operador. Algunos corresponden al buzón de voz. Esta revisión no detecta todas las formas de interceptación.",
+      "revision": "Para conversaciones sensibles acuerda un canal de llamadas con cifrado de extremo a extremo. Los ruidos en la llamada por sí solos no demuestran una escucha.",
+      "respuesta": "Si sospechas vigilancia, usa otro equipo y canal de confianza para solicitar apoyo especializado. Consulta los cambios de línea con el operador cuando sea seguro."
+    },
+    {
+      "id": "residencia", "activo": "nube", "nombre": "Ubicación de los datos",
+      "pregunta": "¿Has comprobado en qué países guarda el proveedor tus datos y sus copias?",
+      "debilidad": "La ubicación de las copias puede diferir de la del archivo principal.",
+      "cuidado": "Si necesitas alojar datos fuera de EE. UU., elige una plataforma que permita fijar la región y documente dónde residen las copias. Revisa también la jurisdicción del proveedor y quién controla las claves.",
+      "revision": "Verifica la región contratada, las copias y el acceso del personal de soporte. La ubicación por sí sola no garantiza privacidad.",
+      "respuesta": "Ante una ubicación inesperada, pausa nuevas cargas sensibles y confirma con el proveedor el alcance y las opciones de traslado."
+    }
+  ],
   "activos": [
+    {
+      "id": "equipo", "nombre": "Claves del equipo y baúl corporativo",
+      "amenaza": "Alguien podría conservar o copiar credenciales de la organización.",
+      "pregunta": "¿Usan un baúl de claves corporativo con cuentas individuales y permisos por función?",
+      "debilidad": "Las claves compartidas por chat o en documentos pueden quedar fuera del control del equipo.",
+      "cuidado": "Usen un gestor de contraseñas con baúl corporativo, MFA y permisos por grupo. Prefieran cuentas individuales donde sea posible.",
+      "revision": "Comprueben quién puede consultar o exportar cada colección del baúl.",
+      "respuesta": "Retiren permisos indebidos y cambien las credenciales que pudieron copiarse."
+    },
+    {
+      "id": "linea", "nombre": "Línea móvil, SIM y llamadas",
+      "amenaza": "Otra persona podría recibir llamadas o códigos destinados a tu número.",
+      "pregunta": "¿Tienes una clave de atención con el operador o una protección adicional para cambios de SIM y portabilidad?",
+      "debilidad": "Los cambios de línea podrían depender de comprobaciones débiles.",
+      "cuidado": "Consulta con tu operador qué protección ofrece para reemplazos de SIM, eSIM y portabilidad. Configura una clave de atención cuando esté disponible.",
+      "revision": "Revisa avisos de activación o portabilidad. Perder señal por sí solo no confirma una clonación de SIM.",
+      "respuesta": "Si pierdes servicio inesperadamente, contacta al operador desde otra línea. Pide revisar duplicados, sustituciones de SIM o eSIM y portabilidad no autorizada. Protege las cuentas vinculadas al número."
+    },
+    {
+      "id": "mensajes", "nombre": "Mensajería y llamadas privadas",
+      "amenaza": "Terceros podrían acceder al contenido de conversaciones sensibles.",
+      "pregunta": "¿Usas un servicio con cifrado de extremo a extremo para tus conversaciones sensibles?",
+      "debilidad": "El canal usado puede exponer el contenido durante el envío.",
+      "cuidado": "Acuerda con tus contactos una herramienta como Signal para mensajes y llamadas con cifrado de extremo a extremo. Verifica los números de seguridad por otra vía para conversaciones delicadas.",
+      "revision": "Revisa los dispositivos vinculados y la protección de las copias de seguridad.",
+      "respuesta": "Si un equipo quedó expuesto, acuerda un canal seguro alternativo y revisa las vinculaciones desde un dispositivo de confianza."
+    },
+    {
+      "id": "nube", "nombre": "Datos y copias en la nube",
+      "amenaza": "Un acceso indebido al almacenamiento podría revelar archivos sensibles.",
+      "pregunta": "¿Exiges cifrado para los archivos y respaldos que guardas en la nube?",
+      "debilidad": "Los archivos o sus copias pueden quedar legibles para terceros.",
+      "cuidado": "Adopta como política obligatoria el cifrado en tránsito y en reposo, incluidas las copias. Para información sensible, cifra antes de subirla y guarda la clave de recuperación por separado.",
+      "revision": "Verifica la política obligatoria de cifrado, quién controla las claves y si puedes restaurar una copia.",
+      "respuesta": "Restringe accesos, revisa el historial y evalúa qué datos y claves quedaron expuestos."
+    },
+    {
+      "id": "conexion", "nombre": "Conexiones de red y VPN",
+      "amenaza": "La red local o el proveedor de la VPN podrían observar información sobre tus conexiones.",
+      "pregunta": "Cuando necesitas una VPN, ¿compruebas quién la opera y qué registros conserva?",
+      "debilidad": "Una VPN puede trasladar la confianza a un proveedor desconocido.",
+      "cuidado": "Define qué necesitas proteger. Para el trabajo, usa la VPN aprobada por tu equipo. Revisa el operador, sus auditorías y su política de registros. Descarga la aplicación oficial y usa sitios HTTPS.",
+      "revision": "Mantén la aplicación actualizada y revisa su configuración. Una VPN no impide el phishing ni garantiza anonimato.",
+      "respuesta": "Si sospechas del servicio, suspende la conexión y consulta al equipo de confianza antes de retomar tareas sensibles."
+    },
+    {
+      "id": "programas", "nombre": "Aplicaciones y programas instalados",
+      "amenaza": "Un instalador manipulado podría capturar información del equipo.",
+      "pregunta": "¿Instalas programas desde fuentes oficiales y evitas versiones pirateadas o con cracks?",
+      "debilidad": "Un activador o instalador de origen incierto puede incluir programas maliciosos.",
+      "cuidado": "Evita el software pirata, los cracks y los activadores de terceros. Busca una alternativa libre o con licencia y descárgala del sitio oficial.",
+      "revision": "Revisa el origen y las actualizaciones de las aplicaciones instaladas.",
+      "respuesta": "Si sospechas infección, deja de usar el equipo para tareas sensibles y solicita asistencia desde otro dispositivo."
+    },
     {
       "id": "correo", "nombre": "Correo y cuentas vinculadas",
       "amenaza": "Alguien podría entrar al correo y restablecer otras contraseñas.",
       "pregunta": "¿Usas una contraseña exclusiva para el correo?",
       "debilidad": "Una contraseña repetida puede exponer varias cuentas.",
-      "cuidado": "Usa una contraseña exclusiva guardada en un gestor y activa la verificación en dos pasos.",
+      "cuidado": "Crea una contraseña exclusiva y guárdala en un gestor. Cámbiala si se filtró o si alguien más pudo conocerla.",
       "revision": "Comprueba que reconoces los métodos de recuperación y las sesiones abiertas.",
       "respuesta": "Desde un dispositivo de confianza, usa la recuperación oficial del proveedor, revisa los reenvíos y cierra sesiones desconocidas."
     },
