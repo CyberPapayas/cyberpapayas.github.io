@@ -1,0 +1,100 @@
+{
+  "perfiles": {
+    "Vida personal o familiar": ["correo", "movil", "dinero"],
+    "Periodismo e investigación": ["fuentes", "archivos", "correo"],
+    "Fotografía y video en terreno": ["material", "movil", "ubicacion"],
+    "Defensa de derechos humanos y activismo": ["fuentes", "ubicacion", "movil"],
+    "Trabajo en una ONG": ["archivos", "correo", "dinero"],
+    "Difusión y redes sociales": ["redes", "correo"]
+  },
+  "actividades": {
+    "Recibir mensajes y recuperar cuentas": ["correo", "movil"],
+    "Hacer pagos o recibir donaciones": ["dinero"],
+    "Recibir testimonios o denuncias": ["fuentes", "archivos"],
+    "Grabar o fotografiar": ["material"],
+    "Organizar encuentros o desplazamientos": ["ubicacion"],
+    "Compartir documentos": ["archivos"],
+    "Publicar en redes": ["redes"]
+  },
+  "contextos": {
+    "Uso equipos compartidos": ["movil", "correo"],
+    "Trabajo fuera de casa o de la oficina": ["movil", "material"],
+    "Manejo información confidencial de otras personas": ["fuentes", "archivos"],
+    "Varias personas administramos cuentas": ["redes", "correo"],
+    "Publico sobre lugares o actividades en tiempo real": ["ubicacion"]
+  },
+  "activos": [
+    {
+      "id": "correo", "nombre": "Correo y cuentas vinculadas",
+      "amenaza": "Alguien podría entrar al correo y restablecer otras contraseñas.",
+      "pregunta": "¿Usas una contraseña exclusiva para el correo?",
+      "debilidad": "Una contraseña repetida puede exponer varias cuentas.",
+      "cuidado": "Usa una contraseña exclusiva guardada en un gestor y activa la verificación en dos pasos.",
+      "revision": "Comprueba que reconoces los métodos de recuperación y las sesiones abiertas.",
+      "respuesta": "Desde un dispositivo de confianza, usa la recuperación oficial del proveedor, revisa los reenvíos y cierra sesiones desconocidas."
+    },
+    {
+      "id": "movil", "nombre": "Celular y conversaciones",
+      "amenaza": "Otra persona podría leer mensajes al tener el teléfono en sus manos.",
+      "pregunta": "¿Se bloquea automáticamente el celular y exige un código o biometría para abrirlo?",
+      "debilidad": "El celular puede quedar accesible después de usarlo.",
+      "cuidado": "Configura un bloqueo automático breve con un código privado.",
+      "revision": "Con el teléfono bloqueado, revisa cuánto texto muestran las notificaciones.",
+      "respuesta": "Si pierdes el teléfono, usa otro dispositivo de confianza para solicitar el bloqueo remoto y revisar las sesiones vinculadas."
+    },
+    {
+      "id": "dinero", "nombre": "Dinero y pagos",
+      "amenaza": "Alguien podría hacerse pasar por un contacto y desviar un pago.",
+      "pregunta": "¿Confirmas los cambios de cuenta de destino por un canal que ya conocías?",
+      "debilidad": "Una solicitud falsa podría pasar por una instrucción legítima.",
+      "cuidado": "Antes de transferir, llama al contacto usando el número que ya tenías.",
+      "revision": "Acuerda con quienes hacen pagos cómo confirmar cambios urgentes.",
+      "respuesta": "Si ya transferiste, contacta de inmediato a tu entidad por su canal oficial y conserva el comprobante."
+    },
+    {
+      "id": "fuentes", "nombre": "Identidad de fuentes y personas entrevistadas",
+      "amenaza": "Un testimonio podría revelar quién lo entregó y exponer a esa persona a represalias.",
+      "pregunta": "¿Guardas por separado los testimonios y los datos que identifican a cada persona, con acceso restringido?",
+      "debilidad": "Quien consulta el relato podría asociarlo con una identidad.",
+      "cuidado": "Separa los identificadores del relato y limita quién puede vincularlos.",
+      "revision": "Revisa si el contexto, la voz o una imagen permiten reconocer a la persona.",
+      "respuesta": "Detén la difusión, limita el acceso y coordina con apoyo de confianza una forma segura de avisar a la persona afectada."
+    },
+    {
+      "id": "archivos", "nombre": "Documentos compartidos",
+      "amenaza": "Un enlace reenviado podría dar acceso a expedientes o listas privadas.",
+      "pregunta": "¿Restringes los documentos privados a las cuentas que necesitan consultarlos?",
+      "debilidad": "Los permisos pueden incluir a personas ajenas a la actividad.",
+      "cuidado": "Reemplaza los enlaces abiertos por invitaciones a cuentas específicas.",
+      "revision": "Revisa quién conserva acceso al terminar cada actividad.",
+      "respuesta": "Revoca el enlace expuesto y revisa con el equipo qué información y qué personas pudieron verse afectadas."
+    },
+    {
+      "id": "material", "nombre": "Fotos y grabaciones originales",
+      "amenaza": "Una pérdida o daño del equipo podría borrar la única copia de una grabación.",
+      "pregunta": "¿Tienes una copia protegida en otro lugar y has comprobado que puedes recuperarla?",
+      "debilidad": "Puede faltar una copia recuperable del material.",
+      "cuidado": "Guarda una copia protegida en un lugar separado con acceso limitado.",
+      "revision": "Prueba la recuperación de un archivo de muestra.",
+      "respuesta": "Localiza las copias disponibles y restaura el material en un equipo de confianza."
+    },
+    {
+      "id": "ubicacion", "nombre": "Ubicación y recorridos",
+      "amenaza": "Una publicación podría revelar dónde estás o dónde se reúne el grupo.",
+      "pregunta": "¿Revisas las pistas de ubicación antes de compartir fotos, rutas o convocatorias?",
+      "debilidad": "El fondo de una imagen o sus datos pueden revelar un lugar sensible.",
+      "cuidado": "Revisa letreros, referencias visibles y datos de ubicación. Acuerda cuándo es seguro publicar.",
+      "revision": "Comprueba quién puede ver las publicaciones y los enlaces de ubicación en vivo.",
+      "respuesta": "Si hay peligro inmediato, prioriza ponerte a salvo. Si es seguro, limita la difusión y alerta al grupo por un canal de confianza."
+    },
+    {
+      "id": "redes", "nombre": "Canales de difusión y redes sociales",
+      "amenaza": "Una persona con acceso a la cuenta podría publicar mensajes en tu nombre.",
+      "pregunta": "¿Revisas quién tiene permisos para publicar y retiras los accesos que ya no se usan?",
+      "debilidad": "Los permisos antiguos podrían seguir activos.",
+      "cuidado": "Revisa los roles de publicación y retira permisos innecesarios.",
+      "revision": "Comprueba las aplicaciones conectadas y acuerda un canal alternativo para avisos.",
+      "respuesta": "Recupera el control por la vía oficial de la plataforma y avisa a tu audiencia por un canal confiable."
+    }
+  ]
+}

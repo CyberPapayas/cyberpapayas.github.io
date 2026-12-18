@@ -1,0 +1,265 @@
+---
+import data from '../data/diagnostico.json';
+
+const levels = [
+  { title: '¿Para quién haces el diagnóstico?', options: ['Para mí', 'Para mi familia', 'Para un equipo o colectivo'] },
+  { title: '¿Qué perfiles se parecen a tu situación?', options: Object.keys(data.perfiles) },
+  { title: '¿Qué actividades realizas?', options: Object.keys(data.actividades) },
+  { title: '¿En qué condiciones las realizas?', options: Object.keys(data.contextos) },
+];
+const ratings = ['1', '2', '3', '4', '5', 'No sé'];
+---
+<section id="assessment" hidden aria-label="Diagnóstico digital">
+  <div class="toolbar">
+    <p id="progress" aria-live="polite"></p>
+    <button type="button" id="clear">Borrar y salir</button>
+  </div>
+  <ol class="track">
+    {['Perfil', 'Exposición', 'Riesgos', 'Manual'].map(label => <li>{label}</li>)}
+  </ol>
+  <form autocomplete="off" novalidate>
+    {levels.map(({ title, options }, index) => (
+      <section class="panel" hidden>
+        <h2 tabindex="-1">{title}</h2>
+        {index > 0 && <p>Marca las opciones que correspondan. Puedes continuar sin marcar ninguna.</p>}
+        <div class="options">
+          {options.map(option => (
+            <label><input type={index === 0 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} />{option}</label>
+          ))}
+        </div>
+      </section>
+    ))}
+    <section class="panel" hidden>
+      <h2 tabindex="-1">¿Qué necesitas proteger?</h2>
+      <p>Marcamos sugerencias según tus respuestas. Añade o quita recursos para que el diagnóstico refleje tu situación.</p>
+      {data.activos.map(asset => (
+        <label class="resource">
+          <input type="checkbox" name="asset" value={asset.id} />
+          <span><strong>{asset.nombre}</strong><br />{asset.amenaza}</span>
+        </label>
+      ))}
+    </section>
+    <section class="panel" hidden>
+      <h2 tabindex="-1">Revisa tus prácticas actuales</h2>
+      <p>Elige «No sé» cuando necesites comprobar algo. Quedará pendiente de revisión.</p>
+      {data.activos.map(asset => (
+        <article data-asset={asset.id}>
+          <h3>{asset.nombre}</h3>
+          <fieldset>
+            <legend>{asset.pregunta}</legend>
+            {['Sí', 'No', 'No sé'].map(value => (
+              <label><input type="radio" name={`care-${asset.id}`} value={value} />{value}</label>
+            ))}
+          </fieldset>
+        </article>
+      ))}
+    </section>
+    <section class="panel" hidden>
+      <h2 tabindex="-1">¿Qué quieres atender primero?</h2>
+      <p>Piensa en cómo te afectaría a ti y a otras personas. Valora cada situación para los próximos doce meses.</p>
+      {data.activos.map(asset => (
+        <article data-asset={asset.id}>
+          <h3>{asset.nombre}</h3>
+          <p>{asset.amenaza}</p>
+          <p data-finding></p>
+          {['Importancia del recurso · 1 mínima, 5 máxima', 'Probabilidad según tu criterio · 1 muy baja, 5 muy alta'].map((question, index) => (
+            <fieldset>
+              <legend>{question}</legend>
+              {ratings.map(value => (
+                <label><input type="radio" name={`${index ? 'chance' : 'value'}-${asset.id}`} value={value} />{value}</label>
+              ))}
+            </fieldset>
+          ))}
+        </article>
+      ))}
+    </section>
+    <section class="panel" hidden>
+      <h2 tabindex="-1">Tu Manual de cibercuidados</h2>
+      <p id="profile"></p>
+      <p>Ordenamos tus prioridades multiplicando importancia por probabilidad. El resultado refleja tu valoración. Las situaciones sin puntuación quedan al final para que puedas revisarlas.</p>
+      <div id="results"></div>
+      <p>Como referencia para revisar tu plan, consulta la <a href="https://ssd.eff.org/module/your-security-plan" rel="noreferrer">guía de seguridad de EFF (en inglés)</a>.</p>
+    </section>
+    <p id="warning" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="back">← Volver</button>
+      <button type="submit" id="next">Continuar →</button>
+    </div>
+  </form>
+</section>
+
+<script>
+  import data from '../data/diagnostico.json';
+
+  const root = document.querySelector<HTMLElement>('#assessment')!;
+  const welcome = document.querySelector<HTMLElement>('#welcome')!;
+  const begin = document.querySelector<HTMLButtonElement>('#begin')!;
+  const form = root.querySelector('form')!;
+  const panels = Array.from(form.querySelectorAll<HTMLElement>('.panel'));
+  const warning = form.querySelector<HTMLElement>('#warning')!;
+  const next = form.querySelector<HTMLButtonElement>('#next')!;
+  const results = form.querySelector<HTMLElement>('#results')!;
+  const resources = Array.from(form.querySelectorAll<HTMLInputElement>('[name=asset]'));
+  const groups: Record<string, string[]>[] = [data.perfiles, data.actividades, data.contextos];
+  let current = 0;
+  let previousSuggestions = new Set<string>();
+
+  function suggest(answers: FormData) {
+    const suggested = new Set(groups.flatMap((group, index) =>
+      answers.getAll('level' + (index + 1)).flatMap(choice => group[String(choice)])
+    ));
+    for (const box of resources) {
+      if (suggested.has(box.value) !== previousSuggestions.has(box.value)) {
+        box.checked = suggested.has(box.value);
+      }
+    }
+    previousSuggestions = suggested;
+  }
+
+  function finding(asset: typeof data.activos[number], answers: FormData) {
+    const answer = answers.get('care-' + asset.id);
+    if (answer === 'Sí') return 'Según tu respuesta, ya aplicas este cuidado.';
+    if (answer === 'No') return asset.debilidad;
+    return 'Por confirmar · ' + asset.pregunta;
+  }
+
+  function manual(answers: FormData) {
+    form.querySelector('#profile')!.textContent = [0, 1, 2, 3].flatMap(index =>
+      answers.getAll('level' + index)).join(' · ');
+    results.replaceChildren();
+    const entries = data.activos.filter(asset => answers.getAll('asset').includes(asset.id)).map(asset => {
+      const value = answers.get('value-' + asset.id);
+      const chance = answers.get('chance-' + asset.id);
+      return { asset, value, chance, score: Number(value) * Number(chance) || 0 };
+    });
+    for (const { asset, value, chance, score } of entries.sort((a, b) => b.score - a.score)) {
+      const article = document.createElement('article');
+      const heading = document.createElement('h3');
+      heading.textContent = asset.nombre;
+      article.append(heading);
+      const priority = score ? `${value} × ${chance} = ${score} de 25` : 'Por valorar';
+      const care = answers.get('care-' + asset.id);
+      for (const [label, text] of [
+        ['Prioridad', priority],
+        ['Posible situación', asset.amenaza],
+        ['Tu práctica', finding(asset, answers)],
+        ['Qué hacer', care === 'Sí' ? asset.revision : asset.cuidado],
+        ['Si ocurre', asset.respuesta],
+      ]) {
+        const line = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = label + ' · ';
+        line.append(strong, text);
+        article.append(line);
+      }
+      results.append(article);
+    }
+  }
+
+  function show(index: number) {
+    current = index;
+    const answers = new FormData(form);
+    if (index === 4) suggest(answers);
+    if (index === 5 || index === 6) {
+      for (const article of form.querySelectorAll<HTMLElement>('[data-asset]')) {
+        const id = article.dataset.asset!;
+        article.hidden = !answers.getAll('asset').includes(id);
+        if (article.hidden) {
+          article.querySelectorAll('input').forEach(input => input.checked = false);
+        }
+        const note = article.querySelector('[data-finding]');
+        if (note) note.textContent = finding(data.activos.find(asset => asset.id === id)!, answers);
+      }
+    }
+    if (index === 7) manual(answers);
+    const step = Math.max(1, index - 3);
+    root.querySelector('#progress')!.textContent = index < 5
+      ? `Paso 1 de 4 · Pregunta ${index + 1} de 5` : `Paso ${step} de 4`;
+    root.querySelectorAll('.track li').forEach((item, i) => {
+      if (i === step - 1) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    panels.forEach((panel, i) => panel.hidden = i !== index);
+    warning.textContent = '';
+    next.textContent = index === 7 ? 'Imprimir o guardar PDF' : index === 6 ? 'Ver mi manual →' : 'Continuar →';
+    panels[index].querySelector('h2')!.focus({ preventScroll: true });
+    root.scrollIntoView();
+  }
+
+  begin.hidden = false;
+  begin.addEventListener('click', () => {
+    welcome.hidden = true;
+    root.hidden = false;
+    show(0);
+  });
+  function reset() {
+    form.reset();
+    previousSuggestions.clear();
+    results.replaceChildren();
+    form.querySelector('#profile')!.textContent = '';
+    form.querySelectorAll('[data-finding]').forEach(note => note.textContent = '');
+    root.hidden = true;
+    welcome.hidden = false;
+  }
+  window.addEventListener('pagehide', reset);
+  root.querySelector('#clear')!.addEventListener('click', () => {
+    reset();
+    begin.focus();
+  });
+  form.querySelector('#back')!.addEventListener('click', () => {
+    if (current > 0) return show(current - 1);
+    root.hidden = true;
+    welcome.hidden = false;
+    begin.focus();
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (current === 7) return window.print();
+    const panel = panels[current];
+    if ((current === 0 || current === 4) && !panel.querySelector('input:checked')) {
+      warning.textContent = 'Elige al menos una opción para continuar.';
+      panel.querySelector('input')!.focus();
+      return;
+    }
+    for (const field of panel.querySelectorAll('article:not([hidden]) fieldset')) {
+      if (!field.querySelector('input:checked')) {
+        warning.textContent = 'Falta una respuesta. Puedes elegir «No sé».';
+        field.querySelector('input')!.focus();
+        return;
+      }
+    }
+    show(current + 1);
+  });
+</script>
+
+<style>
+  #assessment { max-width: 52rem; margin: auto; scroll-margin-top: 1rem; }
+  .toolbar, .track, .actions { display: flex; align-items: center; justify-content: space-between; }
+  .toolbar, .track { font: 400 clamp(.73rem, 2.6vw, .9rem)/1.4 var(--font-mono); }
+  .track { padding: 0; list-style: none; margin: .75rem 0 2rem; gap: .25rem; }
+  .track li { flex: 1; padding-top: .4rem; border-top: .35rem solid var(--rule); }
+  .track [aria-current] { border-color: var(--papaya-bg); font-weight: bold; }
+  h2 { font-size: clamp(1.9rem, 5vw, 3.5rem); line-height: 1.05; }
+  h2:focus { outline: none; }
+  #assessment :global(h3) { font-size: 1.45rem; line-height: 1.15; }
+  #assessment :global(article) { border-top: 1px solid var(--rule); padding-block: 1.25rem; }
+  #assessment :global(p) { margin-block: .6rem; }
+  .options { display: grid; gap: .5rem; margin-block: 1.5rem; }
+  label, button { cursor: pointer; min-height: 2.8rem; padding: .65rem; border: 1px solid var(--rule); }
+  label { display: flex; align-items: baseline; gap: .5rem; }
+  label:has(:checked) { border-color: currentColor; background: color-mix(in srgb, var(--papaya-bg) 14%, var(--light-bg)); }
+  input { accent-color: var(--light-ink); flex-shrink: 0; }
+  .resource { margin-block: .5rem; }
+  fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
+  fieldset label { display: inline-flex; margin: .3rem .25rem 0 0; }
+  button { background: var(--light-bg); color: var(--light-ink); font-weight: var(--weight-subheading); }
+  #clear { border: 0; text-decoration: underline; white-space: nowrap; }
+  #next { background: var(--papaya-bg); color: var(--papaya-ink); border-color: transparent; }
+  .actions { margin-top: 1rem; flex-wrap: wrap; gap: .5rem; }
+  #warning { font-weight: bold; }
+  @media (min-width: 38rem) { .options { grid-template-columns: 1fr 1fr; } }
+  @media print {
+    .toolbar, .track, .actions { display: none; }
+    #results :global(article) { break-inside: avoid; }
+  }
+</style>
