@@ -1,226 +1,253 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Civil Digital Weakness (CDW)",
-  "type": "array",
-  "items": {
-    "type": "object",
-    "additionalProperties": false,
-    "required": [
-      "id",
-      "title",
-      "description",
-      "category",
-      "assetIds",
-      "controlIds",
-      "scenarioIds",
-      "assessment",
-      "references",
-      "status"
-    ],
-    "properties": {
-      "id": {
-        "type": "string",
-        "pattern": "^CDW-[0-9]{3,}$"
-      },
-      "title": {
-        "type": "string",
-        "minLength": 1
-      },
-      "description": {
-        "type": "string",
-        "minLength": 1
-      },
-      "category": {
-        "type": "string",
-        "minLength": 1
-      },
-      "assetIds": {
-        "type": "array",
-        "minItems": 1,
-        "uniqueItems": true,
-        "items": {
-          "type": "string",
-          "enum": [
-            "equipo",
-            "linea",
-            "mensajes",
-            "nube",
-            "conexion",
-            "programas",
-            "correo",
-            "movil",
-            "dinero",
-            "fuentes",
-            "archivos",
-            "material",
-            "ubicacion",
-            "redes",
-            "demo",
-            "entorno-remoto",
-            "claves-ssh",
-            "lan-local",
-            "caja-local",
-            "pedidos-local"
-          ]
-        }
-      },
-      "controlIds": {
-        "type": "array",
-        "minItems": 1,
-        "uniqueItems": true,
-        "items": {
-          "type": "string",
-          "enum": [
-            "CDC-001",
-            "CDC-002",
-            "CDC-003",
-            "CDC-004",
-            "CDC-005",
-            "CDC-006",
-            "CDC-007",
-            "CDC-008",
-            "CDC-009",
-            "CDC-010",
-            "CDC-011",
-            "CDC-012",
-            "CDC-013",
-            "CDC-014",
-            "CDC-015",
-            "CDC-016",
-            "CDC-017",
-            "CDC-018",
-            "CDC-019",
-            "CDC-020",
-            "CDC-021",
-            "CDC-022",
-            "CDC-023",
-            "CDC-024",
-            "CDC-025",
-            "CDC-026",
-            "CDC-027",
-            "CDC-028",
-            "CDC-029",
-            "CDC-030",
-            "CDC-031",
-            "CDC-032",
-            "CDC-033",
-            "CDC-034",
-            "CDC-035",
-            "CDC-036",
-            "CDC-037",
-            "CDC-038"
-          ]
-        }
-      },
-      "scenarioIds": {
-        "type": "array",
-        "minItems": 1,
-        "uniqueItems": true,
-        "items": {
-          "type": "string",
-          "enum": [
-            "equipo",
-            "linea",
-            "mensajes",
-            "nube",
-            "conexion",
-            "programas",
-            "correo",
-            "movil",
-            "dinero",
-            "fuentes",
-            "archivos",
-            "material",
-            "ubicacion",
-            "redes",
-            "correo-suplantacion",
-            "movil-acceso-local",
-            "nube-divulgacion",
-            "redes-perfilamiento",
-            "movil-perfilamiento",
-            "mensajes-perfilamiento",
-            "correo-perfilamiento",
-            "ubicacion-perfilamiento",
-            "nube-perfilamiento",
-            "fuentes-perfilamiento",
-            "conexion-perfilamiento",
-            "demo",
-            "entorno-remoto",
-            "claves-ssh",
-            "lan-local",
-            "caja-local",
-            "pedidos-local"
-          ]
-        }
-      },
-      "assessment": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "updatedAt",
+    "reviewStatus",
+    "weaknesses"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewStatus": {
+      "enum": [
+        "pending",
+        "in-review",
+        "reviewed"
+      ]
+    },
+    "weaknesses": {
+      "type": "array",
+      "items": {
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "controlId",
-          "question",
-          "exposureAnswer"
+          "id",
+          "title",
+          "description",
+          "category",
+          "assetIds",
+          "controlIds",
+          "scenarioIds",
+          "assessment",
+          "references",
+          "status"
         ],
         "properties": {
-          "controlId": {
-            "enum": [
-              "equipo",
-              "linea",
-              "mensajes",
-              "nube",
-              "conexion",
-              "programas",
-              "correo",
-              "movil",
-              "dinero",
-              "fuentes",
-              "archivos",
-              "material",
-              "ubicacion",
-              "redes",
-              "sms",
-              "app-correo",
-              "whatsapp",
-              "mfa",
-              "recuperacion",
-              "phishing",
-              "rotacion",
-              "llamadas",
-              "residencia",
-              "demo",
-              "entorno-remoto",
-              "claves-ssh",
-              "lan-local",
-              "caja-local",
-              "pedidos-local"
-            ]
+          "id": {
+            "type": "string",
+            "pattern": "^CDW-[0-9]{3,}$"
           },
-          "question": {
+          "title": {
             "type": "string",
             "minLength": 1
           },
-          "exposureAnswer": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assetIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "equipo",
+                "linea",
+                "mensajes",
+                "nube",
+                "conexion",
+                "programas",
+                "correo",
+                "movil",
+                "dinero",
+                "fuentes",
+                "archivos",
+                "material",
+                "ubicacion",
+                "redes",
+                "demo",
+                "entorno-remoto",
+                "claves-ssh",
+                "lan-local",
+                "caja-local",
+                "pedidos-local"
+              ]
+            }
+          },
+          "controlIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "CDC-001",
+                "CDC-002",
+                "CDC-003",
+                "CDC-004",
+                "CDC-005",
+                "CDC-006",
+                "CDC-007",
+                "CDC-008",
+                "CDC-009",
+                "CDC-010",
+                "CDC-011",
+                "CDC-012",
+                "CDC-013",
+                "CDC-014",
+                "CDC-015",
+                "CDC-016",
+                "CDC-017",
+                "CDC-018",
+                "CDC-019",
+                "CDC-020",
+                "CDC-021",
+                "CDC-022",
+                "CDC-023",
+                "CDC-024",
+                "CDC-025",
+                "CDC-026",
+                "CDC-027",
+                "CDC-028",
+                "CDC-029",
+                "CDC-030",
+                "CDC-031",
+                "CDC-032",
+                "CDC-033",
+                "CDC-034",
+                "CDC-035",
+                "CDC-036",
+                "CDC-037",
+                "CDC-038"
+              ]
+            }
+          },
+          "scenarioIds": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "equipo",
+                "linea",
+                "mensajes",
+                "nube",
+                "conexion",
+                "programas",
+                "correo",
+                "movil",
+                "dinero",
+                "fuentes",
+                "archivos",
+                "material",
+                "ubicacion",
+                "redes",
+                "correo-suplantacion",
+                "movil-acceso-local",
+                "nube-divulgacion",
+                "redes-perfilamiento",
+                "movil-perfilamiento",
+                "mensajes-perfilamiento",
+                "correo-perfilamiento",
+                "ubicacion-perfilamiento",
+                "nube-perfilamiento",
+                "fuentes-perfilamiento",
+                "conexion-perfilamiento",
+                "demo",
+                "entorno-remoto",
+                "claves-ssh",
+                "lan-local",
+                "caja-local",
+                "pedidos-local"
+              ]
+            }
+          },
+          "assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "controlId",
+              "question",
+              "exposureAnswer"
+            ],
+            "properties": {
+              "controlId": {
+                "enum": [
+                  "equipo",
+                  "linea",
+                  "mensajes",
+                  "nube",
+                  "conexion",
+                  "programas",
+                  "correo",
+                  "movil",
+                  "dinero",
+                  "fuentes",
+                  "archivos",
+                  "material",
+                  "ubicacion",
+                  "redes",
+                  "sms",
+                  "app-correo",
+                  "whatsapp",
+                  "mfa",
+                  "recuperacion",
+                  "phishing",
+                  "rotacion",
+                  "llamadas",
+                  "residencia",
+                  "demo",
+                  "entorno-remoto",
+                  "claves-ssh",
+                  "lan-local",
+                  "caja-local",
+                  "pedidos-local"
+                ]
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exposureAnswer": {
+                "enum": [
+                  "Sí",
+                  "No"
+                ]
+              }
+            }
+          },
+          "references": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
             "enum": [
-              "Sí",
-              "No"
+              "draft",
+              "published",
+              "retired"
             ]
           }
         }
-      },
-      "references": {
-        "type": "array",
-        "uniqueItems": true,
-        "items": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "status": {
-        "enum": [
-          "draft",
-          "published",
-          "retired"
-        ]
       }
     }
   }

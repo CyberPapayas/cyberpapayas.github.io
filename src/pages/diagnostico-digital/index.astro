@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Questionnaire from '../../components/Questionnaire.astro';
+import { diagnosticVersion } from '../../data/diagnostic-version';
 
 const title = 'Diagnóstico digital — CyberPapayas';
 const description = 'Identifica qué necesitas proteger, qué amenazas podrían afectarte y cómo cuidar de ti y de las personas que te rodean.';
@@ -30,11 +31,13 @@ const steps = [
     <section class="opening" aria-labelledby="diagnosis-title">
       <div class="opening-copy">
         <h1 id="diagnosis-title">Diagnóstico digital</h1>
+        <p><strong>v{diagnosticVersion}</strong></p>
         <p>{description} En cuatro pasos podrás construir tu <strong>Manual de cibercuidados personalizado</strong>.</p>
         <button class="start" type="button" id="begin" hidden>Comenzar mi diagnóstico →</button>
         <noscript>Activa JavaScript para hacer el diagnóstico en tu navegador.</noscript>
         <a class="text-link" href="#como-funciona">Ver cómo funciona ↓</a>
         <a class="text-link" href="/cdc/">Consultar el catálogo de contramedidas</a>
+        <a class="text-link" href="/cdw/">Consultar el catálogo de debilidades</a>
       </div>
       <div class="motif" aria-hidden="true"><i></i><i></i><i></i></div>
     </section>

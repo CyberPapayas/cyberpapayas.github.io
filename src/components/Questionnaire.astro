@@ -202,8 +202,10 @@ const icons: Record<string, string> = {
   import { definitions, relevant, scenarios, setupMap } from './risk-map';
   import catalog from '../data/escenarios.json';
   import cdc from '../data/cdc.json';
+  import { diagnosticVersion } from '../data/diagnostic-version';
   const measures = cdc.measures;
-  import weaknesses from '../data/cdw.json';
+  import cdw from '../data/cdw.json';
+  const weaknesses = cdw.weaknesses;
 
   const root = document.querySelector<HTMLElement>('#assessment')!;
   const welcome = document.querySelector<HTMLElement>('#welcome')!;
@@ -514,11 +516,12 @@ const icons: Record<string, string> = {
       const values = respuestas[f.name] ??= [];
       if (!isChoice(f) || (f as HTMLInputElement).checked) values.push(f.value);
     }
-    const yaml = stringify({ formato: 'cyberpapayas-diagnostico', version: 1, paso: current, respuestas,
+    const yaml = stringify({ formato: 'cyberpapayas-diagnostico', version: diagnosticVersion,
+      paso: current, respuestas,
       ajustesManuales: Array.from(edited, choiceKey) });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([yaml], {type:'application/yaml;charset=utf-8'}));
-    link.download = 'diagnostico-digital.yaml';
+    link.download = 'diagnostico-digital-v' + diagnosticVersion + '.yaml';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   });
@@ -530,7 +533,12 @@ const icons: Record<string, string> = {
       if (file.size > 512000) throw Error();
       const { parse } = await import('yaml');
       const doc = parse(await file.text(), {maxAliasCount: 0});
-      if (doc?.formato !== 'cyberpapayas-diagnostico' || doc.version !== 1 ||
+      const legacy = doc?.version === 1 && (doc.versionSistema === undefined || doc.versionSistema === '0.1.0-beta.1');
+      if (doc?.formato === 'cyberpapayas-diagnostico' && doc.version !== diagnosticVersion && !legacy) {
+        status.textContent = 'Archivo incompatible. Esta herramienta usa la versión v' + diagnosticVersion + '.';
+        return;
+      }
+      if (doc?.formato !== 'cyberpapayas-diagnostico' ||
           !Number.isInteger(doc.paso) || doc.paso < -1 || doc.paso > 7 ||
           !doc.respuestas || typeof doc.respuestas !== 'object' || Array.isArray(doc.respuestas) ||
           !Array.isArray(doc.ajustesManuales)) throw Error();
