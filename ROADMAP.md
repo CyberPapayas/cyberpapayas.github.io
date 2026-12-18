@@ -271,6 +271,15 @@ Values retain the supplied notation: periods separate thousands and commas mark 
 - [ ] Document technical decisions and reproducible results, including model versions,
   quantization, prompts, configuration, and measurement procedure.
 
+## Diagnóstico digital — Personalized care plan
+
+- [ ] Prioritize adapting each Manual de cibercuidados card to the time and technical help the person already selected. Surface one concrete first action when time is limited.
+- [ ] Use the selected support network to explain when to ask for help and what to ask for in each relevant incident scenario. Reuse existing questionnaire answers.
+- [ ] Expand scenario coverage beyond email, mobile devices and cloud storage.
+- [ ] Build **Civil Digital Weakness (CDW)** from weaknesses already described in assets and controls. Give each observable condition a stable ID such as `CDW-001`. Record its title, description, category, assessment question and answer indicating exposure, references, and editorial status.
+- [ ] Link CDW entries to assets, controls and scenarios through `assetIds`, `controlIds` and `scenarioIds`. Each relationship is many-to-many. Assess impact and likelihood per scenario and attach incident response guidance to that scenario.
+- [ ] Verify the full questionnaire, risk map and personalized manual in desktop and mobile browsers, including unanswered ratings and cases without an identified support network.
+
 ## Next Action
 
 Complete the first website integration of the prepared brand system:

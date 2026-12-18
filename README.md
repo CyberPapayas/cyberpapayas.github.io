@@ -96,6 +96,13 @@ Para descargar e instalar los paquetes de los releases marcados como **Latest**
 y compilar el sitio, ejecuta `npm.cmd run update:cyberpapaya-packages` con GitHub
 CLI autenticada y acceso a ambos repositorios privados.
 
+## Fuentes de inspiración para Diagnóstico digital
+
+- [SAFETAG](https://safetag.org/). Metodología para relacionar activos, posibles adversarios y riesgos en organizaciones de la sociedad civil y medios independientes.
+- [Digital First Aid Kit](https://digitalfirstaid.org/es/). Guías en español para reconocer y atender incidentes digitales, como referencia para «Si ocurre» en el Manual de cibercuidados.
+- [Your Security Plan, de EFF](https://ssd.eff.org/module/your-security-plan). Preguntas sobre qué proteger, qué consecuencias tendría un incidente y con quién contar, como referencia para el cuestionario.
+- [CIS Controls · Implementation Group 1](https://www.cisecurity.org/controls/implementation-groups/ig1). Medidas básicas de seguridad digital que sirven de referencia para equipos y organizaciones con recursos limitados.
+
 ## Estado inicial
 
 Portada provisional con el isotipo de llaves naranjas y tres puntos en las posiciones 4, 2 y 8 de la celda de ocho puntos. Los contenidos definitivos se añadirán más adelante.
