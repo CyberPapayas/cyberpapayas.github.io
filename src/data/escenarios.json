@@ -2,7 +2,8 @@
   "actores": [
     "Personas que buscan robar cuentas o dinero",
     "Personas conocidas con acceso o interés en mis dispositivos",
-    "Personas que acosan o buscan exponer datos"
+    "Personas que acosan o buscan exponer datos",
+    "Organismos estatales que podrían vigilar o perfilar mi actividad"
   ],
   "afectados": [
     "Familiares o amistades",
@@ -46,6 +47,78 @@
       "situacion": "Alguien difunde archivos privados que quedaron accesibles mediante un enlace compartido.",
       "actor": 2,
       "impacto": "Exposición de documentos o de personas identificables en ellos."
+    },
+    {
+      "id": "redes-perfilamiento",
+      "activo": "redes",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Vinculación entre identidad personal y actividad pública.",
+      "actor": 3,
+      "impacto": "Vinculación entre identidad personal y actividad pública.",
+      "cdc": "CDC-024"
+    },
+    {
+      "id": "movil-perfilamiento",
+      "activo": "movil",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Exposición de contactos y documentos ante acceso al dispositivo.",
+      "actor": 3,
+      "impacto": "Exposición de contactos y documentos ante acceso al dispositivo.",
+      "cdc": "CDC-025"
+    },
+    {
+      "id": "mensajes-perfilamiento",
+      "activo": "mensajes",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Identificación de vínculos entre personas aunque el contenido esté cifrado.",
+      "actor": 3,
+      "impacto": "Identificación de vínculos entre personas aunque el contenido esté cifrado.",
+      "cdc": "CDC-026"
+    },
+    {
+      "id": "correo-perfilamiento",
+      "activo": "correo",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Relacionar identidades o acceder a contactos a través de una cuenta.",
+      "actor": 3,
+      "impacto": "Relacionar identidades o acceder a contactos a través de una cuenta.",
+      "cdc": "CDC-027"
+    },
+    {
+      "id": "ubicacion-perfilamiento",
+      "activo": "ubicacion",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Localización de participantes o de espacios de encuentro.",
+      "actor": 3,
+      "impacto": "Localización de participantes o de espacios de encuentro.",
+      "cdc": "CDC-028"
+    },
+    {
+      "id": "nube-perfilamiento",
+      "activo": "nube",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Identificación de personas mencionadas en expedientes o copias.",
+      "actor": 3,
+      "impacto": "Identificación de personas mencionadas en expedientes o copias.",
+      "cdc": "CDC-029"
+    },
+    {
+      "id": "fuentes-perfilamiento",
+      "activo": "fuentes",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Exposición de la identidad de una fuente o interrupción del contacto.",
+      "actor": 3,
+      "impacto": "Exposición de la identidad de una fuente o interrupción del contacto.",
+      "cdc": "CDC-030"
+    },
+    {
+      "id": "conexion-perfilamiento",
+      "activo": "conexion",
+      "tipo": "Perfilamiento estatal",
+      "situacion": "Información que podría facilitar el perfilamiento: Asociación de actividad en línea con una persona u organización.",
+      "actor": 3,
+      "impacto": "Asociación de actividad en línea con una persona u organización.",
+      "cdc": "CDC-031"
     }
   ]
 }

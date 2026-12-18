@@ -228,5 +228,85 @@
       "diagnostico.json#/activos/13"
     ],
     "status": "draft"
+  },
+  {
+    "id": "CDC-024",
+    "title": "Separar cuentas y audiencias",
+    "action": "Usa cuentas o perfiles separados para actividades personales y públicas. Revisa la sincronización de contactos y quién puede etiquetarte.",
+    "review": "Revisa qué cuenta está activa antes de publicar.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-025",
+    "title": "Reducir los datos expuestos en el dispositivo",
+    "action": "Mantén el sistema actualizado y comprueba el cifrado y el bloqueo del equipo. Si dispones de otro dispositivo, evalúa si separar actividades resulta sostenible.",
+    "review": "Revisa qué aplicaciones tienen permiso de ubicación.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-026",
+    "title": "Proteger contactos y grupos privados",
+    "action": "Acuerda un canal con cifrado de extremo a extremo y verifica al contacto por otra vía. Considera qué datos sobre participantes y horarios siguen visibles.",
+    "review": "Comprueba quién pertenece al grupo antes de enviar datos sensibles.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-027",
+    "title": "Separar accesos y revisar sesiones",
+    "action": "Usa una clave exclusiva, activa un segundo factor disponible y protege los métodos de recuperación. Revisa reenvíos y sesiones que no reconozcas.",
+    "review": "Revisa qué dispositivos tienen acceso a la cuenta.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-028",
+    "title": "Revisar imágenes antes de publicarlas",
+    "action": "Revisa ubicación y otros metadatos de la copia destinada a difusión. Acuerda con las personas retratadas qué se puede publicar y cuándo.",
+    "review": "Busca rostros, letreros y referencias al lugar en la imagen.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-029",
+    "title": "Limitar la exposición de expedientes y respaldos",
+    "action": "Restringe los permisos, cifra el material sensible antes de subirlo cuando corresponda y prueba la recuperación de una copia protegida.",
+    "review": "Revisa quién puede abrir el documento más sensible.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-030",
+    "title": "Preparar un plan de contacto ante un incidente",
+    "action": "Define cuándo activar el plan, quién contactará a las personas expuestas y qué información mínima compartir. Si sospechas compromiso, busca apoyo desde un equipo de confianza.",
+    "review": "Acuerda un medio de contacto alternativo con una persona de confianza.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-031",
+    "title": "Evaluar la privacidad de la conexión",
+    "action": "Evalúa con apoyo de confianza si una VPN o Tor Browser responde a tu situación. Considera también las cuentas en las que inicias sesión.",
+    "review": "Identifica qué servicio o intermediario podría registrar tu conexión.",
+    "references": [
+      "https://securityinabox.org/es/"
+    ],
+    "status": "draft"
   }
 ]

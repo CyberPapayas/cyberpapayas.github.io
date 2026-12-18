@@ -175,6 +175,8 @@ const icons: Record<string, string> = {
   import data from '../data/diagnostico.json';
   import { definitions, relevant, scenarios, setupMap } from './risk-map';
   import catalog from '../data/escenarios.json';
+  import measures from '../data/cdc.json';
+  import weaknesses from '../data/cdw.json';
 
   const root = document.querySelector<HTMLElement>('#assessment')!;
   const welcome = document.querySelector<HTMLElement>('#welcome')!;
@@ -331,9 +333,26 @@ const icons: Record<string, string> = {
       addLine(article, 'Posible situación', entry.situacion);
       if ('actor' in entry) addLine(article, 'Adversario potencial', catalog.actores[Number(entry.actor)]);
       if ('impacto' in entry) addLine(article, 'Posibles consecuencias', String(entry.impacto));
-      const affected = answers.getAll('affected').map(i => catalog.afectados[Number(i)]);
+      const thirdParties: Record<string,string[]> = { fuentes:['2'], material:['1','2'], archivos:['1','2'], equipo:['1'], dinero:['0','1'], redes:['1','2'], ubicacion:['0','1','2'], mensajes:['0','1','2'], nube:['0','1','2'], correo:['0','1','2'], movil:['0','1','2'], linea:['0','1'], conexion:['1','2'], programas:['1'] };
+      const affected = answers.getAll('affected').filter(i => thirdParties[asset.id]?.includes(String(i))).map(i => catalog.afectados[Number(i)]);
       if (affected.length) addLine(article, 'Personas a tener en cuenta', affected.join(' · '));
-      for (const { control, answer } of checks(asset, answers)) {
+      const stateMeasure = 'cdc' in entry ? measures.find(m => m.id === entry.cdc) : undefined;
+      const selectedChecks = checks(asset, answers).filter(({control}) => !('control' in entry) || !entry.control || entry.control === control.id);
+      const actionIds = selectedChecks.filter(c => c.answer !== 'Sí').flatMap(({control}) => weaknesses.find(w => w.assessment.controlId === control.id)?.controlIds ?? []);
+      const options = stateMeasure ? [stateMeasure] : [...new Set(actionIds)].map(id => measures.find(m => m.id === id)!).filter(Boolean);
+      const first = options[0];
+      if (first) {
+        if (answers.getAll('resource').includes('0')) addLine(article, 'Primer paso', first.review);
+        if (answers.getAll('resource').includes('1')) addLine(article, 'Para dedicar más tiempo', first.action + ' Después, comprueba el resultado. ' + first.review);
+        if (answers.getAll('resource').includes('2')) addLine(article, 'Con asistencia técnica', 'Pide acompañamiento para esta medida: ' + first.title + '. Comprueben juntos el resultado.');
+      }
+      if (stateMeasure) addLine(article, 'Qué hacer', stateMeasure.action);
+      const response = selectedChecks[0]?.control.respuesta ?? asset.respuesta;
+      if (support.includes(catalog.apoyos[0])) addLine(article,'Con alguien de confianza','Si ocurre esta situación, acuerden por un canal seguro cómo realizar este paso: ' + response);
+      if (support.includes(catalog.apoyos[1])) addLine(article,'Con tu equipo','Si detectas indicios, pide al equipo revisar el alcance en ' + asset.nombre + ' y coordinar esta respuesta: ' + response);
+      if (support.includes(catalog.apoyos[2])) addLine(article,'Con una organización','Si necesitas acompañamiento, describe la situación y pide orientación antes de compartir datos de otras personas.');
+      if (support.length === 1 && support[0] === catalog.apoyos[3]) addLine(article,'Primer paso por tu cuenta',response);
+      for (const { control, answer } of selectedChecks) {
         if ('control' in entry && entry.control && control.id !== entry.control) continue;
         const section = document.createElement('section');
         if (control.id !== asset.id) {
@@ -347,7 +366,10 @@ const icons: Record<string, string> = {
         } else {
           if (answer === 'No') addLine(section, 'Exposición', control.debilidad);
           else addLine(section, 'Por confirmar', control.pregunta);
-          addLine(section, 'Qué hacer', control.cuidado);
+          for (const id of weaknesses.find(w => w.assessment.controlId === control.id)?.controlIds ?? []) {
+            const measure = measures.find(m => m.id === id);
+            if (measure) addLine(section, 'Qué hacer', measure.action);
+          }
         }
         if (control.id === 'phishing' && answers.has('signal')) {
           addLine(section, 'Señales que reconoces', answers.getAll('signal').join(' · '));

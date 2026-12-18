@@ -87,7 +87,15 @@
             "CDC-020",
             "CDC-021",
             "CDC-022",
-            "CDC-023"
+            "CDC-023",
+            "CDC-024",
+            "CDC-025",
+            "CDC-026",
+            "CDC-027",
+            "CDC-028",
+            "CDC-029",
+            "CDC-030",
+            "CDC-031"
           ]
         }
       },
@@ -114,7 +122,15 @@
             "redes",
             "correo-suplantacion",
             "movil-acceso-local",
-            "nube-divulgacion"
+            "nube-divulgacion",
+            "redes-perfilamiento",
+            "movil-perfilamiento",
+            "mensajes-perfilamiento",
+            "correo-perfilamiento",
+            "ubicacion-perfilamiento",
+            "nube-perfilamiento",
+            "fuentes-perfilamiento",
+            "conexion-perfilamiento"
           ]
         }
       },

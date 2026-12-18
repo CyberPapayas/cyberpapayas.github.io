@@ -16,7 +16,7 @@ export const definitions = data.activos.flatMap(asset => [
 export function relevant(entry: typeof definitions[number], answers: FormData) {
   const actors = answers.getAll('actor');
   return answers.getAll('asset').includes(entry.asset.id) &&
-    (!('actor' in entry) || !actors.length || actors.includes(String(entry.actor)));
+    (!('actor' in entry) || (!actors.length && !('cdc' in entry)) || actors.includes(String(entry.actor)));
 }
 
 export function scenarios(answers: FormData) {
