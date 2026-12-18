@@ -1,5 +1,12 @@
 import data from '../data/diagnostico.json';
 
+const assetLabels: Record<string, string> = {
+  equipo: 'Claves', linea: 'SIM', mensajes: 'Mensajes', nube: 'Nube',
+  conexion: 'Red y VPN', programas: 'Apps', correo: 'Correo', movil: 'Celular',
+  dinero: 'Pagos', fuentes: 'Fuentes', archivos: 'Archivos', material: 'Fotos',
+  ubicacion: 'Ubicación', redes: 'Redes',
+};
+
 export function scenarios(answers: FormData) {
   const selected = new Set(answers.getAll('asset'));
   return data.activos.filter(asset => selected.has(asset.id)).map(asset => {
@@ -37,13 +44,13 @@ export function setupMap(container: HTMLElement) {
     const threats = [...new Set(items.map(item => item.asset.tipoAmenaza))];
     const rows = Math.max(1, threats.length);
     const cols = Math.max(1, items.length);
-    const span = width - 56;
-    const rise = (height - 52) * .52;
-    const depth = height - rise - 52;
+    const span = width - 160;
+    const depth = Math.max(26 * rows, (height - 120) * .48);
+    const rise = height - depth - 120;
     type Point = [number, number];
     function project(x: number, y: number, z = 0): Point {
-      return [25 + span * (.72 * x / cols + .28 * y / rows),
-        height - 27 - depth * (.32 * (1 - x / cols) + .68 * y / rows) - rise * z / 25];
+      return [40 + span * (.72 * x / cols + .28 * y / rows),
+        height - 88 - depth * (.24 * (1 - x / cols) + .76 * y / rows) - rise * z / 25];
     }
     function line(from: Point, to: Point, color = grid) {
       ctx.beginPath();
@@ -56,7 +63,7 @@ export function setupMap(container: HTMLElement) {
       ctx.fillStyle = color;
       ctx.fillText(text, x, y);
     }
-    ctx.font = width < 340 ? '10px monospace' : '11px monospace';
+    ctx.font = '12px monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (let x = 0; x <= cols; x++) line(project(x, 0), project(x, rows));
@@ -64,22 +71,33 @@ export function setupMap(container: HTMLElement) {
     for (const z of [0, 5, 10, 15, 20, 25]) {
       line(project(0, 0, z), project(0, rows, z));
       line(project(0, rows, z), project(cols, rows, z));
-      label(String(z), [11, project(0, 0, z)[1]]);
+      label(String(z), [25, project(0, 0, z)[1]]);
     }
     for (const [x, y] of [[0, 0], [0, rows], [cols, rows]]) line(project(x, y), project(x, y, 25));
-    label('Z', [11, project(0, 0, 25)[1] - 14], orange);
-    label('X', [project(cols, 0)[0] + 12, height - 10], orange);
-    label('Y', [width - 12, project(cols, rows)[1] - 12], orange);
+    label('Z · Riesgo', [43, 12], orange);
+    label('X · Activos', [40 + span * .36, height - 12], orange);
+    label('Y · Amenazas', [width - 65, project(cols, rows)[1] - 20], orange);
+    ctx.font = '12px sans-serif';
+    ctx.textAlign = 'left';
+    threats.forEach((threat, row) => {
+      const [x, y] = project(cols, row + .5);
+      const active = items[picker.selectedIndex]?.asset.tipoAmenaza === threat;
+      label(threat, [x + 10, y], active ? orange : ink);
+    });
+    ctx.textAlign = 'center';
     targets = [];
     const points = items.map((item, index) => {
       const row = threats.indexOf(item.asset.tipoAmenaza);
       const x = index + .5;
       const y = row + .5;
       const [tx, ty] = project(x, 0);
-      const [rx, ry] = project(cols, y);
       const active = index === picker.selectedIndex;
-      label(String(index + 1), [tx, ty + 13], active ? orange : ink);
-      label(String.fromCharCode(65 + row), [rx + 14, ry], ink);
+      ctx.save();
+      ctx.translate(tx, ty + 9);
+      ctx.rotate(-Math.PI / 3);
+      ctx.textAlign = 'right';
+      label(assetLabels[item.asset.id] ?? item.asset.id, [0, 0], active ? orange : ink);
+      ctx.restore();
       return { ...item, index, x, y, active, base: project(x, y) };
     });
     for (const point of points.sort((a, b) => a.base[1] - b.base[1])) {
@@ -136,10 +154,9 @@ export function setupMap(container: HTMLElement) {
   return (answers: FormData, focusId?: string) => {
     const previous = focusId ?? picker.value;
     items = scenarios(answers);
-    const threats = [...new Set(items.map(item => item.asset.tipoAmenaza))];
-    picker.replaceChildren(...items.map(({ asset, score }, index) => {
-      const code = String.fromCharCode(65 + threats.indexOf(asset.tipoAmenaza));
-      return new Option(`${index + 1}${code} · ${asset.nombre} · ${asset.tipoAmenaza} · ${score ?? 'Por valorar'}`, asset.id);
+    canvas.style.minWidth = Math.max(320, 160 + items.length * 26) + 'px';
+    picker.replaceChildren(...items.map(({ asset, score }) => {
+      return new Option(`${asset.nombre} · ${asset.tipoAmenaza} · ${score ?? 'Por valorar'}`, asset.id);
     }));
     picker.hidden = !items.length;
     if (items.some(item => item.asset.id === previous)) picker.value = previous;

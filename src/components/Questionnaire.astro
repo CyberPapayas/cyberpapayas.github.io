@@ -8,6 +8,12 @@ const levels = [
   { title: '¿En qué condiciones las realizas?', options: Object.keys(data.contextos) },
 ];
 const ratings = ['1', '2', '3', '4', '5', 'No sé'];
+const profiles = ['📣', '🎙️', '🏢', '🤝', '🏛️', '👤'];
+const icons: Record<string, string> = {
+  equipo: '🔑', linea: '📞', mensajes: '💬', nube: '☁️', conexion: '🌐',
+  programas: '💻', correo: '📧', movil: '📱', dinero: '💳', fuentes: '🛡️',
+  archivos: '📂', material: '📷', ubicacion: '📍', redes: '📢',
+};
 ---
 <section id="assessment" hidden aria-label="Diagnóstico digital">
   <div class="toolbar">
@@ -20,13 +26,30 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   <div class="workspace">
   <details open id="risk-map">
     <summary>Mapa de riesgos <output></output></summary>
-    <div class="axes">X · Activos &nbsp; Y · Amenazas &nbsp; Z · Riesgo</div>
-    <canvas aria-label="Mapa tridimensional. Usa la lista de escenarios para consultar cada punto."></canvas>
+    <div class="plot" tabindex="0" role="region" aria-label="Mapa de riesgos por activo y amenaza">
+      <canvas aria-label="X: activos. Y: amenazas. Z: riesgo de 1 a 25. Usa la lista para consultar cada punto."></canvas>
+    </div>
     <div class="key">○ Por valorar &nbsp; ● Importancia × probabilidad (1–25)</div>
     <select hidden aria-label="Consultar activo, amenaza y riesgo"></select>
     <p></p>
   </details>
   <form autocomplete="off" novalidate>
+    <section id="experience">
+      <h2 tabindex="-1">¿Qué tanto sabes de seguridad digital?</h2>
+      <p>Elige cuánto detalle quieres revisar. Puedes cambiarlo al volver.</p>
+      <div class="options">
+        {[
+          ['basic', '🌱', 'Estoy empezando', 'Revisar lo esencial de mis cuentas y dispositivos.'],
+          ['medium', '🧭', 'Tengo experiencia', 'Ajustar las actividades y revisar más medidas de protección.'],
+          ['advanced', '🛠️', 'Tengo conocimientos técnicos', 'Revisar todos los recursos y controles disponibles.'],
+          ['unknown', '❔', 'No sé', 'Comenzar con el recorrido breve.'],
+        ].map(([value, icon, title, hint]) => (
+          <label><input type="radio" name="experience" value={value} checked={value === 'unknown'} />
+            <span><strong><span aria-hidden="true">{icon}</span> {title}</strong><br />{hint}</span>
+          </label>
+        ))}
+      </div>
+    </section>
     {levels.map(({ title, options }, index) => (
       <section class="panel" hidden>
         <h2 tabindex="-1">{title}</h2>
@@ -34,8 +57,8 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
           ? <p>Puedes elegir varios perfiles o continuar sin perfil. Usaremos tu selección para sugerir respuestas que podrás cambiar.</p>
           : <p>Revisa las sugerencias y ajusta la selección a tu situación.</p>}
         <div class="options">
-          {options.map(option => (
-            <label><input type={index === 1 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} checked={option === 'No sé'} />{option}</label>
+          {options.map((option, i) => (
+            <label><input type={index === 1 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} checked={option === 'No sé'} />{index === 0 && <span aria-hidden="true">{profiles[i]}</span>}{option}</label>
           ))}
         </div>
       </section>
@@ -46,9 +69,10 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
       {data.activos.map(asset => (
         <label class="resource">
           <input type="checkbox" name="asset" value={asset.id} />
-          <span><strong>{asset.nombre}</strong><br />{asset.amenaza}</span>
+          <span><strong><span aria-hidden="true">{icons[asset.id]}</span> {asset.nombre}</strong><br />{asset.amenaza}</span>
         </label>
       ))}
+      <button type="button" id="more-assets" hidden>＋ Ver otros recursos</button>
     </section>
     <section class="panel" hidden>
       <h2 tabindex="-1">Revisa tus prácticas actuales</h2>
@@ -57,7 +81,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
         <article data-asset={asset.id}>
           <h3>{asset.nombre}</h3>
           {[asset, ...data.controles.filter(control => control.activo === asset.id)].map(control => (
-            <fieldset>
+            <fieldset data-control={control.id}>
               <legend>{control.pregunta}</legend>
               {['Sí', 'No', 'No sé', ...('activo' in control && control.id !== 'phishing' ? ['No aplica'] : [])].map(value => (
                 <label><input type="radio" name={`care-${control.id}`} value={value} checked={value === 'No sé'} />{value}</label>
@@ -126,6 +150,15 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   const begin = document.querySelector<HTMLButtonElement>('#begin')!;
   const form = root.querySelector('form')!;
   const map = root.querySelector<HTMLDetailsElement>('#risk-map')!;
+  map.open = matchMedia('(min-width: 60rem)').matches;
+  const experience = form.querySelector<HTMLElement>('#experience')!;
+  const moreAssets = form.querySelector<HTMLButtonElement>('#more-assets')!;
+  moreAssets.addEventListener('click', () => {
+    const hidden = form.querySelectorAll<HTMLElement>('.resource[hidden]');
+    hidden.forEach(label => label.hidden = false);
+    hidden[0]?.querySelector('input')?.focus();
+    moreAssets.hidden = true;
+  });
   const updateMap = setupMap(map);
   let wasOpen = true;
   window.addEventListener('beforeprint', () => {
@@ -139,14 +172,17 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   const next = form.querySelector<HTMLButtonElement>('#next')!;
   const results = form.querySelector<HTMLElement>('#results')!;
   const groups: Record<string, string[]>[] = [data.actividades, data.contextos];
-  let current = 0;
+  let current = -1;
+  function brief() {
+    return ['basic', 'unknown'].includes(form.querySelector<HTMLInputElement>('[name=experience]:checked')!.value);
+  }
   const edited = new Set<HTMLInputElement>();
   form.addEventListener('change', event => {
     const input = event.target;
     if (!(input instanceof HTMLInputElement)) return;
     edited.add(input);
     if (current === 0) applyProfiles(new FormData(form));
-    if (current < 4) suggest(new FormData(form));
+    if (current >= 0 && current < 4) suggest(new FormData(form));
     const active = input.closest<HTMLElement>('[data-asset]')?.dataset.asset;
     updateMap(new FormData(form), input.name === 'asset' ? input.value : active);
   });
@@ -182,7 +218,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     const controls = data.controles.filter(control => control.activo === asset.id);
     return [asset, ...controls].map(control => ({
       control, answer: answers.get('care-' + control.id),
-    })).filter(check => check.answer !== 'No aplica');
+    })).filter(check => check.answer !== null && check.answer !== 'No aplica');
   }
 
   function finding(asset: Asset, answers: FormData) {
@@ -201,7 +237,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   }
 
   function manual(answers: FormData) {
-    form.querySelector('#profile')!.textContent = [0, 1, 2, 3].flatMap(index =>
+    form.querySelector('#profile')!.textContent = (brief() ? [0, 1] : [0, 1, 2, 3]).flatMap(index =>
       answers.getAll('level' + index)).join(' · ');
     results.replaceChildren();
     const entries = scenarios(answers);
@@ -241,9 +277,31 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
 
   function show(index: number) {
     current = index;
+    experience.hidden = index !== -1;
+    map.hidden = index === -1;
+    if (index === 5) {
+      const level = new FormData(form).get('experience');
+      const optional = data.controles.filter(control => {
+        if (level === 'advanced') return false;
+        if (level === 'medium') return ['llamadas', 'residencia'].includes(control.id);
+        return !['mfa', 'recuperacion', 'phishing'].includes(control.id);
+      });
+      for (const field of form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-control], #signals')) {
+        const skip = field.id === 'signals' ? brief() : optional.some(item => item.id === field.dataset.control);
+        field.hidden = skip;
+        field.disabled = skip;
+      }
+    }
     const answers = new FormData(form);
     if (index === 1) applyProfiles(answers);
-    if (index === 4) suggest(answers);
+    if (index === 4) {
+      suggest(answers);
+      const compact = brief() && !!form.querySelector('[name=asset]:checked');
+      for (const label of form.querySelectorAll<HTMLElement>('.resource')) {
+        label.hidden = compact && !label.querySelector('input:checked');
+      }
+      moreAssets.hidden = !form.querySelector('.resource[hidden]');
+    }
     if (index === 5 || index === 6) {
       for (const article of form.querySelectorAll<HTMLElement>('[data-asset]')) {
         const id = article.dataset.asset!;
@@ -258,8 +316,9 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     if (index === 7) manual(answers);
     updateMap(new FormData(form));
     const step = Math.max(1, index - 3);
-    root.querySelector('#progress')!.textContent = index < 5
-      ? `Paso 1 de 4 · Pregunta ${index + 1} de 5` : `Paso ${step} de 4`;
+    const position = brief() && index === 4 ? 3 : index + 1;
+    root.querySelector('#progress')!.textContent = index === -1 ? 'Antes de empezar' : index < 5
+      ? `Paso 1 de 4 · Pregunta ${position} de ${brief() ? 3 : 5}` : `Paso ${step} de 4`;
     root.querySelectorAll('.track li').forEach((item, i) => {
       if (i === step - 1) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
@@ -267,7 +326,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     panels.forEach((panel, i) => panel.hidden = i !== index);
     warning.textContent = '';
     next.textContent = index === 7 ? 'Imprimir o guardar PDF' : index === 6 ? 'Ver mi manual →' : 'Continuar →';
-    panels[index].querySelector('h2')!.focus({ preventScroll: true });
+    (panels[index] ?? experience).querySelector('h2')!.focus({ preventScroll: true });
     root.scrollIntoView();
   }
 
@@ -275,7 +334,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   begin.addEventListener('click', () => {
     welcome.hidden = true;
     root.hidden = false;
-    show(0);
+    show(-1);
   });
   function reset() {
     form.reset();
@@ -293,7 +352,8 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     begin.focus();
   });
   form.querySelector('#back')!.addEventListener('click', () => {
-    if (current > 0) return show(current - 1);
+    if (current === 4 && brief()) return show(1);
+    if (current >= 0) return show(current - 1);
     root.hidden = true;
     welcome.hidden = false;
     begin.focus();
@@ -301,20 +361,21 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (current === 7) return window.print();
+    if (current === -1) return show(0);
     const panel = panels[current];
     if ((current === 1 || current === 4) && !panel.querySelector('input:checked')) {
       warning.textContent = 'Elige al menos una opción para continuar.';
       panel.querySelector('input')!.focus();
       return;
     }
-    for (const field of panel.querySelectorAll('article:not([hidden]) fieldset:not(#signals)')) {
+    for (const field of panel.querySelectorAll('article:not([hidden]) fieldset:not([disabled]):not(#signals)')) {
       if (!field.querySelector('input:checked')) {
         warning.textContent = 'Falta una respuesta. Puedes elegir «No sé».';
         field.querySelector('input')!.focus();
         return;
       }
     }
-    show(current + 1);
+    show(current === 1 && brief() ? 4 : current + 1);
   });
 </script>
 
@@ -333,8 +394,9 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   }
   summary { cursor: pointer; padding-block: .75rem; font-weight: var(--weight-subheading); }
   output { font: 400 .75rem var(--font-mono); color: var(--papaya-bg); margin-inline-start: .4rem; }
-  canvas { display: block; width: 100%; height: clamp(155px, 24vh, 275px); }
-  .axes, .key { font: 400 .75rem/1.4 var(--font-mono); }
+  .plot { overflow-x: auto; }
+  canvas { display: block; width: 100%; height: 335px; }
+  .key { font: 400 .75rem/1.4 var(--font-mono); }
   select { margin-top: .5rem; width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--dark-bg); }
   #risk-map p { font-size: .9rem; }
   @media (max-width: 59.99rem) {
@@ -345,7 +407,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     .workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3vw; }
     #risk-map { grid-column: 2; grid-row: 1; padding-inline: 1.25rem; top: 1rem; }
     form { grid-column: 1; grid-row: 1; }
-    canvas { height: clamp(260px, 40vh, 420px); }
+    canvas { height: clamp(350px, 44vh, 420px); }
   }
   .toolbar, .track, .actions { display: flex; align-items: center; justify-content: space-between; }
   .toolbar, .track { font: 400 clamp(.73rem, 2.6vw, .9rem)/1.4 var(--font-mono); }
@@ -374,6 +436,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   #warning { font-weight: bold; }
   @media (min-width: 38rem) { .options { grid-template-columns: 1fr 1fr; } }
   @media print {
+    canvas { min-width: 0 !important; }
     .workspace { display: block; }
     #risk-map { position: static; max-height: none; overflow: visible; print-color-adjust: exact; break-inside: avoid; margin-bottom: 1rem; }
     #risk-map select, #risk-map p { display: none; }
