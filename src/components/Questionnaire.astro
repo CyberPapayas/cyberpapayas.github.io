@@ -3,7 +3,7 @@ import data from '../data/diagnostico.json';
 
 const levels = [
   { title: '¿Qué perfil te describe mejor?', options: Object.keys(data.perfiles) },
-  { title: '¿Para quién haces el diagnóstico?', options: ['Para mí', 'Para mi familia', 'Para un equipo o colectivo'] },
+  { title: '¿Para quién haces el diagnóstico?', options: ['Para mí', 'Para mi familia', 'Para un equipo o colectivo', 'No sé'] },
   { title: '¿Qué actividades realizas?', options: Object.keys(data.actividades) },
   { title: '¿En qué condiciones las realizas?', options: Object.keys(data.contextos) },
 ];
@@ -17,6 +17,15 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   <ol class="track">
     {['Perfil', 'Exposición', 'Riesgos', 'Manual'].map(label => <li>{label}</li>)}
   </ol>
+  <div class="workspace">
+  <details open id="risk-map">
+    <summary>Mapa de riesgos <output></output></summary>
+    <div class="axes">X · Activos &nbsp; Y · Amenazas &nbsp; Z · Riesgo</div>
+    <canvas aria-label="Mapa tridimensional. Usa la lista de escenarios para consultar cada punto."></canvas>
+    <div class="key">○ Por valorar &nbsp; ● Importancia × probabilidad (1–25)</div>
+    <select hidden aria-label="Consultar activo, amenaza y riesgo"></select>
+    <p></p>
+  </details>
   <form autocomplete="off" novalidate>
     {levels.map(({ title, options }, index) => (
       <section class="panel" hidden>
@@ -26,7 +35,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
           : <p>Revisa las sugerencias y ajusta la selección a tu situación.</p>}
         <div class="options">
           {options.map(option => (
-            <label><input type={index === 1 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} />{option}</label>
+            <label><input type={index === 1 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} checked={option === 'No sé'} />{option}</label>
           ))}
         </div>
       </section>
@@ -51,7 +60,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
             <fieldset>
               <legend>{control.pregunta}</legend>
               {['Sí', 'No', 'No sé', ...('activo' in control && control.id !== 'phishing' ? ['No aplica'] : [])].map(value => (
-                <label><input type="radio" name={`care-${control.id}`} value={value} />{value}</label>
+                <label><input type="radio" name={`care-${control.id}`} value={value} checked={value === 'No sé'} />{value}</label>
               ))}
             </fieldset>
           ))}
@@ -78,7 +87,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
             <fieldset>
               <legend>{question}</legend>
               {ratings.map(value => (
-                <label><input type="radio" name={`${index ? 'chance' : 'value'}-${asset.id}`} value={value} />{value}</label>
+                <label><input type="radio" name={`${index ? 'chance' : 'value'}-${asset.id}`} value={value} checked={value === 'No sé'} />{value}</label>
               ))}
             </fieldset>
           ))}
@@ -105,15 +114,26 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
       <button type="submit" id="next">Continuar →</button>
     </div>
   </form>
+  </div>
 </section>
 
 <script>
   import data from '../data/diagnostico.json';
+  import { scenarios, setupMap } from './risk-map';
 
   const root = document.querySelector<HTMLElement>('#assessment')!;
   const welcome = document.querySelector<HTMLElement>('#welcome')!;
   const begin = document.querySelector<HTMLButtonElement>('#begin')!;
   const form = root.querySelector('form')!;
+  const map = root.querySelector<HTMLDetailsElement>('#risk-map')!;
+  const updateMap = setupMap(map);
+  let wasOpen = true;
+  window.addEventListener('beforeprint', () => {
+    wasOpen = map.open;
+    map.open = true;
+    updateMap(new FormData(form));
+  });
+  window.addEventListener('afterprint', () => map.open = wasOpen);
   const panels = Array.from(form.querySelectorAll<HTMLElement>('.panel'));
   const warning = form.querySelector<HTMLElement>('#warning')!;
   const next = form.querySelector<HTMLButtonElement>('#next')!;
@@ -122,7 +142,13 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   let current = 0;
   const edited = new Set<HTMLInputElement>();
   form.addEventListener('change', event => {
-    if (event.target instanceof HTMLInputElement) edited.add(event.target);
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement)) return;
+    edited.add(input);
+    if (current === 0) applyProfiles(new FormData(form));
+    if (current < 4) suggest(new FormData(form));
+    const active = input.closest<HTMLElement>('[data-asset]')?.dataset.asset;
+    updateMap(new FormData(form), input.name === 'asset' ? input.value : active);
   });
 
   function preselect(name: string, values: string[]) {
@@ -138,7 +164,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     const scope = form.querySelectorAll<HTMLInputElement>('[name=level1]');
     if (!Array.from(scope).some(input => edited.has(input))) {
       const suggested = profiles.some(profile => profile.equipo) ? 2 : 0;
-      scope.forEach((input, index) => input.checked = profiles.length > 0 && index === suggested);
+      scope.forEach((input, index) => input.checked = profiles.length ? index === suggested : input.defaultChecked);
     }
     preselect('level2', profiles.flatMap(profile => profile.actividades));
     preselect('level3', profiles.flatMap(profile => profile.contextos));
@@ -178,12 +204,8 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     form.querySelector('#profile')!.textContent = [0, 1, 2, 3].flatMap(index =>
       answers.getAll('level' + index)).join(' · ');
     results.replaceChildren();
-    const entries = data.activos.filter(asset => answers.getAll('asset').includes(asset.id)).map(asset => {
-      const value = answers.get('value-' + asset.id);
-      const chance = answers.get('chance-' + asset.id);
-      return { asset, value, chance, score: Number(value) * Number(chance) || 0 };
-    });
-    for (const { asset, value, chance, score } of entries.sort((a, b) => b.score - a.score)) {
+    const entries = scenarios(answers);
+    for (const { asset, value, chance, score } of entries.sort((a, b) => (b.score ?? 0) - (a.score ?? 0))) {
       const article = document.createElement('article');
       const heading = document.createElement('h3');
       heading.textContent = asset.nombre;
@@ -227,13 +249,14 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
         const id = article.dataset.asset!;
         article.hidden = !answers.getAll('asset').includes(id);
         if (article.hidden) {
-          article.querySelectorAll('input').forEach(input => input.checked = false);
+          article.querySelectorAll('input').forEach(input => input.checked = input.defaultChecked);
         }
         const note = article.querySelector('[data-finding]');
         if (note) note.textContent = finding(data.activos.find(asset => asset.id === id)!, answers);
       }
     }
     if (index === 7) manual(answers);
+    updateMap(new FormData(form));
     const step = Math.max(1, index - 3);
     root.querySelector('#progress')!.textContent = index < 5
       ? `Paso 1 de 4 · Pregunta ${index + 1} de 5` : `Paso ${step} de 4`;
@@ -256,6 +279,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   });
   function reset() {
     form.reset();
+    updateMap(new FormData(form));
     edited.clear();
     results.replaceChildren();
     form.querySelector('#profile')!.textContent = '';
@@ -295,7 +319,34 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
 </script>
 
 <style>
-  #assessment { max-width: 52rem; margin: auto; scroll-margin-top: 1rem; }
+  #assessment { margin: auto; scroll-margin-top: 1rem; }
+  .workspace { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  #risk-map {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    align-self: start;
+    padding-inline: .85rem;
+    background: var(--dark-bg);
+    color: var(--dark-ink);
+    min-width: 0;
+  }
+  summary { cursor: pointer; padding-block: .75rem; font-weight: var(--weight-subheading); }
+  output { font: 400 .75rem var(--font-mono); color: var(--papaya-bg); margin-inline-start: .4rem; }
+  canvas { display: block; width: 100%; height: clamp(155px, 24vh, 275px); }
+  .axes, .key { font: 400 .75rem/1.4 var(--font-mono); }
+  select { margin-top: .5rem; width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--dark-bg); }
+  #risk-map p { font-size: .9rem; }
+  @media (max-width: 59.99rem) {
+    #risk-map { max-height: 45svh; overflow: auto; }
+    form :is(input, button) { scroll-margin-top: 47svh; }
+  }
+  @media (min-width: 60rem) {
+    .workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3vw; }
+    #risk-map { grid-column: 2; grid-row: 1; padding-inline: 1.25rem; top: 1rem; }
+    form { grid-column: 1; grid-row: 1; }
+    canvas { height: clamp(260px, 40vh, 420px); }
+  }
   .toolbar, .track, .actions { display: flex; align-items: center; justify-content: space-between; }
   .toolbar, .track { font: 400 clamp(.73rem, 2.6vw, .9rem)/1.4 var(--font-mono); }
   .track { padding: 0; list-style: none; margin: .75rem 0 2rem; gap: .25rem; }
@@ -323,6 +374,9 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   #warning { font-weight: bold; }
   @media (min-width: 38rem) { .options { grid-template-columns: 1fr 1fr; } }
   @media print {
+    .workspace { display: block; }
+    #risk-map { position: static; max-height: none; overflow: visible; print-color-adjust: exact; break-inside: avoid; margin-bottom: 1rem; }
+    #risk-map select, #risk-map p { display: none; }
     .toolbar, .track, .actions { display: none; }
     #results :global(section) { break-inside: avoid; }
     #results :global(h3) { break-after: avoid; }

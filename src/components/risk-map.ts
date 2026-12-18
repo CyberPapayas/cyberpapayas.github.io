@@ -1,0 +1,149 @@
+import data from '../data/diagnostico.json';
+
+export function scenarios(answers: FormData) {
+  const selected = new Set(answers.getAll('asset'));
+  return data.activos.filter(asset => selected.has(asset.id)).map(asset => {
+    const value = answers.get('value-' + asset.id);
+    const chance = answers.get('chance-' + asset.id);
+    const product = Number(value) * Number(chance);
+    const score = product > 0 ? product : null;
+    const controls = [asset, ...data.controles.filter(item => item.activo === asset.id)];
+    const gaps = controls.filter(item => answers.get('care-' + item.id) === 'No').length;
+    return { asset, value, chance, score, gaps };
+  });
+}
+
+export function setupMap(container: HTMLElement) {
+  const canvas = container.querySelector('canvas')!;
+  const ctx = canvas.getContext('2d')!;
+  const picker = container.querySelector('select')!;
+  const summary = container.querySelector('output')!;
+  const detail = container.querySelector('p')!;
+  let items: ReturnType<typeof scenarios> = [];
+  let targets: { x: number; y: number; index: number }[] = [];
+
+  function draw() {
+    const width = canvas.clientWidth;
+    if (!width) return;
+    const height = canvas.clientHeight;
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.scale(ratio, ratio);
+    const styles = getComputedStyle(container);
+    const orange = styles.getPropertyValue('--papaya-bg').trim();
+    const ink = styles.color;
+    const grid = 'rgba(255,255,255,.24)';
+    const threats = [...new Set(items.map(item => item.asset.tipoAmenaza))];
+    const rows = Math.max(1, threats.length);
+    const cols = Math.max(1, items.length);
+    const span = width - 56;
+    const rise = (height - 52) * .52;
+    const depth = height - rise - 52;
+    type Point = [number, number];
+    function project(x: number, y: number, z = 0): Point {
+      return [25 + span * (.72 * x / cols + .28 * y / rows),
+        height - 27 - depth * (.32 * (1 - x / cols) + .68 * y / rows) - rise * z / 25];
+    }
+    function line(from: Point, to: Point, color = grid) {
+      ctx.beginPath();
+      ctx.moveTo(...from);
+      ctx.lineTo(...to);
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+    function label(text: string, [x, y]: Point, color = ink) {
+      ctx.fillStyle = color;
+      ctx.fillText(text, x, y);
+    }
+    ctx.font = width < 340 ? '10px monospace' : '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let x = 0; x <= cols; x++) line(project(x, 0), project(x, rows));
+    for (let y = 0; y <= rows; y++) line(project(0, y), project(cols, y));
+    for (const z of [0, 5, 10, 15, 20, 25]) {
+      line(project(0, 0, z), project(0, rows, z));
+      line(project(0, rows, z), project(cols, rows, z));
+      label(String(z), [11, project(0, 0, z)[1]]);
+    }
+    for (const [x, y] of [[0, 0], [0, rows], [cols, rows]]) line(project(x, y), project(x, y, 25));
+    label('Z', [11, project(0, 0, 25)[1] - 14], orange);
+    label('X', [project(cols, 0)[0] + 12, height - 10], orange);
+    label('Y', [width - 12, project(cols, rows)[1] - 12], orange);
+    targets = [];
+    const points = items.map((item, index) => {
+      const row = threats.indexOf(item.asset.tipoAmenaza);
+      const x = index + .5;
+      const y = row + .5;
+      const [tx, ty] = project(x, 0);
+      const [rx, ry] = project(cols, y);
+      const active = index === picker.selectedIndex;
+      label(String(index + 1), [tx, ty + 13], active ? orange : ink);
+      label(String.fromCharCode(65 + row), [rx + 14, ry], ink);
+      return { ...item, index, x, y, active, base: project(x, y) };
+    });
+    for (const point of points.sort((a, b) => a.base[1] - b.base[1])) {
+      const { x, y, base, index, active, score } = point;
+      const top = project(x, y, score ?? 0);
+      if (score !== null) {
+        const corners = [[-.36,-.36],[.36,-.36],[.36,.36],[-.36,.36]];
+        const gradient = ctx.createLinearGradient(0, base[1], 0, base[1] - rise);
+        gradient.addColorStop(0, '#528acb');
+        gradient.addColorStop(.5, '#f7d55f');
+        gradient.addColorStop(1, orange);
+        for (const side of [3, 2, 0, 1]) {
+          const a = corners[side], b = corners[(side + 1) % 4];
+          ctx.beginPath();
+          ctx.moveTo(...top);
+          ctx.lineTo(...project(x + a[0], y + a[1]));
+          ctx.lineTo(...project(x + b[0], y + b[1]));
+          ctx.closePath();
+          ctx.fillStyle = gradient;
+          ctx.fill();
+          ctx.strokeStyle = grid;
+          ctx.stroke();
+          for (let level = 5; level < score; level += 5) {
+            const t = 1 - level / score;
+            line(project(x + t*a[0], y + t*a[1], level), project(x + t*b[0], y + t*b[1], level));
+          }
+        }
+      }
+      ctx.beginPath();
+      ctx.arc(...top, active ? 5 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = score === null ? styles.backgroundColor : orange;
+      ctx.fill();
+      ctx.strokeStyle = active ? orange : ink;
+      ctx.stroke();
+      if (active) label(score === null ? '?' : String(score), [top[0], top[1] - 14]);
+      targets.push({ x: top[0], y: top[1], index });
+    }
+    const current = points.find(point => point.active);
+    detail.textContent = current
+      ? `${current.asset.tipoAmenaza} · ${current.score === null ? 'Por valorar' : current.score + ' de 25'}. ${current.asset.amenaza} · ${current.gaps} prácticas por revisar`
+      : 'Al elegir perfiles o recursos aparecerán aquí los escenarios que puedes valorar.';
+  }
+  picker.addEventListener('change', draw);
+  canvas.addEventListener('click', event => {
+    const nearest = targets.map(target => ({
+      ...target, distance: Math.hypot(target.x - event.offsetX, target.y - event.offsetY),
+    })).sort((a,b) => a.distance - b.distance)[0];
+    if (nearest && nearest.distance < 18) {
+      picker.selectedIndex = nearest.index;
+      draw();
+    }
+  });
+  new ResizeObserver(draw).observe(canvas);
+  return (answers: FormData, focusId?: string) => {
+    const previous = focusId ?? picker.value;
+    items = scenarios(answers);
+    const threats = [...new Set(items.map(item => item.asset.tipoAmenaza))];
+    picker.replaceChildren(...items.map(({ asset, score }, index) => {
+      const code = String.fromCharCode(65 + threats.indexOf(asset.tipoAmenaza));
+      return new Option(`${index + 1}${code} · ${asset.nombre} · ${asset.tipoAmenaza} · ${score ?? 'Por valorar'}`, asset.id);
+    }));
+    picker.hidden = !items.length;
+    if (items.some(item => item.asset.id === previous)) picker.value = previous;
+    summary.textContent = `${items.filter(item => item.score !== null).length} de ${items.length} riesgos valorados`;
+    draw();
+  };
+}
