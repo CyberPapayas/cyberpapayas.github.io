@@ -178,7 +178,8 @@
       "correo"
     ],
     "controlIds": [
-      "CDC-016"
+      "CDC-016",
+      "CDC-032"
     ],
     "scenarioIds": [
       "correo"
@@ -560,6 +561,78 @@
     },
     "references": [
       "diagnostico.json#/controles/8"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-024",
+    "title": "Demos accesibles fuera del público previsto",
+    "description": "Una persona ajena al proyecto podría abrir una demo compartida y ver información del cliente.",
+    "category": "Desarrollo independiente",
+    "assetIds": [
+      "demo"
+    ],
+    "controlIds": [
+      "CDC-033"
+    ],
+    "scenarioIds": [
+      "demo"
+    ],
+    "assessment": {
+      "controlId": "demo",
+      "question": "¿Restringes las demos privadas a personas autorizadas y retiras el enlace al terminar?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "https://code.visualstudio.com/docs/debugtest/port-forwarding"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-025",
+    "title": "Acceso remoto al editor mantenido sin necesidad",
+    "description": "Una sesión remota que ya no necesitas podría mantener accesible tu entorno de trabajo.",
+    "category": "Desarrollo independiente",
+    "assetIds": [
+      "entorno-remoto"
+    ],
+    "controlIds": [
+      "CDC-034"
+    ],
+    "scenarioIds": [
+      "entorno-remoto"
+    ],
+    "assessment": {
+      "controlId": "entorno-remoto",
+      "question": "¿Cierras los túneles de acceso remoto al editor cuando dejan de ser necesarios?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "https://code.visualstudio.com/docs/remote/tunnels"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-026",
+    "title": "Claves SSH antiguas aún autorizadas",
+    "description": "Una clave de un equipo antiguo podría seguir dando acceso al código de un cliente.",
+    "category": "Desarrollo independiente",
+    "assetIds": [
+      "claves-ssh"
+    ],
+    "controlIds": [
+      "CDC-035"
+    ],
+    "scenarioIds": [
+      "claves-ssh"
+    ],
+    "assessment": {
+      "controlId": "claves-ssh",
+      "question": "¿Revisas las claves SSH autorizadas y retiras las de equipos que ya no usas?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/reviewing-your-ssh-keys"
     ],
     "status": "draft"
   }

@@ -2,62 +2,178 @@
   "perfiles": {
     "Activista": {
       "equipo": false,
-      "actividades": ["Organizar encuentros o desplazamientos", "Conversar sobre asuntos sensibles por chat o llamadas", "Publicar en redes"],
-      "contextos": ["Trabajo fuera de casa o de la oficina"]
+      "actividades": [
+        "Organizar encuentros o desplazamientos",
+        "Conversar sobre asuntos sensibles por chat o llamadas",
+        "Publicar en redes"
+      ],
+      "contextos": [
+        "Trabajo fuera de casa o de la oficina"
+      ]
     },
     "Periodista": {
       "equipo": false,
-      "actividades": ["Recibir testimonios o denuncias", "Grabar o fotografiar", "Conversar sobre asuntos sensibles por chat o llamadas", "Recibir mensajes y recuperar cuentas"],
-      "contextos": ["Manejo información confidencial de otras personas", "Trabajo fuera de casa o de la oficina"]
+      "actividades": [
+        "Recibir testimonios o denuncias",
+        "Grabar o fotografiar",
+        "Conversar sobre asuntos sensibles por chat o llamadas",
+        "Recibir mensajes y recuperar cuentas"
+      ],
+      "contextos": [
+        "Manejo información confidencial de otras personas",
+        "Trabajo fuera de casa o de la oficina"
+      ]
     },
     "ONG": {
       "equipo": true,
-      "actividades": ["Compartir documentos", "Gestionar claves de un equipo", "Hacer pagos o recibir donaciones", "Guardar archivos o copias en la nube"],
-      "contextos": ["Manejo información confidencial de otras personas", "Varias personas administramos cuentas"]
+      "actividades": [
+        "Compartir documentos",
+        "Gestionar claves de un equipo",
+        "Hacer pagos o recibir donaciones",
+        "Guardar archivos o copias en la nube"
+      ],
+      "contextos": [
+        "Manejo información confidencial de otras personas",
+        "Varias personas administramos cuentas"
+      ]
     },
     "Colectivo": {
       "equipo": true,
-      "actividades": ["Publicar en redes", "Organizar encuentros o desplazamientos", "Compartir documentos"],
-      "contextos": ["Varias personas administramos cuentas"]
+      "actividades": [
+        "Publicar en redes",
+        "Organizar encuentros o desplazamientos",
+        "Compartir documentos"
+      ],
+      "contextos": [
+        "Varias personas administramos cuentas"
+      ]
     },
     "Político": {
       "equipo": false,
-      "actividades": ["Publicar en redes", "Organizar encuentros o desplazamientos", "Recibir mensajes y recuperar cuentas", "Conversar sobre asuntos sensibles por chat o llamadas"],
-      "contextos": ["Varias personas administramos cuentas", "Recibo enlaces o solicitudes de personas que dicen conocerme"]
+      "actividades": [
+        "Publicar en redes",
+        "Organizar encuentros o desplazamientos",
+        "Recibir mensajes y recuperar cuentas",
+        "Conversar sobre asuntos sensibles por chat o llamadas"
+      ],
+      "contextos": [
+        "Varias personas administramos cuentas",
+        "Recibo enlaces o solicitudes de personas que dicen conocerme"
+      ]
     },
     "Persona del común": {
       "equipo": false,
-      "actividades": ["Recibir mensajes y recuperar cuentas", "Hacer pagos o recibir donaciones", "Recibir códigos o llamadas en mi línea móvil", "Instalar aplicaciones o programas"],
-      "contextos": ["Recibo enlaces o solicitudes de personas que dicen conocerme"]
+      "actividades": [
+        "Recibir mensajes y recuperar cuentas",
+        "Hacer pagos o recibir donaciones",
+        "Recibir códigos o llamadas en mi línea móvil",
+        "Instalar aplicaciones o programas"
+      ],
+      "contextos": [
+        "Recibo enlaces o solicitudes de personas que dicen conocerme"
+      ]
+    },
+    "Programador/a independiente": {
+      "equipo": false,
+      "actividades": [
+        "Desarrollar proyectos en equipos y cuentas que administro"
+      ],
+      "contextos": []
     }
   },
   "actividades": {
-    "Recibir mensajes y recuperar cuentas": ["correo", "movil"],
-    "Hacer pagos o recibir donaciones": ["dinero"],
-    "Recibir testimonios o denuncias": ["fuentes", "archivos"],
-    "Grabar o fotografiar": ["material"],
-    "Organizar encuentros o desplazamientos": ["ubicacion"],
-    "Compartir documentos": ["archivos"],
-    "Publicar en redes": ["redes", "correo"],
-    "Gestionar claves de un equipo": ["equipo", "correo"],
-    "Recibir códigos o llamadas en mi línea móvil": ["linea", "movil"],
-    "Conversar sobre asuntos sensibles por chat o llamadas": ["mensajes", "linea"],
-    "Guardar archivos o copias en la nube": ["nube", "archivos"],
-    "Usar redes públicas o conectarme al trabajo a distancia": ["conexion"],
-    "Instalar aplicaciones o programas": ["programas"]
+    "Recibir mensajes y recuperar cuentas": [
+      "correo",
+      "movil"
+    ],
+    "Hacer pagos o recibir donaciones": [
+      "dinero"
+    ],
+    "Recibir testimonios o denuncias": [
+      "fuentes",
+      "archivos"
+    ],
+    "Grabar o fotografiar": [
+      "material"
+    ],
+    "Organizar encuentros o desplazamientos": [
+      "ubicacion"
+    ],
+    "Compartir documentos": [
+      "archivos"
+    ],
+    "Publicar en redes": [
+      "redes",
+      "correo"
+    ],
+    "Gestionar claves de un equipo": [
+      "equipo",
+      "correo"
+    ],
+    "Recibir códigos o llamadas en mi línea móvil": [
+      "linea",
+      "movil"
+    ],
+    "Conversar sobre asuntos sensibles por chat o llamadas": [
+      "mensajes",
+      "linea"
+    ],
+    "Guardar archivos o copias en la nube": [
+      "nube",
+      "archivos"
+    ],
+    "Usar redes públicas o conectarme al trabajo a distancia": [
+      "conexion"
+    ],
+    "Instalar aplicaciones o programas": [
+      "programas"
+    ],
+    "Desarrollar proyectos en equipos y cuentas que administro": [
+      "programas"
+    ],
+    "Compartir una demo por enlace desde mi equipo": [
+      "demo"
+    ],
+    "Acceder a mi entorno de programación mediante un túnel": [
+      "entorno-remoto"
+    ],
+    "Usar claves SSH para acceder a repositorios": [
+      "claves-ssh"
+    ]
   },
   "contextos": {
-    "Uso equipos compartidos": ["movil", "correo"],
-    "Trabajo fuera de casa o de la oficina": ["movil", "material"],
-    "Manejo información confidencial de otras personas": ["fuentes", "archivos"],
-    "Varias personas administramos cuentas": ["redes", "correo", "equipo"],
-    "Recibo enlaces o solicitudes de personas que dicen conocerme": ["correo"],
-    "Necesito decidir en qué país se guardan los datos": ["nube"],
-    "Publico sobre lugares o actividades en tiempo real": ["ubicacion"]
+    "Uso equipos compartidos": [
+      "movil",
+      "correo"
+    ],
+    "Trabajo fuera de casa o de la oficina": [
+      "movil",
+      "material"
+    ],
+    "Manejo información confidencial de otras personas": [
+      "fuentes",
+      "archivos"
+    ],
+    "Varias personas administramos cuentas": [
+      "redes",
+      "correo",
+      "equipo"
+    ],
+    "Recibo enlaces o solicitudes de personas que dicen conocerme": [
+      "correo"
+    ],
+    "Necesito decidir en qué país se guardan los datos": [
+      "nube"
+    ],
+    "Publico sobre lugares o actividades en tiempo real": [
+      "ubicacion"
+    ]
   },
   "controles": [
     {
-      "id": "sms", "activo": "movil", "nombre": "Bloqueo de SMS",
+      "id": "sms",
+      "activo": "movil",
+      "nombre": "Bloqueo de SMS",
       "pregunta": "¿Proteges la app de SMS con un bloqueo adicional y ocultas los códigos en las notificaciones?",
       "debilidad": "Un código puede quedar visible incluso con la pantalla bloqueada.",
       "cuidado": "Oculta las vistas previas y activa el bloqueo de la app de mensajes con código o biometría si tu sistema lo permite. Para MFA, considera una llave de seguridad o una app autenticadora.",
@@ -65,7 +181,9 @@
       "respuesta": "Si un código quedó expuesto, revisa el acceso a la cuenta que lo envió y cierra las sesiones desconocidas."
     },
     {
-      "id": "app-correo", "activo": "movil", "nombre": "Bloqueo de la app de correo",
+      "id": "app-correo",
+      "activo": "movil",
+      "nombre": "Bloqueo de la app de correo",
       "pregunta": "¿La app de correo exige otra verificación para abrirse aunque el celular esté desbloqueado?",
       "debilidad": "Los enlaces de recuperación podrían quedar accesibles al prestar el celular.",
       "cuidado": "Activa un bloqueo adicional de la app por código o biometría cuando esté disponible y oculta el contenido de las notificaciones.",
@@ -73,7 +191,9 @@
       "respuesta": "Revisa avisos de recuperación y cierra los accesos ajenos desde un equipo de confianza."
     },
     {
-      "id": "whatsapp", "activo": "movil", "nombre": "Bloqueo de WhatsApp",
+      "id": "whatsapp",
+      "activo": "movil",
+      "nombre": "Bloqueo de WhatsApp",
       "pregunta": "¿WhatsApp exige una verificación adicional para abrirse en tu celular?",
       "debilidad": "Un celular desbloqueado podría dejar a la vista conversaciones y códigos de verificación.",
       "cuidado": "Configura el bloqueo de WhatsApp con huella, rostro o código según lo que permita el equipo. Oculta las vistas previas y revisa los dispositivos vinculados.",
@@ -81,7 +201,9 @@
       "respuesta": "Cierra las vinculaciones que no reconozcas y avisa por otra vía a tus contactos si detectas suplantación."
     },
     {
-      "id": "mfa", "activo": "correo", "nombre": "Autenticación multifactor (MFA)",
+      "id": "mfa",
+      "activo": "correo",
+      "nombre": "Autenticación multifactor (MFA)",
       "pregunta": "¿Exiges un segundo factor al iniciar sesión en tus cuentas importantes?",
       "debilidad": "Una contraseña robada podría bastar para entrar.",
       "cuidado": "Activa MFA primero en el correo y después en las cuentas que recuperas desde él. Prefiere una llave de seguridad compatible con FIDO2 o una app autenticadora si el servicio lo permite.",
@@ -89,7 +211,9 @@
       "respuesta": "Rechaza las solicitudes que no iniciaste y revisa las sesiones desde un dispositivo de confianza."
     },
     {
-      "id": "recuperacion", "activo": "correo", "nombre": "Recuperación antes del incidente",
+      "id": "recuperacion",
+      "activo": "correo",
+      "nombre": "Recuperación antes del incidente",
       "pregunta": "¿Ya configuraste una forma de recuperar la cuenta si pierdes el teléfono?",
       "debilidad": "Perder el equipo podría dejarte sin acceso.",
       "cuidado": "Antes de un incidente, configura un correo alternativo protegido y genera códigos de respaldo si están disponibles. Guárdalos en un lugar seguro separado del teléfono.",
@@ -97,7 +221,9 @@
       "respuesta": "Usa el canal oficial de recuperación y renueva los códigos que pudieran haber quedado expuestos."
     },
     {
-      "id": "phishing", "activo": "correo", "nombre": "Cómo reconocer el phishing dirigido (spear phishing)",
+      "id": "phishing",
+      "activo": "correo",
+      "nombre": "Cómo reconocer el phishing dirigido (spear phishing)",
       "pregunta": "Si un mensaje menciona tu trabajo o a alguien cercano y pide abrir un enlace, ¿confirmas la solicitud por otra vía?",
       "debilidad": "Los detalles personales pueden hacer creíble una suplantación.",
       "cuidado": "Busca señales como urgencia, un dominio casi idéntico al habitual o un archivo inesperado. Confirma por un canal conocido y entra al servicio desde su sitio oficial.",
@@ -105,7 +231,9 @@
       "respuesta": "Si entregaste credenciales, cámbialas desde un equipo de confianza, cierra las sesiones ajenas y alerta al contacto suplantado."
     },
     {
-      "id": "rotacion", "activo": "equipo", "nombre": "Política de rotación de contraseñas",
+      "id": "rotacion",
+      "activo": "equipo",
+      "nombre": "Política de rotación de contraseñas",
       "pregunta": "¿El equipo sabe cuándo cambiar una clave y quién se encarga de hacerlo?",
       "debilidad": "Una clave expuesta podría seguir vigente.",
       "cuidado": "Define responsables y cambia las contraseñas ante indicios de compromiso. Al retirar a alguien, revoca su acceso y rota los secretos compartidos que conocía. Evita imponer cambios periódicos arbitrarios a las contraseñas personales.",
@@ -113,7 +241,9 @@
       "respuesta": "Revoca accesos, cambia los secretos expuestos y comprueba que los servicios dependientes sigan funcionando."
     },
     {
-      "id": "llamadas", "activo": "linea", "nombre": "Posible interceptación de llamadas",
+      "id": "llamadas",
+      "activo": "linea",
+      "nombre": "Posible interceptación de llamadas",
       "pregunta": "¿Has revisado con tu operador si los desvíos de llamadas activos son los que autorizaste?",
       "debilidad": "Un desvío desconocido podría redirigir llamadas entrantes.",
       "cuidado": "Consulta los desvíos y cambios de la línea por el canal oficial del operador. Algunos corresponden al buzón de voz. Esta revisión no detecta todas las formas de interceptación.",
@@ -121,7 +251,9 @@
       "respuesta": "Si sospechas vigilancia, usa otro equipo y canal de confianza para solicitar apoyo especializado. Consulta los cambios de línea con el operador cuando sea seguro."
     },
     {
-      "id": "residencia", "activo": "nube", "nombre": "Ubicación de los datos",
+      "id": "residencia",
+      "activo": "nube",
+      "nombre": "Ubicación de los datos",
       "pregunta": "¿Has comprobado en qué países guarda el proveedor tus datos y sus copias?",
       "debilidad": "La ubicación de las copias puede diferir de la del archivo principal.",
       "cuidado": "Si necesitas alojar datos fuera de EE. UU., elige una plataforma que permita fijar la región y documente dónde residen las copias. Revisa también la jurisdicción del proveedor y quién controla las claves.",
@@ -131,7 +263,9 @@
   ],
   "activos": [
     {
-      "id": "equipo", "tipoAmenaza": "Acceso indebido", "nombre": "Claves del equipo y baúl corporativo",
+      "id": "equipo",
+      "tipoAmenaza": "Acceso indebido",
+      "nombre": "Claves del equipo y baúl corporativo",
       "amenaza": "Alguien podría conservar o copiar credenciales de la organización.",
       "pregunta": "¿Usan un baúl de claves corporativo con cuentas individuales y permisos por función?",
       "debilidad": "Las claves compartidas por chat o en documentos pueden quedar fuera del control del equipo.",
@@ -140,7 +274,9 @@
       "respuesta": "Retiren permisos indebidos y cambien las credenciales que pudieron copiarse."
     },
     {
-      "id": "linea", "tipoAmenaza": "Interceptación", "nombre": "Línea móvil, SIM y llamadas",
+      "id": "linea",
+      "tipoAmenaza": "Interceptación",
+      "nombre": "Línea móvil, SIM y llamadas",
       "amenaza": "Otra persona podría recibir llamadas o códigos destinados a tu número.",
       "pregunta": "¿Tienes una clave de atención con el operador o una protección adicional para cambios de SIM y portabilidad?",
       "debilidad": "Los cambios de línea podrían depender de comprobaciones débiles.",
@@ -149,7 +285,9 @@
       "respuesta": "Si pierdes servicio inesperadamente, contacta al operador desde otra línea. Pide revisar duplicados, sustituciones de SIM o eSIM y portabilidad no autorizada. Protege las cuentas vinculadas al número."
     },
     {
-      "id": "mensajes", "tipoAmenaza": "Interceptación", "nombre": "Mensajería y llamadas privadas",
+      "id": "mensajes",
+      "tipoAmenaza": "Interceptación",
+      "nombre": "Mensajería y llamadas privadas",
       "amenaza": "Terceros podrían acceder al contenido de conversaciones sensibles.",
       "pregunta": "¿Usas un servicio con cifrado de extremo a extremo para tus conversaciones sensibles?",
       "debilidad": "El canal usado puede exponer el contenido durante el envío.",
@@ -158,7 +296,9 @@
       "respuesta": "Si un equipo quedó expuesto, acuerda un canal seguro alternativo y revisa las vinculaciones desde un dispositivo de confianza."
     },
     {
-      "id": "nube", "tipoAmenaza": "Divulgación", "nombre": "Datos y copias en la nube",
+      "id": "nube",
+      "tipoAmenaza": "Divulgación",
+      "nombre": "Datos y copias en la nube",
       "amenaza": "Un acceso indebido al almacenamiento podría revelar archivos sensibles.",
       "pregunta": "¿Exiges cifrado para los archivos y respaldos que guardas en la nube?",
       "debilidad": "Los archivos o sus copias pueden quedar legibles para terceros.",
@@ -167,7 +307,9 @@
       "respuesta": "Restringe accesos, revisa el historial y evalúa qué datos y claves quedaron expuestos."
     },
     {
-      "id": "conexion", "tipoAmenaza": "Interceptación", "nombre": "Conexiones de red y VPN",
+      "id": "conexion",
+      "tipoAmenaza": "Interceptación",
+      "nombre": "Conexiones de red y VPN",
       "amenaza": "La red local o el proveedor de la VPN podrían observar información sobre tus conexiones.",
       "pregunta": "Cuando necesitas una VPN, ¿compruebas quién la opera y qué registros conserva?",
       "debilidad": "Una VPN puede trasladar la confianza a un proveedor desconocido.",
@@ -176,7 +318,9 @@
       "respuesta": "Si sospechas del servicio, suspende la conexión y consulta al equipo de confianza antes de retomar tareas sensibles."
     },
     {
-      "id": "programas", "tipoAmenaza": "Software malicioso", "nombre": "Aplicaciones y programas instalados",
+      "id": "programas",
+      "tipoAmenaza": "Software malicioso",
+      "nombre": "Aplicaciones y programas instalados",
       "amenaza": "Un instalador manipulado podría capturar información del equipo.",
       "pregunta": "¿Instalas programas desde fuentes oficiales y evitas versiones pirateadas o con cracks?",
       "debilidad": "Un activador o instalador de origen incierto puede incluir programas maliciosos.",
@@ -185,7 +329,9 @@
       "respuesta": "Si sospechas infección, deja de usar el equipo para tareas sensibles y solicita asistencia desde otro dispositivo."
     },
     {
-      "id": "correo", "tipoAmenaza": "Acceso indebido", "nombre": "Correo y cuentas vinculadas",
+      "id": "correo",
+      "tipoAmenaza": "Acceso indebido",
+      "nombre": "Correo y cuentas vinculadas",
       "amenaza": "Alguien podría entrar al correo y restablecer otras contraseñas.",
       "pregunta": "¿Usas una contraseña exclusiva para el correo?",
       "debilidad": "Una contraseña repetida puede exponer varias cuentas.",
@@ -194,7 +340,9 @@
       "respuesta": "Desde un dispositivo de confianza, usa la recuperación oficial del proveedor, revisa los reenvíos y cierra sesiones desconocidas."
     },
     {
-      "id": "movil", "tipoAmenaza": "Acceso indebido", "nombre": "Celular y conversaciones",
+      "id": "movil",
+      "tipoAmenaza": "Acceso indebido",
+      "nombre": "Celular y conversaciones",
       "amenaza": "Otra persona podría leer mensajes al tener el teléfono en sus manos.",
       "pregunta": "¿Se bloquea automáticamente el celular y exige un código o biometría para abrirlo?",
       "debilidad": "El celular puede quedar accesible después de usarlo.",
@@ -203,7 +351,9 @@
       "respuesta": "Si pierdes el teléfono, usa otro dispositivo de confianza para solicitar el bloqueo remoto y revisar las sesiones vinculadas."
     },
     {
-      "id": "dinero", "tipoAmenaza": "Suplantación", "nombre": "Dinero y pagos",
+      "id": "dinero",
+      "tipoAmenaza": "Suplantación",
+      "nombre": "Dinero y pagos",
       "amenaza": "Alguien podría hacerse pasar por un contacto y desviar un pago.",
       "pregunta": "¿Confirmas los cambios de cuenta de destino por un canal que ya conocías?",
       "debilidad": "Una solicitud falsa podría pasar por una instrucción legítima.",
@@ -212,7 +362,9 @@
       "respuesta": "Si ya transferiste, contacta de inmediato a tu entidad por su canal oficial y conserva el comprobante."
     },
     {
-      "id": "fuentes", "tipoAmenaza": "Divulgación", "nombre": "Identidad de fuentes y personas entrevistadas",
+      "id": "fuentes",
+      "tipoAmenaza": "Divulgación",
+      "nombre": "Identidad de fuentes y personas entrevistadas",
       "amenaza": "Un testimonio podría revelar quién lo entregó y exponer a esa persona a represalias.",
       "pregunta": "¿Guardas por separado los testimonios y los datos que identifican a cada persona, con acceso restringido?",
       "debilidad": "Quien consulta el relato podría asociarlo con una identidad.",
@@ -221,7 +373,9 @@
       "respuesta": "Detén la difusión, limita el acceso y coordina con apoyo de confianza una forma segura de avisar a la persona afectada."
     },
     {
-      "id": "archivos", "tipoAmenaza": "Divulgación", "nombre": "Documentos compartidos",
+      "id": "archivos",
+      "tipoAmenaza": "Divulgación",
+      "nombre": "Documentos compartidos",
       "amenaza": "Un enlace reenviado podría dar acceso a expedientes o listas privadas.",
       "pregunta": "¿Restringes los documentos privados a las cuentas que necesitan consultarlos?",
       "debilidad": "Los permisos pueden incluir a personas ajenas a la actividad.",
@@ -230,7 +384,9 @@
       "respuesta": "Revoca el enlace expuesto y revisa con el equipo qué información y qué personas pudieron verse afectadas."
     },
     {
-      "id": "material", "tipoAmenaza": "Pérdida", "nombre": "Fotos y grabaciones originales",
+      "id": "material",
+      "tipoAmenaza": "Pérdida",
+      "nombre": "Fotos y grabaciones originales",
       "amenaza": "Una pérdida o daño del equipo podría borrar la única copia de una grabación.",
       "pregunta": "¿Tienes una copia protegida en otro lugar y has comprobado que puedes recuperarla?",
       "debilidad": "Puede faltar una copia recuperable del material.",
@@ -239,7 +395,9 @@
       "respuesta": "Localiza las copias disponibles y restaura el material en un equipo de confianza."
     },
     {
-      "id": "ubicacion", "tipoAmenaza": "Divulgación", "nombre": "Ubicación y recorridos",
+      "id": "ubicacion",
+      "tipoAmenaza": "Divulgación",
+      "nombre": "Ubicación y recorridos",
       "amenaza": "Una publicación podría revelar dónde estás o dónde se reúne el grupo.",
       "pregunta": "¿Revisas las pistas de ubicación antes de compartir fotos, rutas o convocatorias?",
       "debilidad": "El fondo de una imagen o sus datos pueden revelar un lugar sensible.",
@@ -248,13 +406,48 @@
       "respuesta": "Si hay peligro inmediato, prioriza ponerte a salvo. Si es seguro, limita la difusión y alerta al grupo por un canal de confianza."
     },
     {
-      "id": "redes", "tipoAmenaza": "Suplantación", "nombre": "Canales de difusión y redes sociales",
+      "id": "redes",
+      "tipoAmenaza": "Suplantación",
+      "nombre": "Canales de difusión y redes sociales",
       "amenaza": "Una persona con acceso a la cuenta podría publicar mensajes en tu nombre.",
       "pregunta": "¿Revisas quién tiene permisos para publicar y retiras los accesos que ya no se usan?",
       "debilidad": "Los permisos antiguos podrían seguir activos.",
       "cuidado": "Revisa los roles de publicación y retira permisos innecesarios.",
       "revision": "Comprueba las aplicaciones conectadas y acuerda un canal alternativo para avisos.",
       "respuesta": "Recupera el control por la vía oficial de la plataforma y avisa a tu audiencia por un canal confiable."
+    },
+    {
+      "id": "demo",
+      "nombre": "Demos de proyectos para clientes",
+      "tipoAmenaza": "Exposición de demos",
+      "amenaza": "Una persona ajena al proyecto podría abrir una demo compartida y ver información del cliente.",
+      "pregunta": "¿Restringes las demos privadas a personas autorizadas y retiras el enlace al terminar?",
+      "debilidad": "Demos accesibles fuera del público previsto.",
+      "cuidado": "Comprueba quién puede abrir el enlace. Para una demo privada usa una vista previa con acceso autenticado para el cliente y datos de muestra. En VS Code, comprueba la visibilidad del puerto y deja de compartirlo al terminar.",
+      "revision": "Revisa qué demos siguen compartidas.",
+      "respuesta": "Desactiva el enlace y revisa con el cliente qué información pudo quedar visible."
+    },
+    {
+      "id": "entorno-remoto",
+      "nombre": "Acceso remoto al entorno de programación",
+      "tipoAmenaza": "Acceso al entorno",
+      "amenaza": "Una sesión remota que ya no necesitas podría mantener accesible tu entorno de trabajo.",
+      "pregunta": "¿Cierras los túneles de acceso remoto al editor cuando dejan de ser necesarios?",
+      "debilidad": "Acceso remoto al editor mantenido sin necesidad.",
+      "cuidado": "Distingue el enlace a la demo del acceso remoto al editor. Para mostrar el proyecto comparte únicamente la vista previa. Revisa los túneles del editor y desactiva los que ya no uses.",
+      "revision": "Comprueba si el túnel sigue activo después de cerrar el editor.",
+      "respuesta": "Interrumpe el acceso remoto, revisa las sesiones de la cuenta y las credenciales que pudieron quedar expuestas."
+    },
+    {
+      "id": "claves-ssh",
+      "nombre": "Claves de acceso a repositorios",
+      "tipoAmenaza": "Acceso al código",
+      "amenaza": "Una clave de un equipo antiguo podría seguir dando acceso al código de un cliente.",
+      "pregunta": "¿Revisas las claves SSH autorizadas y retiras las de equipos que ya no usas?",
+      "debilidad": "Claves SSH antiguas aún autorizadas.",
+      "cuidado": "Revisa las claves autorizadas en el servicio donde alojas el código. Retira las desconocidas o que ya no necesites.",
+      "revision": "Compara las claves autorizadas con tus equipos actuales.",
+      "respuesta": "Revoca la clave afectada, revisa la actividad del repositorio y coordina la revisión con su responsable."
     }
   ]
 }

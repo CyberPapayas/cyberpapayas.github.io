@@ -32,7 +32,7 @@ export function scenarios(answers: FormData) {
   });
 }
 
-export function setupMap(container: HTMLElement, controls: HTMLElement) {
+export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect: (id: string) => void) {
   const canvas = container.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
   const picker = controls.querySelector('select')!;
@@ -157,14 +157,18 @@ export function setupMap(container: HTMLElement, controls: HTMLElement) {
       ? `${current.tipo} · ${current.score === null ? 'Por valorar' : current.score + ' de 25'}. ${current.situacion} · ${current.gaps} prácticas por revisar`
       : 'Al elegir perfiles o recursos aparecerán aquí los escenarios que puedes valorar.';
   }
-  picker.addEventListener('change', draw);
+  function selectScenario() {
+    draw();
+    if (picker.value) onSelect(picker.value);
+  }
+  picker.addEventListener('change', selectScenario);
   canvas.addEventListener('click', event => {
     const nearest = targets.map(target => ({
       ...target, distance: Math.hypot(target.x - event.offsetX, target.y - event.offsetY),
     })).sort((a,b) => a.distance - b.distance)[0];
     if (nearest && nearest.distance < 18) {
       picker.selectedIndex = nearest.index;
-      draw();
+      selectScenario();
     }
   });
   new ResizeObserver(draw).observe(canvas);

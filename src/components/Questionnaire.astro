@@ -10,9 +10,9 @@ const levels = [
   { title: '¿En qué condiciones las realizas?', options: Object.keys(data.contextos) },
 ];
 const ratings = ['No sé', '1', '2', '3', '4', '5'];
-const profiles = ['📣', '🎙️', '🏢', '🤝', '🏛️', '👤'];
+const profiles = ['📣', '🎙️', '🏢', '🤝', '🏛️', '👤', '💻'];
 const icons: Record<string, string> = {
-  equipo: '🔑', linea: '📞', mensajes: '💬', nube: '☁️', conexion: '🌐',
+  demo: '🖥️', 'entorno-remoto': '💻', 'claves-ssh': '🔑', equipo: '🔑', linea: '📞', mensajes: '💬', nube: '☁️', conexion: '🌐',
   programas: '💻', correo: '📧', movil: '📱', dinero: '💳', fuentes: '🛡️',
   archivos: '📂', material: '📷', ubicacion: '📍', redes: '📢',
 };
@@ -198,7 +198,15 @@ const icons: Record<string, string> = {
     hidden[0]?.querySelector('input')?.focus();
     moreAssets.hidden = true;
   });
-  const updateMap = setupMap(map, riskControls);
+  const updateMap = setupMap(map, riskControls, id => {
+    for (const card of form.querySelectorAll<HTMLElement>('[data-scenario]')) {
+      const selected = card.dataset.scenario === id;
+      card.classList.toggle('scenario-selected', selected);
+      if (selected && card.getClientRects().length) {
+        card.scrollIntoView({ block: 'start', inline: 'nearest' });
+      }
+    }
+  });
   let wasOpen = true;
   window.addEventListener('beforeprint', () => {
     wasOpen = map.open;
@@ -330,6 +338,7 @@ const icons: Record<string, string> = {
     for (const entry of entries.sort((a, b) => (b.score ?? 0) - (a.score ?? 0))) {
       const { asset, value, chance, score } = entry;
       const article = document.createElement('article');
+      article.dataset.scenario = entry.id;
       const heading = document.createElement('h3');
       heading.textContent = asset.nombre + ' · ' + entry.tipo;
       const header = document.createElement('header');
@@ -339,7 +348,7 @@ const icons: Record<string, string> = {
       addLine(article, 'Posible situación', entry.situacion);
       if ('actor' in entry) addLine(article, 'Adversario potencial', catalog.actores[Number(entry.actor)]);
       if ('impacto' in entry) addLine(article, 'Posibles consecuencias', String(entry.impacto));
-      const thirdParties: Record<string,string[]> = { fuentes:['2'], material:['1','2'], archivos:['1','2'], equipo:['1'], dinero:['0','1'], redes:['1','2'], ubicacion:['0','1','2'], mensajes:['0','1','2'], nube:['0','1','2'], correo:['0','1','2'], movil:['0','1','2'], linea:['0','1'], conexion:['1','2'], programas:['1'] };
+      const thirdParties: Record<string,string[]> = { demo:['1','3'], 'entorno-remoto':['1','3'], 'claves-ssh':['1','3'], fuentes:['2'], material:['1','2','3'], archivos:['1','2','3'], equipo:['1','3'], dinero:['0','1','3'], redes:['1','2','3'], ubicacion:['0','1','2'], mensajes:['0','1','2','3'], nube:['0','1','2','3'], correo:['0','1','2','3'], movil:['0','1','2','3'], linea:['0','1'], conexion:['1','2'], programas:['1'] };
       const affected = answers.getAll('affected').filter(i => thirdParties[asset.id]?.includes(String(i))).map(i => catalog.afectados[Number(i)]);
       if (affected.length) addLine(article, 'Personas a tener en cuenta', affected.join(' · '));
       const stateMeasure = 'cdc' in entry ? measures.find(m => m.id === entry.cdc) : undefined;
@@ -411,7 +420,8 @@ const icons: Record<string, string> = {
       suggest(answers);
       const compact = brief() && !!form.querySelector('[name=asset]:checked');
       for (const label of form.querySelectorAll<HTMLElement>('.resource')) {
-        label.hidden = compact && !label.querySelector('input:checked');
+        const devResource = ['demo','entorno-remoto','claves-ssh'].includes(label.querySelector('input')!.value);
+        label.hidden = compact && !label.querySelector('input:checked') && !(devResource && answers.getAll('level0').includes('Programador/a independiente'));
       }
       moreAssets.hidden = !form.querySelector('.resource[hidden]');
     }
@@ -517,10 +527,16 @@ const icons: Record<string, string> = {
   .plot { overflow-x: auto; }
   canvas { display: block; width: 100%; height: 335px; }
   .key { font: 400 .75rem/1.4 var(--font-mono); }
+  #assessment :global(.scenario-selected) {
+    outline: .2rem solid var(--light-ink);
+    outline-offset: .15rem;
+  }
+  #assessment :global([data-scenario]) { scroll-margin-top: 1rem; }
   select { margin-top: .5rem; width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--light-bg); }
   #risk-controls p { font-size: .9rem; }
   @media (max-width: 59.99rem) {
     .risk-panel { max-height: 45svh; overflow: auto; }
+    #assessment :global([data-scenario]) { scroll-margin-top: 47svh; }
     form :is(input, button) { scroll-margin-top: 47svh; }
   }
   @media (min-width: 60rem) {

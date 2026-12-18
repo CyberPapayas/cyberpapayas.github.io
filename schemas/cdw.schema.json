@@ -54,7 +54,10 @@
             "archivos",
             "material",
             "ubicacion",
-            "redes"
+            "redes",
+            "demo",
+            "entorno-remoto",
+            "claves-ssh"
           ]
         }
       },
@@ -95,7 +98,11 @@
             "CDC-028",
             "CDC-029",
             "CDC-030",
-            "CDC-031"
+            "CDC-031",
+            "CDC-032",
+            "CDC-033",
+            "CDC-034",
+            "CDC-035"
           ]
         }
       },
@@ -130,7 +137,10 @@
             "ubicacion-perfilamiento",
             "nube-perfilamiento",
             "fuentes-perfilamiento",
-            "conexion-perfilamiento"
+            "conexion-perfilamiento",
+            "demo",
+            "entorno-remoto",
+            "claves-ssh"
           ]
         }
       },
@@ -167,7 +177,10 @@
               "phishing",
               "rotacion",
               "llamadas",
-              "residencia"
+              "residencia",
+              "demo",
+              "entorno-remoto",
+              "claves-ssh"
             ]
           },
           "question": {

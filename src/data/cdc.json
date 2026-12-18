@@ -308,5 +308,45 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft"
+  },
+  {
+    "id": "CDC-032",
+    "title": "Detectar filtraciones conocidas con Have I Been Pwned",
+    "action": "Consulta si tu correo aparece en filtraciones conocidas en https://haveibeenpwned.com/. Si quieres recibir avisos de futuras coincidencias, configura las alertas. Si una filtración expuso tu contraseña, cámbiala en el servicio afectado y donde la hayas reutilizado.",
+    "review": "Comprueba qué datos figuran en cada filtración. Si no hay coincidencias, el servicio no encontró tu correo en los datos que conoce.",
+    "references": [
+      "https://haveibeenpwned.com/FAQs"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-033",
+    "title": "Revisa qué demos siguen compartidas",
+    "action": "Comprueba quién puede abrir el enlace. Para una demo privada usa una vista previa con acceso autenticado para el cliente y datos de muestra. En VS Code, comprueba la visibilidad del puerto y deja de compartirlo al terminar.",
+    "review": "Revisa qué demos siguen compartidas.",
+    "references": [
+      "https://code.visualstudio.com/docs/debugtest/port-forwarding"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-034",
+    "title": "Comprueba si el túnel sigue activo después de cerrar el editor",
+    "action": "Distingue el enlace a la demo del acceso remoto al editor. Para mostrar el proyecto comparte únicamente la vista previa. Revisa los túneles del editor y desactiva los que ya no uses.",
+    "review": "Comprueba si el túnel sigue activo después de cerrar el editor.",
+    "references": [
+      "https://code.visualstudio.com/docs/remote/tunnels"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-035",
+    "title": "Compara las claves autorizadas con tus equipos actuales",
+    "action": "Revisa las claves autorizadas en el servicio donde alojas el código. Retira las desconocidas o que ya no necesites.",
+    "review": "Compara las claves autorizadas con tus equipos actuales.",
+    "references": [
+      "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/reviewing-your-ssh-keys"
+    ],
+    "status": "draft"
   }
 ]
