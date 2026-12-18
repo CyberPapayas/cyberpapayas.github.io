@@ -1,0 +1,232 @@
+[
+  {
+    "id": "CDC-001",
+    "title": "Bloqueo de SMS",
+    "action": "Oculta las vistas previas y activa el bloqueo de la app de mensajes con código o biometría si tu sistema lo permite. Para MFA, considera una llave de seguridad o una app autenticadora.",
+    "review": "Comprueba qué se ve al llegar un SMS con la pantalla bloqueada.",
+    "references": [
+      "diagnostico.json#/controles/0"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-002",
+    "title": "Bloqueo de la app de correo",
+    "action": "Activa un bloqueo adicional de la app por código o biometría cuando esté disponible y oculta el contenido de las notificaciones.",
+    "review": "Verifica que la app vuelva a bloquearse al salir.",
+    "references": [
+      "diagnostico.json#/controles/1"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-003",
+    "title": "Bloqueo de WhatsApp",
+    "action": "Configura el bloqueo de WhatsApp con huella, rostro o código según lo que permita el equipo. Oculta las vistas previas y revisa los dispositivos vinculados.",
+    "review": "Comprueba el tiempo de bloqueo de WhatsApp y revisa los equipos vinculados.",
+    "references": [
+      "diagnostico.json#/controles/2"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-004",
+    "title": "Autenticación multifactor (MFA)",
+    "action": "Activa MFA primero en el correo y después en las cuentas que recuperas desde él. Prefiere una llave de seguridad compatible con FIDO2 o una app autenticadora si el servicio lo permite.",
+    "review": "Revisa los factores inscritos y retira los que ya no controlas después de comprobar el acceso con otro método.",
+    "references": [
+      "diagnostico.json#/controles/3"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-005",
+    "title": "Recuperación antes del incidente",
+    "action": "Antes de un incidente, configura un correo alternativo protegido y genera códigos de respaldo si están disponibles. Guárdalos en un lugar seguro separado del teléfono.",
+    "review": "Comprueba que aún controlas el canal alternativo y sabes dónde están los códigos.",
+    "references": [
+      "diagnostico.json#/controles/4"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-006",
+    "title": "Cómo reconocer el phishing dirigido (spear phishing)",
+    "action": "Busca señales como urgencia, un dominio casi idéntico al habitual o un archivo inesperado. Confirma por un canal conocido y entra al servicio desde su sitio oficial.",
+    "review": "Comprueba el remitente completo y el destino real del enlace. Incluso una cuenta conocida puede estar comprometida.",
+    "references": [
+      "diagnostico.json#/controles/5"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-007",
+    "title": "Política de rotación de contraseñas",
+    "action": "Define responsables y cambia las contraseñas ante indicios de compromiso. Al retirar a alguien, revoca su acceso y rota los secretos compartidos que conocía. Evita imponer cambios periódicos arbitrarios a las contraseñas personales.",
+    "review": "Revisa las bajas recientes y confirma que se retiraron los accesos y se actualizaron los secretos compartidos afectados.",
+    "references": [
+      "diagnostico.json#/controles/6"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-008",
+    "title": "Posible interceptación de llamadas",
+    "action": "Consulta los desvíos y cambios de la línea por el canal oficial del operador. Algunos corresponden al buzón de voz. Esta revisión no detecta todas las formas de interceptación.",
+    "review": "Para conversaciones sensibles acuerda un canal de llamadas con cifrado de extremo a extremo. Los ruidos en la llamada por sí solos no demuestran una escucha.",
+    "references": [
+      "diagnostico.json#/controles/7"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-009",
+    "title": "Ubicación de los datos",
+    "action": "Si necesitas alojar datos fuera de EE. UU., elige una plataforma que permita fijar la región y documente dónde residen las copias. Revisa también la jurisdicción del proveedor y quién controla las claves.",
+    "review": "Verifica la región contratada, las copias y el acceso del personal de soporte. La ubicación por sí sola no garantiza privacidad.",
+    "references": [
+      "diagnostico.json#/controles/8"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-010",
+    "title": "Claves del equipo y baúl corporativo",
+    "action": "Usen un gestor de contraseñas con baúl corporativo, MFA y permisos por grupo. Prefieran cuentas individuales donde sea posible.",
+    "review": "Comprueben quién puede consultar o exportar cada colección del baúl.",
+    "references": [
+      "diagnostico.json#/activos/0"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-011",
+    "title": "Línea móvil, SIM y llamadas",
+    "action": "Consulta con tu operador qué protección ofrece para reemplazos de SIM, eSIM y portabilidad. Configura una clave de atención cuando esté disponible.",
+    "review": "Revisa avisos de activación o portabilidad. Perder señal por sí solo no confirma una clonación de SIM.",
+    "references": [
+      "diagnostico.json#/activos/1"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-012",
+    "title": "Mensajería y llamadas privadas",
+    "action": "Acuerda con tus contactos una herramienta como Signal para mensajes y llamadas con cifrado de extremo a extremo. Verifica los números de seguridad por otra vía para conversaciones delicadas.",
+    "review": "Revisa los dispositivos vinculados y la protección de las copias de seguridad.",
+    "references": [
+      "diagnostico.json#/activos/2"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-013",
+    "title": "Datos y copias en la nube",
+    "action": "Adopta como política obligatoria el cifrado en tránsito y en reposo, incluidas las copias. Para información sensible, cifra antes de subirla y guarda la clave de recuperación por separado.",
+    "review": "Verifica la política obligatoria de cifrado, quién controla las claves y si puedes restaurar una copia.",
+    "references": [
+      "diagnostico.json#/activos/3"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-014",
+    "title": "Conexiones de red y VPN",
+    "action": "Define qué necesitas proteger. Para el trabajo, usa la VPN aprobada por tu equipo. Revisa el operador, sus auditorías y su política de registros. Descarga la aplicación oficial y usa sitios HTTPS.",
+    "review": "Mantén la aplicación actualizada y revisa su configuración. Una VPN no impide el phishing ni garantiza anonimato.",
+    "references": [
+      "diagnostico.json#/activos/4"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-015",
+    "title": "Aplicaciones y programas instalados",
+    "action": "Evita el software pirata, los cracks y los activadores de terceros. Busca una alternativa libre o con licencia y descárgala del sitio oficial.",
+    "review": "Revisa el origen y las actualizaciones de las aplicaciones instaladas.",
+    "references": [
+      "diagnostico.json#/activos/5"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-016",
+    "title": "Correo y cuentas vinculadas",
+    "action": "Crea una contraseña exclusiva y guárdala en un gestor. Cámbiala si se filtró o si alguien más pudo conocerla.",
+    "review": "Comprueba que reconoces los métodos de recuperación y las sesiones abiertas.",
+    "references": [
+      "diagnostico.json#/activos/6"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-017",
+    "title": "Celular y conversaciones",
+    "action": "Configura un bloqueo automático breve con un código privado.",
+    "review": "Con el teléfono bloqueado, revisa cuánto texto muestran las notificaciones.",
+    "references": [
+      "diagnostico.json#/activos/7"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-018",
+    "title": "Dinero y pagos",
+    "action": "Antes de transferir, llama al contacto usando el número que ya tenías.",
+    "review": "Acuerda con quienes hacen pagos cómo confirmar cambios urgentes.",
+    "references": [
+      "diagnostico.json#/activos/8"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-019",
+    "title": "Identidad de fuentes y personas entrevistadas",
+    "action": "Separa los identificadores del relato y limita quién puede vincularlos.",
+    "review": "Revisa si el contexto, la voz o una imagen permiten reconocer a la persona.",
+    "references": [
+      "diagnostico.json#/activos/9"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-020",
+    "title": "Documentos compartidos",
+    "action": "Reemplaza los enlaces abiertos por invitaciones a cuentas específicas.",
+    "review": "Revisa quién conserva acceso al terminar cada actividad.",
+    "references": [
+      "diagnostico.json#/activos/10"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-021",
+    "title": "Fotos y grabaciones originales",
+    "action": "Guarda una copia protegida en un lugar separado con acceso limitado.",
+    "review": "Prueba la recuperación de un archivo de muestra.",
+    "references": [
+      "diagnostico.json#/activos/11"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-022",
+    "title": "Ubicación y recorridos",
+    "action": "Revisa letreros, referencias visibles y datos de ubicación. Acuerda cuándo es seguro publicar.",
+    "review": "Comprueba quién puede ver las publicaciones y los enlaces de ubicación en vivo.",
+    "references": [
+      "diagnostico.json#/activos/12"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDC-023",
+    "title": "Canales de difusión y redes sociales",
+    "action": "Revisa los roles de publicación y retira permisos innecesarios.",
+    "review": "Comprueba las aplicaciones conectadas y acuerda un canal alternativo para avisos.",
+    "references": [
+      "diagnostico.json#/activos/13"
+    ],
+    "status": "draft"
+  }
+]

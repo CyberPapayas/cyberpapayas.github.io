@@ -5,6 +5,12 @@
         "/src/data/cdw.json"
       ],
       "url": "./schemas/cdw.schema.json"
+    },
+    {
+      "fileMatch": [
+        "/src/data/cdc.json"
+      ],
+      "url": "./schemas/cdc.schema.json"
     }
   ]
 }

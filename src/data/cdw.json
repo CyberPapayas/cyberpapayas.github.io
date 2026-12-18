@@ -9,7 +9,7 @@
       "correo"
     ],
     "controlIds": [
-      "sms"
+      "CDC-001"
     ],
     "scenarioIds": [
       "movil",
@@ -34,7 +34,7 @@
       "equipo"
     ],
     "controlIds": [
-      "equipo"
+      "CDC-010"
     ],
     "scenarioIds": [
       "equipo"
@@ -58,7 +58,7 @@
       "linea"
     ],
     "controlIds": [
-      "linea"
+      "CDC-011"
     ],
     "scenarioIds": [
       "linea"
@@ -82,7 +82,7 @@
       "mensajes"
     ],
     "controlIds": [
-      "mensajes"
+      "CDC-012"
     ],
     "scenarioIds": [
       "mensajes"
@@ -106,7 +106,7 @@
       "nube"
     ],
     "controlIds": [
-      "nube"
+      "CDC-013"
     ],
     "scenarioIds": [
       "nube"
@@ -130,7 +130,7 @@
       "conexion"
     ],
     "controlIds": [
-      "conexion"
+      "CDC-014"
     ],
     "scenarioIds": [
       "conexion"
@@ -154,7 +154,7 @@
       "programas"
     ],
     "controlIds": [
-      "programas"
+      "CDC-015"
     ],
     "scenarioIds": [
       "programas"
@@ -178,7 +178,7 @@
       "correo"
     ],
     "controlIds": [
-      "correo"
+      "CDC-016"
     ],
     "scenarioIds": [
       "correo"
@@ -203,7 +203,7 @@
       "mensajes"
     ],
     "controlIds": [
-      "movil"
+      "CDC-017"
     ],
     "scenarioIds": [
       "movil",
@@ -228,7 +228,7 @@
       "dinero"
     ],
     "controlIds": [
-      "dinero"
+      "CDC-018"
     ],
     "scenarioIds": [
       "dinero"
@@ -252,7 +252,7 @@
       "fuentes"
     ],
     "controlIds": [
-      "fuentes"
+      "CDC-019"
     ],
     "scenarioIds": [
       "fuentes"
@@ -277,7 +277,7 @@
       "nube"
     ],
     "controlIds": [
-      "archivos"
+      "CDC-020"
     ],
     "scenarioIds": [
       "archivos",
@@ -302,7 +302,7 @@
       "material"
     ],
     "controlIds": [
-      "material"
+      "CDC-021"
     ],
     "scenarioIds": [
       "material"
@@ -326,7 +326,7 @@
       "ubicacion"
     ],
     "controlIds": [
-      "ubicacion"
+      "CDC-022"
     ],
     "scenarioIds": [
       "ubicacion"
@@ -350,7 +350,7 @@
       "redes"
     ],
     "controlIds": [
-      "redes"
+      "CDC-023"
     ],
     "scenarioIds": [
       "redes"
@@ -375,8 +375,8 @@
       "correo"
     ],
     "controlIds": [
-      "app-correo",
-      "movil"
+      "CDC-002",
+      "CDC-017"
     ],
     "scenarioIds": [
       "movil-acceso-local",
@@ -402,8 +402,8 @@
       "mensajes"
     ],
     "controlIds": [
-      "whatsapp",
-      "movil"
+      "CDC-003",
+      "CDC-017"
     ],
     "scenarioIds": [
       "movil",
@@ -428,7 +428,7 @@
       "correo"
     ],
     "controlIds": [
-      "mfa"
+      "CDC-004"
     ],
     "scenarioIds": [
       "correo"
@@ -452,7 +452,7 @@
       "correo"
     ],
     "controlIds": [
-      "recuperacion"
+      "CDC-005"
     ],
     "scenarioIds": [
       "correo"
@@ -476,7 +476,7 @@
       "correo"
     ],
     "controlIds": [
-      "phishing"
+      "CDC-006"
     ],
     "scenarioIds": [
       "correo-suplantacion"
@@ -500,7 +500,7 @@
       "equipo"
     ],
     "controlIds": [
-      "rotacion"
+      "CDC-007"
     ],
     "scenarioIds": [
       "equipo"
@@ -524,7 +524,7 @@
       "linea"
     ],
     "controlIds": [
-      "llamadas"
+      "CDC-008"
     ],
     "scenarioIds": [
       "linea"
@@ -548,7 +548,7 @@
       "nube"
     ],
     "controlIds": [
-      "residencia"
+      "CDC-009"
     ],
     "scenarioIds": [
       "nube"
