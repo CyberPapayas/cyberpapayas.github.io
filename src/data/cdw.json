@@ -1,0 +1,566 @@
+[
+  {
+    "id": "CDW-001",
+    "title": "Protección incompleta de mensajes y códigos SMS",
+    "description": "Un código puede quedar visible incluso con la pantalla bloqueada.",
+    "category": "Dispositivos",
+    "assetIds": [
+      "movil",
+      "correo"
+    ],
+    "controlIds": [
+      "sms"
+    ],
+    "scenarioIds": [
+      "movil",
+      "movil-acceso-local"
+    ],
+    "assessment": {
+      "controlId": "sms",
+      "question": "¿Proteges la app de SMS con un bloqueo adicional y ocultas los códigos en las notificaciones?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/0"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-002",
+    "title": "Claves del equipo sin gestión individual de accesos",
+    "description": "Las claves compartidas por chat o en documentos pueden quedar fuera del control del equipo.",
+    "category": "Cuentas",
+    "assetIds": [
+      "equipo"
+    ],
+    "controlIds": [
+      "equipo"
+    ],
+    "scenarioIds": [
+      "equipo"
+    ],
+    "assessment": {
+      "controlId": "equipo",
+      "question": "¿Usan un baúl de claves corporativo con cuentas individuales y permisos por función?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/0"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-003",
+    "title": "Cambios de SIM o portabilidad sin protección adicional",
+    "description": "Los cambios de línea podrían depender de comprobaciones débiles.",
+    "category": "Comunicaciones",
+    "assetIds": [
+      "linea"
+    ],
+    "controlIds": [
+      "linea"
+    ],
+    "scenarioIds": [
+      "linea"
+    ],
+    "assessment": {
+      "controlId": "linea",
+      "question": "¿Tienes una clave de atención con el operador o una protección adicional para cambios de SIM y portabilidad?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/1"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-004",
+    "title": "Conversaciones sensibles sin cifrado de extremo a extremo",
+    "description": "El canal usado puede exponer el contenido durante el envío.",
+    "category": "Comunicaciones",
+    "assetIds": [
+      "mensajes"
+    ],
+    "controlIds": [
+      "mensajes"
+    ],
+    "scenarioIds": [
+      "mensajes"
+    ],
+    "assessment": {
+      "controlId": "mensajes",
+      "question": "¿Usas un servicio con cifrado de extremo a extremo para tus conversaciones sensibles?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/2"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-005",
+    "title": "Archivos o respaldos sin requisito de cifrado",
+    "description": "Los archivos o sus copias pueden quedar legibles para terceros.",
+    "category": "Datos",
+    "assetIds": [
+      "nube"
+    ],
+    "controlIds": [
+      "nube"
+    ],
+    "scenarioIds": [
+      "nube"
+    ],
+    "assessment": {
+      "controlId": "nube",
+      "question": "¿Exiges cifrado para los archivos y respaldos que guardas en la nube?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/3"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-006",
+    "title": "Uso de VPN sin revisar el proveedor y sus registros",
+    "description": "Una VPN puede trasladar la confianza a un proveedor desconocido.",
+    "category": "Comunicaciones",
+    "assetIds": [
+      "conexion"
+    ],
+    "controlIds": [
+      "conexion"
+    ],
+    "scenarioIds": [
+      "conexion"
+    ],
+    "assessment": {
+      "controlId": "conexion",
+      "question": "Cuando necesitas una VPN, ¿compruebas quién la opera y qué registros conserva?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/4"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-007",
+    "title": "Instalación de programas de procedencia incierta",
+    "description": "Un activador o instalador de origen incierto puede incluir programas maliciosos.",
+    "category": "Dispositivos",
+    "assetIds": [
+      "programas"
+    ],
+    "controlIds": [
+      "programas"
+    ],
+    "scenarioIds": [
+      "programas"
+    ],
+    "assessment": {
+      "controlId": "programas",
+      "question": "¿Instalas programas desde fuentes oficiales y evitas versiones pirateadas o con cracks?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/5"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-008",
+    "title": "Reutilización de la contraseña del correo",
+    "description": "Una contraseña repetida puede exponer varias cuentas.",
+    "category": "Cuentas",
+    "assetIds": [
+      "correo"
+    ],
+    "controlIds": [
+      "correo"
+    ],
+    "scenarioIds": [
+      "correo"
+    ],
+    "assessment": {
+      "controlId": "correo",
+      "question": "¿Usas una contraseña exclusiva para el correo?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/6"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-009",
+    "title": "Bloqueo automático o control de acceso del celular insuficiente",
+    "description": "El celular puede quedar accesible después de usarlo.",
+    "category": "Dispositivos",
+    "assetIds": [
+      "movil",
+      "mensajes"
+    ],
+    "controlIds": [
+      "movil"
+    ],
+    "scenarioIds": [
+      "movil",
+      "movil-acceso-local"
+    ],
+    "assessment": {
+      "controlId": "movil",
+      "question": "¿Se bloquea automáticamente el celular y exige un código o biometría para abrirlo?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/7"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-010",
+    "title": "Cambios de destino de pagos sin confirmación independiente",
+    "description": "Una solicitud falsa podría pasar por una instrucción legítima.",
+    "category": "Pagos",
+    "assetIds": [
+      "dinero"
+    ],
+    "controlIds": [
+      "dinero"
+    ],
+    "scenarioIds": [
+      "dinero"
+    ],
+    "assessment": {
+      "controlId": "dinero",
+      "question": "¿Confirmas los cambios de cuenta de destino por un canal que ya conocías?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/8"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-011",
+    "title": "Testimonios e identidades sin separación o restricción de acceso",
+    "description": "Quien consulta el relato podría asociarlo con una identidad.",
+    "category": "Datos",
+    "assetIds": [
+      "fuentes"
+    ],
+    "controlIds": [
+      "fuentes"
+    ],
+    "scenarioIds": [
+      "fuentes"
+    ],
+    "assessment": {
+      "controlId": "fuentes",
+      "question": "¿Guardas por separado los testimonios y los datos que identifican a cada persona, con acceso restringido?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/9"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-012",
+    "title": "Permisos excesivos en documentos privados",
+    "description": "Los permisos pueden incluir a personas ajenas a la actividad.",
+    "category": "Datos",
+    "assetIds": [
+      "archivos",
+      "nube"
+    ],
+    "controlIds": [
+      "archivos"
+    ],
+    "scenarioIds": [
+      "archivos",
+      "nube-divulgacion"
+    ],
+    "assessment": {
+      "controlId": "archivos",
+      "question": "¿Restringes los documentos privados a las cuentas que necesitan consultarlos?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/10"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-013",
+    "title": "Falta de una copia protegida con recuperación comprobada",
+    "description": "Puede faltar una copia recuperable del material.",
+    "category": "Datos",
+    "assetIds": [
+      "material"
+    ],
+    "controlIds": [
+      "material"
+    ],
+    "scenarioIds": [
+      "material"
+    ],
+    "assessment": {
+      "controlId": "material",
+      "question": "¿Tienes una copia protegida en otro lugar y has comprobado que puedes recuperarla?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/11"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-014",
+    "title": "Publicación sin revisar pistas de ubicación",
+    "description": "El fondo de una imagen o sus datos pueden revelar un lugar sensible.",
+    "category": "Datos",
+    "assetIds": [
+      "ubicacion"
+    ],
+    "controlIds": [
+      "ubicacion"
+    ],
+    "scenarioIds": [
+      "ubicacion"
+    ],
+    "assessment": {
+      "controlId": "ubicacion",
+      "question": "¿Revisas las pistas de ubicación antes de compartir fotos, rutas o convocatorias?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/12"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-015",
+    "title": "Permisos de publicación sin revisión",
+    "description": "Los permisos antiguos podrían seguir activos.",
+    "category": "Cuentas",
+    "assetIds": [
+      "redes"
+    ],
+    "controlIds": [
+      "redes"
+    ],
+    "scenarioIds": [
+      "redes"
+    ],
+    "assessment": {
+      "controlId": "redes",
+      "question": "¿Revisas quién tiene permisos para publicar y retiras los accesos que ya no se usan?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/activos/13"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-016",
+    "title": "Correo accesible desde un celular prestado y desbloqueado",
+    "description": "Los enlaces de recuperación podrían quedar accesibles al prestar el celular.",
+    "category": "Dispositivos",
+    "assetIds": [
+      "movil",
+      "correo"
+    ],
+    "controlIds": [
+      "app-correo",
+      "movil"
+    ],
+    "scenarioIds": [
+      "movil-acceso-local",
+      "correo"
+    ],
+    "assessment": {
+      "controlId": "app-correo",
+      "question": "¿La app de correo exige otra verificación para abrirse aunque el celular esté desbloqueado?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/1"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-017",
+    "title": "WhatsApp sin bloqueo adicional en el celular",
+    "description": "Un celular desbloqueado podría dejar a la vista conversaciones y códigos de verificación.",
+    "category": "Comunicaciones",
+    "assetIds": [
+      "movil",
+      "mensajes"
+    ],
+    "controlIds": [
+      "whatsapp",
+      "movil"
+    ],
+    "scenarioIds": [
+      "movil",
+      "movil-acceso-local"
+    ],
+    "assessment": {
+      "controlId": "whatsapp",
+      "question": "¿WhatsApp exige una verificación adicional para abrirse en tu celular?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/2"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-018",
+    "title": "Acceso a cuentas con un solo factor",
+    "description": "Una contraseña robada podría bastar para entrar.",
+    "category": "Cuentas",
+    "assetIds": [
+      "correo"
+    ],
+    "controlIds": [
+      "mfa"
+    ],
+    "scenarioIds": [
+      "correo"
+    ],
+    "assessment": {
+      "controlId": "mfa",
+      "question": "¿Exiges un segundo factor al iniciar sesión en tus cuentas importantes?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/3"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-019",
+    "title": "Falta de un método de recuperación ante la pérdida del teléfono",
+    "description": "Perder el equipo podría dejarte sin acceso.",
+    "category": "Cuentas",
+    "assetIds": [
+      "correo"
+    ],
+    "controlIds": [
+      "recuperacion"
+    ],
+    "scenarioIds": [
+      "correo"
+    ],
+    "assessment": {
+      "controlId": "recuperacion",
+      "question": "¿Ya configuraste una forma de recuperar la cuenta si pierdes el teléfono?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/4"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-020",
+    "title": "Solicitudes sensibles por mensaje sin verificación independiente",
+    "description": "Los detalles personales pueden hacer creíble una suplantación.",
+    "category": "Cuentas",
+    "assetIds": [
+      "correo"
+    ],
+    "controlIds": [
+      "phishing"
+    ],
+    "scenarioIds": [
+      "correo-suplantacion"
+    ],
+    "assessment": {
+      "controlId": "phishing",
+      "question": "Si un mensaje menciona tu trabajo o a alguien cercano y pide abrir un enlace, ¿confirmas la solicitud por otra vía?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/5"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-021",
+    "title": "Falta de responsables o criterios para cambiar claves",
+    "description": "Una clave expuesta podría seguir vigente.",
+    "category": "Cuentas",
+    "assetIds": [
+      "equipo"
+    ],
+    "controlIds": [
+      "rotacion"
+    ],
+    "scenarioIds": [
+      "equipo"
+    ],
+    "assessment": {
+      "controlId": "rotacion",
+      "question": "¿El equipo sabe cuándo cambiar una clave y quién se encarga de hacerlo?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/6"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-022",
+    "title": "Desvíos de llamadas sin revisar",
+    "description": "Un desvío desconocido podría redirigir llamadas entrantes.",
+    "category": "Comunicaciones",
+    "assetIds": [
+      "linea"
+    ],
+    "controlIds": [
+      "llamadas"
+    ],
+    "scenarioIds": [
+      "linea"
+    ],
+    "assessment": {
+      "controlId": "llamadas",
+      "question": "¿Has revisado con tu operador si los desvíos de llamadas activos son los que autorizaste?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/7"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-023",
+    "title": "Ubicación de datos y copias sin verificar",
+    "description": "La ubicación de las copias puede diferir de la del archivo principal.",
+    "category": "Datos",
+    "assetIds": [
+      "nube"
+    ],
+    "controlIds": [
+      "residencia"
+    ],
+    "scenarioIds": [
+      "nube"
+    ],
+    "assessment": {
+      "controlId": "residencia",
+      "question": "¿Has comprobado en qué países guarda el proveedor tus datos y sus copias?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "diagnostico.json#/controles/8"
+    ],
+    "status": "draft"
+  }
+]

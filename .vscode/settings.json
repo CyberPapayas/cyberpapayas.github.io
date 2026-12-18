@@ -1,0 +1,10 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "/src/data/cdw.json"
+      ],
+      "url": "./schemas/cdw.schema.json"
+    }
+  ]
+}
