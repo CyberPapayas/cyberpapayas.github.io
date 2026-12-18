@@ -210,11 +210,14 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
       const { x, y, index, active, score } = point;
       const top = project(x, y, score ?? 0);
       ctx.beginPath();
-      ctx.arc(...top, active ? 6 : flatView.checked && score !== null ? 4.5 : 3, 0, Math.PI * 2);
-      ctx.fillStyle = score === null ? styles.backgroundColor : flatView.checked ? styles.getPropertyValue("--priority-" + Math.ceil(score / 5)).trim() : orange;
+      ctx.arc(...top, active ? 7 : flatView.checked ? 6 : 3, 0, Math.PI * 2);
+      const solidPriorityColors = ['#45bf70', '#a1cb35', '#ffd426', '#ff861f', '#ff4b50'];
+      ctx.fillStyle = score === null ? styles.backgroundColor : flatView.checked ? solidPriorityColors[Math.ceil(score / 5) - 1] : orange;
       ctx.fill();
-      ctx.strokeStyle = active ? orange : ink;
-      ctx.stroke();
+      if (active || score === null || !flatView.checked) {
+        ctx.strokeStyle = active && flatView.checked ? ink : active ? orange : ink;
+        ctx.stroke();
+      }
       if (active) label(score === null ? '?' : String(score), [top[0], top[1] - 14]);
       targets.push({ x: top[0], y: top[1], index });
     }
