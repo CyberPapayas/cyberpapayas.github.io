@@ -1,11 +1,35 @@
 {
   "perfiles": {
-    "Vida personal o familiar": ["correo", "movil", "dinero", "linea", "programas"],
-    "Periodismo e investigación": ["fuentes", "archivos", "correo", "mensajes", "linea", "nube"],
-    "Fotografía y video en terreno": ["material", "movil", "ubicacion", "conexion", "programas"],
-    "Defensa de derechos humanos y activismo": ["fuentes", "ubicacion", "movil", "mensajes", "linea"],
-    "Trabajo en una ONG": ["archivos", "correo", "dinero", "equipo", "nube", "programas"],
-    "Difusión y redes sociales": ["redes", "correo", "mensajes", "movil"]
+    "Activista": {
+      "equipo": false,
+      "actividades": ["Organizar encuentros o desplazamientos", "Conversar sobre asuntos sensibles por chat o llamadas", "Publicar en redes"],
+      "contextos": ["Trabajo fuera de casa o de la oficina"]
+    },
+    "Periodista": {
+      "equipo": false,
+      "actividades": ["Recibir testimonios o denuncias", "Grabar o fotografiar", "Conversar sobre asuntos sensibles por chat o llamadas", "Recibir mensajes y recuperar cuentas"],
+      "contextos": ["Manejo información confidencial de otras personas", "Trabajo fuera de casa o de la oficina"]
+    },
+    "ONG": {
+      "equipo": true,
+      "actividades": ["Compartir documentos", "Gestionar claves de un equipo", "Hacer pagos o recibir donaciones", "Guardar archivos o copias en la nube"],
+      "contextos": ["Manejo información confidencial de otras personas", "Varias personas administramos cuentas"]
+    },
+    "Colectivo": {
+      "equipo": true,
+      "actividades": ["Publicar en redes", "Organizar encuentros o desplazamientos", "Compartir documentos"],
+      "contextos": ["Varias personas administramos cuentas"]
+    },
+    "Político": {
+      "equipo": false,
+      "actividades": ["Publicar en redes", "Organizar encuentros o desplazamientos", "Recibir mensajes y recuperar cuentas", "Conversar sobre asuntos sensibles por chat o llamadas"],
+      "contextos": ["Varias personas administramos cuentas", "Recibo enlaces o solicitudes de personas que dicen conocerme"]
+    },
+    "Persona del común": {
+      "equipo": false,
+      "actividades": ["Recibir mensajes y recuperar cuentas", "Hacer pagos o recibir donaciones", "Recibir códigos o llamadas en mi línea móvil", "Instalar aplicaciones o programas"],
+      "contextos": ["Recibo enlaces o solicitudes de personas que dicen conocerme"]
+    }
   },
   "actividades": {
     "Recibir mensajes y recuperar cuentas": ["correo", "movil"],

@@ -2,8 +2,8 @@
 import data from '../data/diagnostico.json';
 
 const levels = [
+  { title: '¿Qué perfil te describe mejor?', options: Object.keys(data.perfiles) },
   { title: '¿Para quién haces el diagnóstico?', options: ['Para mí', 'Para mi familia', 'Para un equipo o colectivo'] },
-  { title: '¿Qué perfiles se parecen a tu situación?', options: Object.keys(data.perfiles) },
   { title: '¿Qué actividades realizas?', options: Object.keys(data.actividades) },
   { title: '¿En qué condiciones las realizas?', options: Object.keys(data.contextos) },
 ];
@@ -21,10 +21,12 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     {levels.map(({ title, options }, index) => (
       <section class="panel" hidden>
         <h2 tabindex="-1">{title}</h2>
-        {index > 0 && <p>Marca las opciones que correspondan. Puedes continuar sin marcar ninguna.</p>}
+        {index === 0
+          ? <p>Puedes elegir varios perfiles o continuar sin perfil. Usaremos tu selección para sugerir respuestas que podrás cambiar.</p>
+          : <p>Revisa las sugerencias y ajusta la selección a tu situación.</p>}
         <div class="options">
           {options.map(option => (
-            <label><input type={index === 0 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} />{option}</label>
+            <label><input type={index === 1 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} />{option}</label>
           ))}
         </div>
       </section>
@@ -116,21 +118,36 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   const warning = form.querySelector<HTMLElement>('#warning')!;
   const next = form.querySelector<HTMLButtonElement>('#next')!;
   const results = form.querySelector<HTMLElement>('#results')!;
-  const resources = Array.from(form.querySelectorAll<HTMLInputElement>('[name=asset]'));
-  const groups: Record<string, string[]>[] = [data.perfiles, data.actividades, data.contextos];
+  const groups: Record<string, string[]>[] = [data.actividades, data.contextos];
   let current = 0;
-  let previousSuggestions = new Set<string>();
+  const edited = new Set<HTMLInputElement>();
+  form.addEventListener('change', event => {
+    if (event.target instanceof HTMLInputElement) edited.add(event.target);
+  });
+
+  function preselect(name: string, values: string[]) {
+    for (const box of form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)) {
+      if (!edited.has(box)) box.checked = values.includes(box.value);
+    }
+  }
+
+  function applyProfiles(answers: FormData) {
+    const profiles = Object.entries(data.perfiles)
+      .filter(([name]) => answers.getAll('level0').includes(name))
+      .map(([, profile]) => profile);
+    const scope = form.querySelectorAll<HTMLInputElement>('[name=level1]');
+    if (!Array.from(scope).some(input => edited.has(input))) {
+      const suggested = profiles.some(profile => profile.equipo) ? 2 : 0;
+      scope.forEach((input, index) => input.checked = profiles.length > 0 && index === suggested);
+    }
+    preselect('level2', profiles.flatMap(profile => profile.actividades));
+    preselect('level3', profiles.flatMap(profile => profile.contextos));
+  }
 
   function suggest(answers: FormData) {
-    const suggested = new Set(groups.flatMap((group, index) =>
-      answers.getAll('level' + (index + 1)).flatMap(choice => group[String(choice)])
+    preselect('asset', groups.flatMap((group, index) =>
+      answers.getAll('level' + (index + 2)).flatMap(choice => group[String(choice)])
     ));
-    for (const box of resources) {
-      if (suggested.has(box.value) !== previousSuggestions.has(box.value)) {
-        box.checked = suggested.has(box.value);
-      }
-    }
-    previousSuggestions = suggested;
   }
 
   type Asset = typeof data.activos[number];
@@ -203,6 +220,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   function show(index: number) {
     current = index;
     const answers = new FormData(form);
+    if (index === 1) applyProfiles(answers);
     if (index === 4) suggest(answers);
     if (index === 5 || index === 6) {
       for (const article of form.querySelectorAll<HTMLElement>('[data-asset]')) {
@@ -238,7 +256,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
   });
   function reset() {
     form.reset();
-    previousSuggestions.clear();
+    edited.clear();
     results.replaceChildren();
     form.querySelector('#profile')!.textContent = '';
     form.querySelectorAll('[data-finding]').forEach(note => note.textContent = '');
@@ -260,7 +278,7 @@ const ratings = ['1', '2', '3', '4', '5', 'No sé'];
     event.preventDefault();
     if (current === 7) return window.print();
     const panel = panels[current];
-    if ((current === 0 || current === 4) && !panel.querySelector('input:checked')) {
+    if ((current === 1 || current === 4) && !panel.querySelector('input:checked')) {
       warning.textContent = 'Elige al menos una opción para continuar.';
       panel.querySelector('input')!.focus();
       return;
