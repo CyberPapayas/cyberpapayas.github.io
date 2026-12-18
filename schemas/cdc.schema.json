@@ -10,7 +10,8 @@
       "action",
       "review",
       "references",
-      "status"
+      "status",
+      "minimumBudget"
     ],
     "additionalProperties": false,
     "properties": {
@@ -45,6 +46,12 @@
           "published",
           "retired"
         ]
+      },
+      "minimumBudget": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4,
+        "description": "Presupuesto orientativo si se parte sin recursos adicionales. 0: sin coste adicional; 1: muy limitado; 2: bajo; 3: moderado; 4: flexible."
       }
     }
   }

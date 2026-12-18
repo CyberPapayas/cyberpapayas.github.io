@@ -7,7 +7,8 @@
     "references": [
       "diagnostico.json#/controles/0"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-002",
@@ -17,7 +18,8 @@
     "references": [
       "diagnostico.json#/controles/1"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-003",
@@ -27,7 +29,8 @@
     "references": [
       "diagnostico.json#/controles/2"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-004",
@@ -37,7 +40,8 @@
     "references": [
       "diagnostico.json#/controles/3"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-005",
@@ -47,7 +51,8 @@
     "references": [
       "diagnostico.json#/controles/4"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-006",
@@ -57,7 +62,8 @@
     "references": [
       "diagnostico.json#/controles/5"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-007",
@@ -67,7 +73,8 @@
     "references": [
       "diagnostico.json#/controles/6"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-008",
@@ -77,7 +84,8 @@
     "references": [
       "diagnostico.json#/controles/7"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-009",
@@ -87,7 +95,8 @@
     "references": [
       "diagnostico.json#/controles/8"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-010",
@@ -97,7 +106,8 @@
     "references": [
       "diagnostico.json#/activos/0"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 2
   },
   {
     "id": "CDC-011",
@@ -107,7 +117,8 @@
     "references": [
       "diagnostico.json#/activos/1"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 1
   },
   {
     "id": "CDC-012",
@@ -117,7 +128,8 @@
     "references": [
       "diagnostico.json#/activos/2"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-013",
@@ -127,7 +139,8 @@
     "references": [
       "diagnostico.json#/activos/3"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-014",
@@ -137,7 +150,8 @@
     "references": [
       "diagnostico.json#/activos/4"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-015",
@@ -147,7 +161,8 @@
     "references": [
       "diagnostico.json#/activos/5"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-016",
@@ -157,7 +172,8 @@
     "references": [
       "diagnostico.json#/activos/6"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-017",
@@ -167,7 +183,8 @@
     "references": [
       "diagnostico.json#/activos/7"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-018",
@@ -177,7 +194,8 @@
     "references": [
       "diagnostico.json#/activos/8"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-019",
@@ -187,7 +205,8 @@
     "references": [
       "diagnostico.json#/activos/9"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-020",
@@ -197,7 +216,8 @@
     "references": [
       "diagnostico.json#/activos/10"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-021",
@@ -207,7 +227,8 @@
     "references": [
       "diagnostico.json#/activos/11"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 1
   },
   {
     "id": "CDC-022",
@@ -217,7 +238,8 @@
     "references": [
       "diagnostico.json#/activos/12"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-023",
@@ -227,7 +249,8 @@
     "references": [
       "diagnostico.json#/activos/13"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-024",
@@ -237,7 +260,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-025",
@@ -247,7 +271,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-026",
@@ -257,7 +282,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-027",
@@ -267,7 +293,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-028",
@@ -277,7 +304,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-029",
@@ -287,7 +315,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-030",
@@ -297,7 +326,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-031",
@@ -307,7 +337,8 @@
     "references": [
       "https://securityinabox.org/es/"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-032",
@@ -317,7 +348,8 @@
     "references": [
       "https://haveibeenpwned.com/FAQs"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-033",
@@ -327,7 +359,8 @@
     "references": [
       "https://code.visualstudio.com/docs/debugtest/port-forwarding"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-034",
@@ -337,7 +370,8 @@
     "references": [
       "https://code.visualstudio.com/docs/remote/tunnels"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
   },
   {
     "id": "CDC-035",
@@ -347,6 +381,40 @@
     "references": [
       "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/reviewing-your-ssh-keys"
     ],
-    "status": "draft"
+    "status": "draft",
+    "minimumBudget": 0
+  },
+  {
+    "id": "CDC-036",
+    "title": "Separar la conexión de visitas",
+    "action": "Activa una red de invitados con acceso solo a internet. Conecta la caja y los equipos internos a la red privada. Si el router no ofrece aislamiento, consulta al proveedor antes de compartir la conexión del negocio.",
+    "review": "Revisa que el acceso a la red local esté desactivado para invitados; un nombre Wi-Fi distinto por sí solo no lo garantiza.",
+    "references": [
+      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    ],
+    "status": "draft",
+    "minimumBudget": 0
+  },
+  {
+    "id": "CDC-037",
+    "title": "Limitar permisos en la caja",
+    "action": "Usa el perfil de cajero durante la atención y reserva los permisos de administración para quien gestiona el negocio. Bloquea la sesión al dejar el puesto.",
+    "review": "Revisa qué operaciones permite la cuenta usada en el mostrador.",
+    "references": [
+      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    ],
+    "status": "draft",
+    "minimumBudget": 0
+  },
+  {
+    "id": "CDC-038",
+    "title": "Limitar acceso y conservación de datos de pedidos",
+    "action": "Recoge solo los datos necesarios para la entrega. Limita el acceso a quienes gestionan el pedido y establece cuándo retirar las copias que ya no necesitas.",
+    "review": "Revisa dónde quedan copias de un pedido después de entregarlo.",
+    "references": [
+      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    ],
+    "status": "draft",
+    "minimumBudget": 0
   }
 ]

@@ -2,6 +2,7 @@ import catalog from '../data/escenarios.json';
 import data from '../data/diagnostico.json';
 
 const assetLabels: Record<string, string> = {
+  'lan-local': 'LAN', 'caja-local': 'Caja', 'pedidos-local': 'Pedidos',
   equipo: 'Claves', linea: 'SIM', mensajes: 'Mensajes', nube: 'Nube',
   conexion: 'Red y VPN', programas: 'Apps', correo: 'Correo', movil: 'Celular',
   dinero: 'Pagos', fuentes: 'Fuentes', archivos: 'Archivos', material: 'Fotos',
@@ -40,25 +41,70 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
   const detail = controls.querySelector('p')!;
   let items: ReturnType<typeof scenarios> = [];
   let targets: { x: number; y: number; index: number }[] = [];
+  let zoom = 1;
+  const viewport = canvas.parentElement!;
+  const reset = container.querySelector<HTMLButtonElement>('[data-zoom="reset"]')!;
+  let pinch: { distance: number; scale: number; x: number; y: number } | null = null;
+  function setZoom(value: number) {
+    zoom = Math.min(2, Math.max(.5, value));
+    draw();
+  }
+  reset.onclick = () => {
+    setZoom(1);
+    viewport.scrollTo(0, 0);
+  };
+  function fingers(touches: TouchList) {
+    const [a, b] = [touches[0], touches[1]];
+    const rect = viewport.getBoundingClientRect();
+    return {
+      distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+      x: (a.clientX + b.clientX) / 2 - rect.left,
+      y: (a.clientY + b.clientY) / 2 - rect.top,
+    };
+  }
+  viewport.addEventListener('touchstart', event => {
+    if (event.touches.length !== 2) { pinch = null; return; }
+    event.preventDefault();
+    const f = fingers(event.touches);
+    pinch = { distance: Math.max(1, f.distance), scale: zoom,
+      x: (viewport.scrollLeft + f.x) / zoom, y: (viewport.scrollTop + f.y) / zoom };
+  }, { passive: false });
+  viewport.addEventListener('touchmove', event => {
+    if (!pinch || event.touches.length !== 2) return;
+    event.preventDefault();
+    const f = fingers(event.touches);
+    setZoom(pinch.scale * f.distance / pinch.distance);
+    viewport.scrollTo(pinch.x * zoom - f.x, pinch.y * zoom - f.y);
+  }, { passive: false });
+  viewport.addEventListener('touchend', () => { pinch = null; });
+  viewport.addEventListener('touchcancel', () => { pinch = null; });
+  viewport.addEventListener('keydown', event => {
+    if (!['+', '=', '-', '0'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === '0') reset.click();
+    else setZoom(zoom + (event.key === '-' ? -.25 : .25));
+  });
 
   function draw() {
-    const width = canvas.clientWidth;
-    if (!width) return;
-    const height = canvas.clientHeight;
+    if (!viewport.clientWidth) return;
+    const width = Math.max(viewport.clientWidth, 320, 160 + items.length * 26);
+    const height = Math.max(335, 170 + 24 * new Set(items.map(item => item.tipo)).size);
+    canvas.style.width = width * zoom + 'px';
+    canvas.style.height = height * zoom + 'px';
     const ratio = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.scale(ratio, ratio);
+    canvas.width = Math.round(width * ratio * zoom);
+    canvas.height = Math.round(height * ratio * zoom);
+    ctx.scale(ratio * zoom, ratio * zoom);
     const styles = getComputedStyle(container);
     const orange = styles.getPropertyValue('--papaya-bg').trim();
     const ink = styles.color;
     const grid = 'rgba(255,255,255,.24)';
     const threats = [...new Set(items.map(item => item.tipo))];
-    const rows = Math.max(1, threats.length);
+    const rows = Math.max(1, threats.length - 1);
     const assets = [...new Set(items.map(item => item.asset.id))];
-    const cols = Math.max(1, assets.length);
+    const cols = Math.max(1, assets.length - 1);
     const span = width - 160;
-    const depth = Math.max(26 * rows, (height - 120) * .48);
+    const depth = Math.min(height * .56, Math.max(19 * rows, (height - 120) * .48));
     const rise = height - depth - 120;
     type Point = [number, number];
     function project(x: number, y: number, z = 0): Point {
@@ -93,7 +139,7 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'left';
     threats.forEach((threat, row) => {
-      const [x, y] = project(cols, row + .5);
+      const [x, y] = project(cols, row);
       const active = items[picker.selectedIndex]?.tipo === threat;
       label(threat, [x + 10, y], active ? orange : ink);
     });
@@ -102,8 +148,8 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
     const labeled = new Set<string>();
     const points = items.map((item, index) => {
       const row = threats.indexOf(item.tipo);
-      const x = assets.indexOf(item.asset.id) + .5;
-      const y = row + .5;
+      const x = assets.indexOf(item.asset.id);
+      const y = row;
       const [tx, ty] = project(x, 0);
       const active = index === picker.selectedIndex;
       if (!labeled.has(item.asset.id)) {
@@ -117,32 +163,47 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
       }
       return { ...item, index, x, y, active, base: project(x, y) };
     });
-    for (const point of points.sort((a, b) => a.base[1] - b.base[1])) {
-      const { x, y, base, index, active, score } = point;
-      const top = project(x, y, score ?? 0);
-      if (score !== null) {
-        const corners = [[-.36,-.36],[.36,-.36],[.36,.36],[-.36,.36]];
-        const gradient = ctx.createLinearGradient(0, base[1], 0, base[1] - rise);
-        gradient.addColorStop(0, '#528acb');
-        gradient.addColorStop(.5, '#f7d55f');
-        gradient.addColorStop(1, orange);
-        for (const side of [3, 2, 0, 1]) {
-          const a = corners[side], b = corners[(side + 1) % 4];
-          ctx.beginPath();
-          ctx.moveTo(...top);
-          ctx.lineTo(...project(x + a[0], y + a[1]));
-          ctx.lineTo(...project(x + b[0], y + b[1]));
-          ctx.closePath();
-          ctx.fillStyle = gradient;
+    const heights = new Map<string, number>();
+    for (const point of points) {
+      if (point.score !== null) heights.set([point.x, point.y].join(','), point.score);
+    }
+    function vertex(x: number, y: number) {
+      const score = heights.get([x, y].join(','));
+      return { xy: project(x, y, score ?? 0), score };
+    }
+    // Unrated intersections anchor the wireframe; only measured faces receive a solid fill.
+    for (let y = threats.length - 2; y >= 0; y--) {
+      for (let x = 0; x < assets.length - 1; x++) {
+        const face = [vertex(x,y), vertex(x+1,y), vertex(x+1,y+1), vertex(x,y+1)];
+        const scores = face.flatMap(v => v.score === undefined ? [] : [v.score]);
+        ctx.beginPath();
+        ctx.moveTo(...face[0].xy);
+        for (const v of face.slice(1)) ctx.lineTo(...v.xy);
+        ctx.closePath();
+        if (scores.length) {
+          const low = face.reduce((a,b) => (a.score ?? 0) < (b.score ?? 0) ? a : b);
+          const high = face.reduce((a,b) => (a.score ?? 0) > (b.score ?? 0) ? a : b);
+          const color = (z: number) => z < 9 ? '#417fb4' : z < 16 ? '#e3b84f' : orange;
+          const gradient = ctx.createLinearGradient(...low.xy, ...high.xy);
+          gradient.addColorStop(0, low.score === undefined ? 'transparent' : color(low.score));
+          gradient.addColorStop(1, color(high.score!));
+          ctx.fillStyle = low.score === high.score ? color(high.score!) : gradient;
+          ctx.globalAlpha = scores.length === 4 ? .92 : .36;
           ctx.fill();
-          ctx.strokeStyle = grid;
-          ctx.stroke();
-          for (let level = 5; level < score; level += 5) {
-            const t = 1 - level / score;
-            line(project(x + t*a[0], y + t*a[1], level), project(x + t*b[0], y + t*b[1], level));
-          }
+          ctx.globalAlpha = 1;
         }
+        ctx.strokeStyle = scores.length ? 'rgba(255,255,255,.6)' : grid;
+        ctx.stroke();
       }
+    }
+    // A single row or column still forms a connected profile.
+    if (assets.length === 1 || threats.length === 1) {
+      for (let x = 1; x < assets.length; x++) line(vertex(x-1,0).xy, vertex(x,0).xy, ink);
+      for (let y = 1; y < threats.length; y++) line(vertex(0,y-1).xy, vertex(0,y).xy, ink);
+    }
+    for (const point of points.sort((a, b) => a.base[1] - b.base[1])) {
+      const { x, y, index, active, score } = point;
+      const top = project(x, y, score ?? 0);
       ctx.beginPath();
       ctx.arc(...top, active ? 5 : 3, 0, Math.PI * 2);
       ctx.fillStyle = score === null ? styles.backgroundColor : orange;
@@ -164,18 +225,17 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
   picker.addEventListener('change', selectScenario);
   canvas.addEventListener('click', event => {
     const nearest = targets.map(target => ({
-      ...target, distance: Math.hypot(target.x - event.offsetX, target.y - event.offsetY),
+      ...target, distance: Math.hypot(target.x * zoom - event.offsetX, target.y * zoom - event.offsetY),
     })).sort((a,b) => a.distance - b.distance)[0];
     if (nearest && nearest.distance < 18) {
       picker.selectedIndex = nearest.index;
       selectScenario();
     }
   });
-  new ResizeObserver(draw).observe(canvas);
+  new ResizeObserver(draw).observe(viewport);
   return (answers: FormData, focusId?: string) => {
     const previous = focusId ?? picker.value;
     items = scenarios(answers);
-    canvas.style.minWidth = Math.max(320, 160 + items.length * 26) + 'px';
     picker.replaceChildren(...items.map(({ asset, tipo, id, score }) => {
       return new Option(`${asset.nombre} · ${tipo} · ${score ?? 'Por valorar'}`, id);
     }));

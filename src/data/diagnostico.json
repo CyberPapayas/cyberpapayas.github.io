@@ -79,6 +79,13 @@
         "Desarrollar proyectos en equipos y cuentas que administro"
       ],
       "contextos": []
+    },
+    "Dueño/a de tienda de barrio o café": {
+      "equipo": false,
+      "actividades": [
+        "Registrar ventas en una caja o aplicación"
+      ],
+      "contextos": []
     }
   },
   "actividades": {
@@ -139,6 +146,15 @@
     ],
     "Usar claves SSH para acceder a repositorios": [
       "claves-ssh"
+    ],
+    "Ofrecer conexión a clientes en el local": [
+      "lan-local"
+    ],
+    "Registrar ventas en una caja o aplicación": [
+      "caja-local"
+    ],
+    "Recibir pedidos con teléfonos o direcciones de entrega": [
+      "pedidos-local"
     ]
   },
   "contextos": {
@@ -448,6 +464,39 @@
       "cuidado": "Revisa las claves autorizadas en el servicio donde alojas el código. Retira las desconocidas o que ya no necesites.",
       "revision": "Compara las claves autorizadas con tus equipos actuales.",
       "respuesta": "Revoca la clave afectada, revisa la actividad del repositorio y coordina la revisión con su responsable."
+    },
+    {
+      "id": "lan-local",
+      "nombre": "Red local del negocio (LAN y Wi-Fi)",
+      "tipoAmenaza": "Acceso desde la red de visitas",
+      "amenaza": "Un dispositivo conectado como visitante podría alcanzar equipos internos del negocio.",
+      "pregunta": "¿La red de visitas tiene bloqueado el acceso a los equipos internos y a la administración del router?",
+      "debilidad": "Red de visitas con acceso a la LAN interna",
+      "cuidado": "Activa una red de invitados con acceso solo a internet. Conecta la caja y los equipos internos a la red privada. Si el router no ofrece aislamiento, consulta al proveedor antes de compartir la conexión del negocio.",
+      "revision": "Revisa que el acceso a la red local esté desactivado para invitados; un nombre Wi-Fi distinto por sí solo no lo garantiza.",
+      "respuesta": "Suspende el acceso de visitas mientras revisas la configuración con quien administra la red."
+    },
+    {
+      "id": "caja-local",
+      "nombre": "Caja y sistema de ventas",
+      "tipoAmenaza": "Cambios sin autorización",
+      "amenaza": "Alguien con el acceso de caja podría modificar precios o autorizar devoluciones.",
+      "pregunta": "¿La cuenta de uso diario de la caja limita los cambios de precios, devoluciones y administración según la función?",
+      "debilidad": "Uso diario de la caja con permisos excesivos",
+      "cuidado": "Usa el perfil de cajero durante la atención y reserva los permisos de administración para quien gestiona el negocio. Bloquea la sesión al dejar el puesto.",
+      "revision": "Revisa qué operaciones permite la cuenta usada en el mostrador.",
+      "respuesta": "Revisa las operaciones recientes con el responsable de caja y retira accesos que ya no correspondan."
+    },
+    {
+      "id": "pedidos-local",
+      "nombre": "Pedidos y datos de entrega",
+      "tipoAmenaza": "Divulgación",
+      "amenaza": "Un registro de pedidos accesible a terceros podría revelar teléfonos y domicilios de clientes.",
+      "pregunta": "¿Limitas quién puede consultar los datos de entrega y revisas cuándo dejan de ser necesarios?",
+      "debilidad": "Datos de entrega disponibles más allá de su uso",
+      "cuidado": "Recoge solo los datos necesarios para la entrega. Limita el acceso a quienes gestionan el pedido y establece cuándo retirar las copias que ya no necesitas.",
+      "revision": "Revisa dónde quedan copias de un pedido después de entregarlo.",
+      "respuesta": "Restringe el acceso y determina qué pedidos y personas pudieron verse afectados."
     }
   ]
 }

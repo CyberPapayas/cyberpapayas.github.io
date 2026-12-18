@@ -635,5 +635,77 @@
       "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/reviewing-your-ssh-keys"
     ],
     "status": "draft"
+  },
+  {
+    "id": "CDW-027",
+    "title": "Red de visitas con acceso a la LAN interna",
+    "description": "Un dispositivo conectado como visitante podría alcanzar equipos internos del negocio.",
+    "category": "Pequeño comercio",
+    "assetIds": [
+      "lan-local"
+    ],
+    "controlIds": [
+      "CDC-036"
+    ],
+    "scenarioIds": [
+      "lan-local"
+    ],
+    "assessment": {
+      "controlId": "lan-local",
+      "question": "¿La red de visitas tiene bloqueado el acceso a los equipos internos y a la administración del router?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-028",
+    "title": "Uso diario de la caja con permisos excesivos",
+    "description": "Alguien con el acceso de caja podría modificar precios o autorizar devoluciones.",
+    "category": "Pequeño comercio",
+    "assetIds": [
+      "caja-local"
+    ],
+    "controlIds": [
+      "CDC-037"
+    ],
+    "scenarioIds": [
+      "caja-local"
+    ],
+    "assessment": {
+      "controlId": "caja-local",
+      "question": "¿La cuenta de uso diario de la caja limita los cambios de precios, devoluciones y administración según la función?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "CDW-029",
+    "title": "Datos de entrega disponibles más allá de su uso",
+    "description": "Un registro de pedidos accesible a terceros podría revelar teléfonos y domicilios de clientes.",
+    "category": "Pequeño comercio",
+    "assetIds": [
+      "pedidos-local"
+    ],
+    "controlIds": [
+      "CDC-038"
+    ],
+    "scenarioIds": [
+      "pedidos-local"
+    ],
+    "assessment": {
+      "controlId": "pedidos-local",
+      "question": "¿Limitas quién puede consultar los datos de entrega y revisas cuándo dejan de ser necesarios?",
+      "exposureAnswer": "No"
+    },
+    "references": [
+      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+    ],
+    "status": "draft"
   }
 ]

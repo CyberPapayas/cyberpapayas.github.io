@@ -10,9 +10,9 @@ const levels = [
   { title: '¿En qué condiciones las realizas?', options: Object.keys(data.contextos) },
 ];
 const ratings = ['No sé', '1', '2', '3', '4', '5'];
-const profiles = ['📣', '🎙️', '🏢', '🤝', '🏛️', '👤', '💻'];
+const profiles = ['📣', '🎙️', '🏢', '🤝', '🏛️', '👤', '💻', '🏪'];
 const icons: Record<string, string> = {
-  demo: '🖥️', 'entorno-remoto': '💻', 'claves-ssh': '🔑', equipo: '🔑', linea: '📞', mensajes: '💬', nube: '☁️', conexion: '🌐',
+  'lan-local': '📶', 'caja-local': '🧾', 'pedidos-local': '📦', demo: '🖥️', 'entorno-remoto': '💻', 'claves-ssh': '🔑', equipo: '🔑', linea: '📞', mensajes: '💬', nube: '☁️', conexion: '🌐',
   programas: '💻', correo: '📧', movil: '📱', dinero: '💳', fuentes: '🛡️',
   archivos: '📂', material: '📷', ubicacion: '📍', redes: '📢',
 };
@@ -29,12 +29,15 @@ const icons: Record<string, string> = {
   <div class="risk-panel">
   <details open id="risk-map">
     <summary>Mapa de riesgos <output></output></summary>
+    <div class="map-zoom" role="group" aria-label="Zoom del mapa">
+      <button type="button" data-zoom="reset" aria-label="Restablecer vista" title="Restablecer vista"><span aria-hidden="true">↺</span></button>
+    </div>
     <div class="plot" tabindex="0" role="region" aria-label="Mapa de riesgos por activo y amenaza">
       <canvas aria-label="X: activos. Y: amenazas. Z: riesgo de 1 a 25. Usa la lista para consultar cada punto."></canvas>
     </div>
   </details>
   <div id="risk-controls">
-    <div class="key">○ Por valorar &nbsp; ● Valorado · Impacto × probabilidad (1–25)</div>
+    <div class="key">○ Por valorar &nbsp; ● Valorado · Altura = impacto × probabilidad (1–25). Las caras tenues tienen vértices sin valoración.</div>
     <select hidden aria-label="Consultar activo, amenaza y riesgo"></select>
     <p></p>
   </div>
@@ -116,6 +119,16 @@ const icons: Record<string, string> = {
         {catalog.afectados.map((label, i) => <label><input type="checkbox" name="affected" value={i} />{label}</label>)}
         <p>Opcional. Puedes continuar si no sabes.</p>
       </fieldset>
+      <p><label for="budget">¿Qué presupuesto tienes para protegerte?</label>
+        <select id="budget" name="budget">
+          <option value="">No sé / Prefiero no responder</option>
+          <option value="0">Sin presupuesto</option>
+          <option value="1">Presupuesto muy limitado</option>
+          <option value="2">Presupuesto bajo</option>
+          <option value="3">Presupuesto moderado</option>
+          <option value="4">Presupuesto flexible</option>
+        </select>
+      </p>
       <fieldset><legend>¿Qué recursos puedes dedicar a protegerte?</legend>
         {catalog.recursos.map((label, i) => <label><input type="checkbox" name="resource" value={i} />{label}</label>)}
         <p>Opcional. Puedes continuar si no sabes.</p>
@@ -328,9 +341,16 @@ const icons: Record<string, string> = {
       answers.getAll('level' + index)).join(' · ');
     results.replaceChildren();
     const support = answers.getAll('support').map(i => catalog.apoyos[Number(i)]);
+    const budgetAnswer = answers.get('budget');
+    const budget = budgetAnswer ? Number(budgetAnswer) : null;
+    const fitsBudget = (measure: typeof measures[number]) => budget === null || measure.minimumBudget <= budget;
     const resources = answers.getAll('resource').map(i => catalog.recursos[Number(i)]);
     const plan = form.querySelector<HTMLElement>('#response-plan')!;
     plan.replaceChildren();
+    if (budget !== null) {
+      const labels = ["Sin presupuesto","Presupuesto muy limitado","Presupuesto bajo","Presupuesto moderado","Presupuesto flexible"];
+      addLine(plan, 'Presupuesto', labels[budget]);
+    }
     if (resources.length) addLine(plan, 'Recursos disponibles', resources.join(' · '));
     if (answers.getAll('resource').includes('0')) addLine(plan, 'Por dónde empezar', 'Elige una medida de la primera tarjeta y deja las demás para otro momento.');
     if (support.length) addLine(plan, 'A quién acudir', support.join(' · '));
@@ -348,20 +368,20 @@ const icons: Record<string, string> = {
       addLine(article, 'Posible situación', entry.situacion);
       if ('actor' in entry) addLine(article, 'Adversario potencial', catalog.actores[Number(entry.actor)]);
       if ('impacto' in entry) addLine(article, 'Posibles consecuencias', String(entry.impacto));
-      const thirdParties: Record<string,string[]> = { demo:['1','3'], 'entorno-remoto':['1','3'], 'claves-ssh':['1','3'], fuentes:['2'], material:['1','2','3'], archivos:['1','2','3'], equipo:['1','3'], dinero:['0','1','3'], redes:['1','2','3'], ubicacion:['0','1','2'], mensajes:['0','1','2','3'], nube:['0','1','2','3'], correo:['0','1','2','3'], movil:['0','1','2','3'], linea:['0','1'], conexion:['1','2'], programas:['1'] };
+      const thirdParties: Record<string,string[]> = { 'lan-local':['1','3'], 'caja-local':['1','3'], 'pedidos-local':['1','3'], demo:['1','3'], 'entorno-remoto':['1','3'], 'claves-ssh':['1','3'], fuentes:['2'], material:['1','2','3'], archivos:['1','2','3'], equipo:['1','3'], dinero:['0','1','3'], redes:['1','2','3'], ubicacion:['0','1','2'], mensajes:['0','1','2','3'], nube:['0','1','2','3'], correo:['0','1','2','3'], movil:['0','1','2','3'], linea:['0','1'], conexion:['1','2'], programas:['1'] };
       const affected = answers.getAll('affected').filter(i => thirdParties[asset.id]?.includes(String(i))).map(i => catalog.afectados[Number(i)]);
       if (affected.length) addLine(article, 'Personas a tener en cuenta', affected.join(' · '));
       const stateMeasure = 'cdc' in entry ? measures.find(m => m.id === entry.cdc) : undefined;
       const selectedChecks = checks(asset, answers).filter(({control}) => !('control' in entry) || !entry.control || entry.control === control.id);
       const actionIds = selectedChecks.filter(c => c.answer !== 'Sí').flatMap(({control}) => weaknesses.find(w => w.assessment.controlId === control.id)?.controlIds ?? []);
       const options = stateMeasure ? [stateMeasure] : [...new Set(actionIds)].map(id => measures.find(m => m.id === id)!).filter(Boolean);
-      const first = options[0];
+      const first = options.filter(fitsBudget).sort((a, b) => a.minimumBudget - b.minimumBudget)[0];
       if (first) {
         if (answers.getAll('resource').includes('0')) addLine(article, 'Primer paso', first.review);
         if (answers.getAll('resource').includes('1')) addLine(article, 'Para dedicar más tiempo', first.action + ' Después, comprueba el resultado. ' + first.review);
         if (answers.getAll('resource').includes('2')) addLine(article, 'Con asistencia técnica', 'Pide acompañamiento para esta medida: ' + first.title + '. Comprueben juntos el resultado.');
       }
-      if (stateMeasure) addLine(article, 'Qué hacer', stateMeasure.action);
+      if (stateMeasure && fitsBudget(stateMeasure)) addLine(article, 'Qué hacer', stateMeasure.action);
       const response = selectedChecks[0]?.control.respuesta ?? asset.respuesta;
       if (support.includes(catalog.apoyos[0])) addLine(article,'Con alguien de confianza','Si ocurre esta situación, acuerden por un canal seguro cómo realizar este paso: ' + response);
       if (support.includes(catalog.apoyos[1])) addLine(article,'Con tu equipo','Si detectas indicios, pide al equipo revisar el alcance en ' + asset.nombre + ' y coordinar esta respuesta: ' + response);
@@ -383,7 +403,8 @@ const icons: Record<string, string> = {
           else addLine(section, 'Por confirmar', control.pregunta);
           for (const id of weaknesses.find(w => w.assessment.controlId === control.id)?.controlIds ?? []) {
             const measure = measures.find(m => m.id === id);
-            if (measure) addLine(section, 'Qué hacer', measure.action);
+            if (measure && fitsBudget(measure)) addLine(section, 'Qué hacer', measure.action);
+            else if (measure) addLine(section, 'Si puedes ampliar el presupuesto', measure.action);
           }
         }
         if (control.id === 'phishing' && answers.has('signal')) {
@@ -421,7 +442,8 @@ const icons: Record<string, string> = {
       const compact = brief() && !!form.querySelector('[name=asset]:checked');
       for (const label of form.querySelectorAll<HTMLElement>('.resource')) {
         const devResource = ['demo','entorno-remoto','claves-ssh'].includes(label.querySelector('input')!.value);
-        label.hidden = compact && !label.querySelector('input:checked') && !(devResource && answers.getAll('level0').includes('Programador/a independiente'));
+        const shopResource = ['lan-local','caja-local','pedidos-local'].includes(label.querySelector('input')!.value) && answers.getAll('level0').includes('Dueño/a de tienda de barrio o café');
+        label.hidden = compact && !shopResource && !label.querySelector('input:checked') && !(devResource && answers.getAll('level0').includes('Programador/a independiente'));
       }
       moreAssets.hidden = !form.querySelector('.resource[hidden]');
     }
@@ -524,7 +546,11 @@ const icons: Record<string, string> = {
   #risk-map:not([open]) + #risk-controls { display: none; }
   summary { cursor: pointer; padding-block: .75rem; font-weight: var(--weight-subheading); }
   output { font: 400 .75rem var(--font-mono); color: var(--papaya-bg); margin-inline-start: .4rem; }
-  .plot { overflow-x: auto; }
+  .plot { overflow: auto; max-height: 55vh; }
+  .map-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .map-zoom { justify-content: flex-end; }
+  .map-zoom button { min-width: 2.8rem; background: transparent; border: 0; color: inherit; font-size: 1.5rem; }
+  @media print { .map-zoom { display: none; } }
   canvas { display: block; width: 100%; height: 335px; }
   .key { font: 400 .75rem/1.4 var(--font-mono); }
   #assessment :global(.scenario-selected) {
