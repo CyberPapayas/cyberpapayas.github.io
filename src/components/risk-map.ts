@@ -85,6 +85,8 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
     else setZoom(zoom + (event.key === '-' ? -.25 : .25));
   });
 
+  const flatView = container.querySelector<HTMLInputElement>('[data-flat-view]')!;
+  flatView.addEventListener('change', draw);
   function draw() {
     if (!viewport.clientWidth) return;
     const width = Math.max(viewport.clientWidth, 320, 160 + items.length * 26);
@@ -108,6 +110,7 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
     const rise = height - depth - 120;
     type Point = [number, number];
     function project(x: number, y: number, z = 0): Point {
+      if (flatView.checked) return [40 + span * x / cols, height - 88 - (height - 125) * y / rows];
       return [40 + span * (.72 * x / cols + .28 * y / rows),
         height - 88 - depth * (.24 * (1 - x / cols) + .76 * y / rows) - rise * z / 25];
     }
@@ -127,6 +130,7 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
     ctx.textBaseline = 'middle';
     for (let x = 0; x <= cols; x++) line(project(x, 0), project(x, rows));
     for (let y = 0; y <= rows; y++) line(project(0, y), project(cols, y));
+    if (!flatView.checked) {
     for (const z of [0, 5, 10, 15, 20, 25]) {
       line(project(0, 0, z), project(0, rows, z));
       line(project(0, rows, z), project(cols, rows, z));
@@ -134,6 +138,7 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
     }
     for (const [x, y] of [[0, 0], [0, rows], [cols, rows]]) line(project(x, y), project(x, y, 25));
     label('Z · Riesgo', [43, 12], orange);
+    }
     label('X · Activos', [40 + span * .36, height - 12], orange);
     label('Y · Amenazas', [width - 65, project(cols, rows)[1] - 20], orange);
     ctx.font = '12px sans-serif';
@@ -172,7 +177,7 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
       return { xy: project(x, y, score ?? 0), score };
     }
     // Unrated intersections anchor the wireframe; only measured faces receive a solid fill.
-    for (let y = threats.length - 2; y >= 0; y--) {
+    for (let y = threats.length - 2; !flatView.checked && y >= 0; y--) {
       for (let x = 0; x < assets.length - 1; x++) {
         const face = [vertex(x,y), vertex(x+1,y), vertex(x+1,y+1), vertex(x,y+1)];
         const scores = face.flatMap(v => v.score === undefined ? [] : [v.score]);
@@ -180,7 +185,7 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
         ctx.moveTo(...face[0].xy);
         for (const v of face.slice(1)) ctx.lineTo(...v.xy);
         ctx.closePath();
-        if (scores.length) {
+        if (scores.length && !flatView.checked) {
           const low = face.reduce((a,b) => (a.score ?? 0) < (b.score ?? 0) ? a : b);
           const high = face.reduce((a,b) => (a.score ?? 0) > (b.score ?? 0) ? a : b);
           const color = (z: number) => z < 9 ? '#417fb4' : z < 16 ? '#e3b84f' : orange;
@@ -205,8 +210,8 @@ export function setupMap(container: HTMLElement, controls: HTMLElement, onSelect
       const { x, y, index, active, score } = point;
       const top = project(x, y, score ?? 0);
       ctx.beginPath();
-      ctx.arc(...top, active ? 5 : 3, 0, Math.PI * 2);
-      ctx.fillStyle = score === null ? styles.backgroundColor : orange;
+      ctx.arc(...top, active ? 6 : flatView.checked && score !== null ? 4.5 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = score === null ? styles.backgroundColor : flatView.checked ? styles.getPropertyValue("--priority-" + Math.ceil(score / 5)).trim() : orange;
       ctx.fill();
       ctx.strokeStyle = active ? orange : ink;
       ctx.stroke();

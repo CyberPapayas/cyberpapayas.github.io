@@ -8,7 +8,8 @@
       "diagnostico.json#/controles/0"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-002",
@@ -19,7 +20,8 @@
       "diagnostico.json#/controles/1"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-003",
@@ -30,7 +32,8 @@
       "diagnostico.json#/controles/2"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-004",
@@ -41,7 +44,8 @@
       "diagnostico.json#/controles/3"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-005",
@@ -52,7 +56,8 @@
       "diagnostico.json#/controles/4"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-006",
@@ -63,7 +68,8 @@
       "diagnostico.json#/controles/5"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-007",
@@ -74,7 +80,8 @@
       "diagnostico.json#/controles/6"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-008",
@@ -85,7 +92,8 @@
       "diagnostico.json#/controles/7"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-009",
@@ -96,7 +104,8 @@
       "diagnostico.json#/controles/8"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-010",
@@ -107,7 +116,8 @@
       "diagnostico.json#/activos/0"
     ],
     "status": "draft",
-    "minimumBudget": 2
+    "minimumBudget": 2,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-011",
@@ -118,7 +128,8 @@
       "diagnostico.json#/activos/1"
     ],
     "status": "draft",
-    "minimumBudget": 1
+    "minimumBudget": 1,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-012",
@@ -129,7 +140,8 @@
       "diagnostico.json#/activos/2"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-013",
@@ -140,7 +152,8 @@
       "diagnostico.json#/activos/3"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-014",
@@ -151,7 +164,8 @@
       "diagnostico.json#/activos/4"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-015",
@@ -162,7 +176,8 @@
       "diagnostico.json#/activos/5"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-016",
@@ -173,7 +188,8 @@
       "diagnostico.json#/activos/6"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-017",
@@ -184,7 +200,8 @@
       "diagnostico.json#/activos/7"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-018",
@@ -195,7 +212,8 @@
       "diagnostico.json#/activos/8"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-019",
@@ -206,7 +224,8 @@
       "diagnostico.json#/activos/9"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-020",
@@ -217,7 +236,8 @@
       "diagnostico.json#/activos/10"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-021",
@@ -228,7 +248,8 @@
       "diagnostico.json#/activos/11"
     ],
     "status": "draft",
-    "minimumBudget": 1
+    "minimumBudget": 1,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-022",
@@ -239,7 +260,8 @@
       "diagnostico.json#/activos/12"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-023",
@@ -250,7 +272,8 @@
       "diagnostico.json#/activos/13"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-024",
@@ -261,7 +284,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-025",
@@ -272,7 +296,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-026",
@@ -283,7 +308,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-027",
@@ -294,7 +320,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-028",
@@ -305,7 +332,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-029",
@@ -316,7 +344,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-030",
@@ -327,7 +356,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-031",
@@ -338,7 +368,8 @@
       "https://securityinabox.org/es/"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-032",
@@ -349,7 +380,8 @@
       "https://haveibeenpwned.com/FAQs"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": "https://haveibeenpwned.com/FAQs"
   },
   {
     "id": "CDC-033",
@@ -360,7 +392,8 @@
       "https://code.visualstudio.com/docs/debugtest/port-forwarding"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-034",
@@ -371,7 +404,8 @@
       "https://code.visualstudio.com/docs/remote/tunnels"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-035",
@@ -382,7 +416,8 @@
       "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/reviewing-your-ssh-keys"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-036",
@@ -393,7 +428,8 @@
       "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-037",
@@ -404,7 +440,8 @@
       "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   },
   {
     "id": "CDC-038",
@@ -415,6 +452,7 @@
       "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
     ],
     "status": "draft",
-    "minimumBudget": 0
+    "minimumBudget": 0,
+    "awarenessUrl": null
   }
 ]

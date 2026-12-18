@@ -22,6 +22,13 @@ const icons: Record<string, string> = {
     <p id="progress" aria-live="polite"></p>
     <button type="button" id="clear">Borrar y salir</button>
   </div>
+  <div class="transfer">
+    <button type="button" id="export-yaml">Descargar YAML</button>
+    <button type="button" id="import-yaml">Cargar YAML</button>
+    <input type="file" hidden id="yaml-file" accept=".yaml,.yml,application/yaml,text/yaml" />
+    <small>El archivo contiene tus respuestas. Al cargarlo, sustituye el diagnóstico actual.</small>
+    <span role="status" id="yaml-status"></span>
+  </div>
   <ol class="track">
     {['Perfil', 'Exposición', 'Riesgos', 'Manual'].map(label => <li>{label}</li>)}
   </ol>
@@ -29,7 +36,8 @@ const icons: Record<string, string> = {
   <div class="risk-panel">
   <details open id="risk-map">
     <summary>Mapa de riesgos <output></output></summary>
-    <div class="map-zoom" role="group" aria-label="Zoom del mapa">
+    <div class="map-zoom" role="group" aria-label="Vista del mapa">
+      <label class="vertex-switch"><input type="checkbox" role="switch" data-flat-view aria-label="Vista 2D" /> 2D</label>
       <button type="button" data-zoom="reset" aria-label="Restablecer vista" title="Restablecer vista"><span aria-hidden="true">↺</span></button>
     </div>
     <div class="plot" tabindex="0" role="region" aria-label="Mapa de riesgos por activo y amenaza">
@@ -37,7 +45,7 @@ const icons: Record<string, string> = {
     </div>
   </details>
   <div id="risk-controls">
-    <div class="key">○ Por valorar &nbsp; ● Valorado · Altura = impacto × probabilidad (1–25). Las caras tenues tienen vértices sin valoración.</div>
+    <div class="key">○ Por valorar &nbsp; ● Valorado · Riesgo = impacto × probabilidad (1–25). En 2D el color indica la prioridad; en 3D la altura indica el riesgo.</div>
     <select hidden aria-label="Consultar activo, amenaza y riesgo"></select>
     <p></p>
   </div>
@@ -51,6 +59,7 @@ const icons: Record<string, string> = {
           ['basic', '🌱', 'Estoy empezando', 'Revisar lo esencial de mis cuentas y dispositivos.'],
           ['medium', '🧭', 'Tengo experiencia', 'Ajustar las actividades y revisar más medidas de protección.'],
           ['advanced', '🛠️', 'Tengo conocimientos técnicos', 'Revisar todos los recursos y controles disponibles.'],
+          ['guided', '🤝', 'Tengo al lado un CyberPapayólogo', 'Una persona que conoce de ciberseguridad me acompaña para hacer el diagnóstico completo, por ejemplo en un taller de mi ONG o colectivo.'],
           ['unknown', '❔', 'No sé', 'Comenzar con el recorrido breve.'],
         ].map(([value, icon, title, hint]) => (
           <label><input type="radio" name="experience" value={value} checked={value === 'unknown'} />
@@ -336,6 +345,17 @@ const icons: Record<string, string> = {
     parent.append(line);
   }
 
+  function addMeasure(parent: HTMLElement, label: string, measure: typeof measures[number]) {
+    addLine(parent, label, measure.action);
+    const url = measure.awarenessUrl;
+    if (!url || !/^(?:\/blog\/|https?:\/\/)/i.test(url)) return;
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = 'Leer la explicación';
+    link.setAttribute('aria-label', 'Leer la explicación: ' + measure.title);
+    parent.lastElementChild?.append(' ', link);
+  }
+
   function manual(answers: FormData) {
     form.querySelector('#profile')!.textContent = (brief() ? [0, 1] : [0, 1, 2, 3]).flatMap(index =>
       answers.getAll('level' + index)).join(' · ');
@@ -381,7 +401,7 @@ const icons: Record<string, string> = {
         if (answers.getAll('resource').includes('1')) addLine(article, 'Para dedicar más tiempo', first.action + ' Después, comprueba el resultado. ' + first.review);
         if (answers.getAll('resource').includes('2')) addLine(article, 'Con asistencia técnica', 'Pide acompañamiento para esta medida: ' + first.title + '. Comprueben juntos el resultado.');
       }
-      if (stateMeasure && fitsBudget(stateMeasure)) addLine(article, 'Qué hacer', stateMeasure.action);
+      if (stateMeasure && fitsBudget(stateMeasure)) addMeasure(article, 'Qué hacer', stateMeasure);
       const response = selectedChecks[0]?.control.respuesta ?? asset.respuesta;
       if (support.includes(catalog.apoyos[0])) addLine(article,'Con alguien de confianza','Si ocurre esta situación, acuerden por un canal seguro cómo realizar este paso: ' + response);
       if (support.includes(catalog.apoyos[1])) addLine(article,'Con tu equipo','Si detectas indicios, pide al equipo revisar el alcance en ' + asset.nombre + ' y coordinar esta respuesta: ' + response);
@@ -403,8 +423,8 @@ const icons: Record<string, string> = {
           else addLine(section, 'Por confirmar', control.pregunta);
           for (const id of weaknesses.find(w => w.assessment.controlId === control.id)?.controlIds ?? []) {
             const measure = measures.find(m => m.id === id);
-            if (measure && fitsBudget(measure)) addLine(section, 'Qué hacer', measure.action);
-            else if (measure) addLine(section, 'Si puedes ampliar el presupuesto', measure.action);
+            if (measure && fitsBudget(measure)) addMeasure(section, 'Qué hacer', measure);
+            else if (measure) addMeasure(section, 'Si puedes ampliar el presupuesto', measure);
           }
         }
         if (control.id === 'phishing' && answers.has('signal')) {
@@ -425,7 +445,7 @@ const icons: Record<string, string> = {
     if (index === 5) {
       const level = new FormData(form).get('experience');
       const optional = data.controles.filter(control => {
-        if (level === 'advanced') return false;
+        if (level === 'advanced' || level === 'guided') return false;
         if (level === 'medium') return ['llamadas', 'residencia'].includes(control.id);
         return !['mfa', 'recuperacion', 'phishing'].includes(control.id);
       });
@@ -481,6 +501,66 @@ const icons: Record<string, string> = {
     root.scrollIntoView();
   }
 
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input[name],select[name]'));
+  const status = root.querySelector<HTMLElement>('#yaml-status')!;
+  const fileInput = root.querySelector<HTMLInputElement>('#yaml-file')!;
+  const isChoice = (f: HTMLInputElement | HTMLSelectElement) => f instanceof HTMLInputElement && ['checkbox','radio'].includes(f.type);
+  const choiceKey = (f: HTMLInputElement) => JSON.stringify([f.name, f.value]);
+  root.querySelector('#export-yaml')!.addEventListener('click', async () => {
+    const { stringify } = await import('yaml');
+    const respuestas: Record<string,string[]> = Object.create(null);
+    for (const f of fields) {
+      const values = respuestas[f.name] ??= [];
+      if (!isChoice(f) || (f as HTMLInputElement).checked) values.push(f.value);
+    }
+    const yaml = stringify({ formato: 'cyberpapayas-diagnostico', version: 1, paso: current, respuestas,
+      ajustesManuales: Array.from(edited, choiceKey) });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([yaml], {type:'application/yaml;charset=utf-8'}));
+    link.download = 'diagnostico-digital.yaml';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+  root.querySelector('#import-yaml')!.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 512000) throw Error();
+      const { parse } = await import('yaml');
+      const doc = parse(await file.text(), {maxAliasCount: 0});
+      if (doc?.formato !== 'cyberpapayas-diagnostico' || doc.version !== 1 ||
+          !Number.isInteger(doc.paso) || doc.paso < -1 || doc.paso > 7 ||
+          !doc.respuestas || typeof doc.respuestas !== 'object' || Array.isArray(doc.respuestas) ||
+          !Array.isArray(doc.ajustesManuales)) throw Error();
+      const names = new Set(fields.map(f => f.name));
+      if (Object.keys(doc.respuestas).some(name => !names.has(name))) throw Error();
+      for (const name of names) {
+        const group = fields.filter(f => f.name === name);
+        const field = group[0];
+        const values = doc.respuestas[name];
+        if (!Array.isArray(values) || new Set(values).size !== values.length ||
+            (field.type !== 'checkbox' && values.length !== 1)) throw Error();
+        const allowed = field.type === 'range' ? ['0','1','2','3','4','5'] :
+          field instanceof HTMLSelectElement ? Array.from(field.options, o => o.value) : group.map(f => f.value);
+        if (values.some(v => !allowed.includes(v))) throw Error();
+      }
+      edited.clear();
+      for (const f of fields) {
+        const values = doc.respuestas[f.name];
+        if (f instanceof HTMLInputElement && isChoice(f)) {
+          f.checked = values.includes(f.value);
+          if (doc.ajustesManuales.includes(choiceKey(f))) edited.add(f);
+        } else f.value = values[0];
+        if (f instanceof HTMLInputElement && f.type === 'range') syncRating(f);
+      }
+      show(5);
+      show(doc.paso);
+      status.textContent = 'Diagnóstico cargado.';
+    } catch {
+      status.textContent = 'No se pudo cargar. Elige un YAML exportado por esta versión del diagnóstico.';
+    } finally { fileInput.value = ''; }
+  });
   begin.hidden = false;
   begin.addEventListener('click', () => {
     welcome.hidden = true;
@@ -532,7 +612,7 @@ const icons: Record<string, string> = {
 </script>
 
 <style>
-  #assessment { margin: auto; scroll-margin-top: 1rem; }
+  #assessment { --priority-1: #dff2df; --priority-2: #eaf1ca; --priority-3: #fff0b8; --priority-4: #ffdfbf; --priority-5: #f6c6c3; margin: auto; scroll-margin-top: 1rem; }
   .workspace { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
   .risk-panel {
     position: sticky;
@@ -548,6 +628,7 @@ const icons: Record<string, string> = {
   output { font: 400 .75rem var(--font-mono); color: var(--papaya-bg); margin-inline-start: .4rem; }
   .plot { overflow: auto; max-height: 55vh; }
   .map-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .map-zoom .vertex-switch { background: transparent; color: inherit; border: 0; margin-right: auto; align-items: center; }
   .map-zoom { justify-content: flex-end; }
   .map-zoom button { min-width: 2.8rem; background: transparent; border: 0; color: inherit; font-size: 1.5rem; }
   @media print { .map-zoom { display: none; } }
@@ -572,6 +653,7 @@ const icons: Record<string, string> = {
     form { grid-column: 1; grid-row: 1; }
     canvas { height: clamp(350px, 44vh, 420px); }
   }
+  .transfer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
   .toolbar, .track, .actions { display: flex; align-items: center; justify-content: space-between; }
   .toolbar, .track { font: 400 clamp(.73rem, 2.6vw, .9rem)/1.4 var(--font-mono); }
   .track { padding: 0; list-style: none; margin: .75rem 0 2rem; gap: .25rem; }
@@ -596,11 +678,11 @@ const icons: Record<string, string> = {
   #results :global(.priority--pending) { background: #f3f3f3; }
   .priority-scale { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
   .priority-scale li { display: inline-block; padding: .3rem .5rem; border: 1px solid #555; color: #20231f; font-size: .9rem; }
-  .priority--very-low, #results :global(.priority--very-low) { background: #dff2df; }
-  .priority--low, #results :global(.priority--low) { background: #eaf1ca; }
-  .priority--medium, #results :global(.priority--medium) { background: #fff0b8; }
-  .priority--high, #results :global(.priority--high) { background: #ffdfbf; }
-  .priority--very-high, #results :global(.priority--very-high) { background: #f6c6c3; }
+  .priority--very-low, #results :global(.priority--very-low) { background: var(--priority-1); }
+  .priority--low, #results :global(.priority--low) { background: var(--priority-2); }
+  .priority--medium, #results :global(.priority--medium) { background: var(--priority-3); }
+  .priority--high, #results :global(.priority--high) { background: var(--priority-4); }
+  .priority--very-high, #results :global(.priority--very-high) { background: var(--priority-5); }
   .options { display: grid; gap: .5rem; margin-block: 1.5rem; }
   label, button { cursor: pointer; min-height: 2.8rem; padding: .65rem; border: 1px solid var(--rule); }
   label { display: flex; align-items: baseline; gap: .5rem; }
@@ -639,7 +721,7 @@ const icons: Record<string, string> = {
     #risk-map { position: static; max-height: none; overflow: visible; print-color-adjust: exact; break-inside: avoid; margin-bottom: 1rem; }
     .risk-panel { position: static; max-height: none; overflow: visible; }
     #risk-controls select, #risk-controls p { display: none; }
-    .toolbar, .track, .actions { display: none; }
+    .transfer, .toolbar, .track, .actions { display: none; }
     #results { print-color-adjust: exact; }
     #results :global(section) { break-inside: avoid; }
     #results :global(h3) { break-after: avoid; }
