@@ -1,3 +1,4 @@
+import catalog from '../data/escenarios.json';
 import data from '../data/diagnostico.json';
 
 const assetLabels: Record<string, string> = {
@@ -7,16 +8,27 @@ const assetLabels: Record<string, string> = {
   ubicacion: 'Ubicación', redes: 'Redes',
 };
 
+export const definitions = data.activos.flatMap(asset => [
+  { id: asset.id, asset, tipo: asset.tipoAmenaza, situacion: asset.amenaza },
+  ...catalog.adicionales.filter(item => item.activo === asset.id).map(item => ({ ...item, asset })),
+]);
+
+export function relevant(entry: typeof definitions[number], answers: FormData) {
+  const actors = answers.getAll('actor');
+  return answers.getAll('asset').includes(entry.asset.id) &&
+    (!('actor' in entry) || !actors.length || actors.includes(String(entry.actor)));
+}
+
 export function scenarios(answers: FormData) {
-  const selected = new Set(answers.getAll('asset'));
-  return data.activos.filter(asset => selected.has(asset.id)).map(asset => {
-    const value = answers.get('value-' + asset.id);
-    const chance = answers.get('chance-' + asset.id);
+  return definitions.filter(entry => relevant(entry, answers)).map(entry => {
+    const { asset, id } = entry;
+    const value = answers.get('value-' + id);
+    const chance = answers.get('chance-' + id);
     const product = Number(value) * Number(chance);
     const score = product > 0 ? product : null;
     const controls = [asset, ...data.controles.filter(item => item.activo === asset.id)];
     const gaps = controls.filter(item => answers.get('care-' + item.id) === 'No').length;
-    return { asset, value, chance, score, gaps };
+    return { ...entry, value, chance, score, gaps };
   });
 }
 
@@ -41,9 +53,10 @@ export function setupMap(container: HTMLElement) {
     const orange = styles.getPropertyValue('--papaya-bg').trim();
     const ink = styles.color;
     const grid = 'rgba(255,255,255,.24)';
-    const threats = [...new Set(items.map(item => item.asset.tipoAmenaza))];
+    const threats = [...new Set(items.map(item => item.tipo))];
     const rows = Math.max(1, threats.length);
-    const cols = Math.max(1, items.length);
+    const assets = [...new Set(items.map(item => item.asset.id))];
+    const cols = Math.max(1, assets.length);
     const span = width - 160;
     const depth = Math.max(26 * rows, (height - 120) * .48);
     const rise = height - depth - 120;
@@ -81,23 +94,27 @@ export function setupMap(container: HTMLElement) {
     ctx.textAlign = 'left';
     threats.forEach((threat, row) => {
       const [x, y] = project(cols, row + .5);
-      const active = items[picker.selectedIndex]?.asset.tipoAmenaza === threat;
+      const active = items[picker.selectedIndex]?.tipo === threat;
       label(threat, [x + 10, y], active ? orange : ink);
     });
     ctx.textAlign = 'center';
     targets = [];
+    const labeled = new Set<string>();
     const points = items.map((item, index) => {
-      const row = threats.indexOf(item.asset.tipoAmenaza);
-      const x = index + .5;
+      const row = threats.indexOf(item.tipo);
+      const x = assets.indexOf(item.asset.id) + .5;
       const y = row + .5;
       const [tx, ty] = project(x, 0);
       const active = index === picker.selectedIndex;
+      if (!labeled.has(item.asset.id)) {
+      labeled.add(item.asset.id);
       ctx.save();
       ctx.translate(tx, ty + 9);
       ctx.rotate(-Math.PI / 3);
       ctx.textAlign = 'right';
-      label(assetLabels[item.asset.id] ?? item.asset.id, [0, 0], active ? orange : ink);
+      label(assetLabels[item.asset.id] ?? item.asset.id, [0, 0], items[picker.selectedIndex]?.asset.id === item.asset.id ? orange : ink);
       ctx.restore();
+      }
       return { ...item, index, x, y, active, base: project(x, y) };
     });
     for (const point of points.sort((a, b) => a.base[1] - b.base[1])) {
@@ -137,7 +154,7 @@ export function setupMap(container: HTMLElement) {
     }
     const current = points.find(point => point.active);
     detail.textContent = current
-      ? `${current.asset.tipoAmenaza} · ${current.score === null ? 'Por valorar' : current.score + ' de 25'}. ${current.asset.amenaza} · ${current.gaps} prácticas por revisar`
+      ? `${current.tipo} · ${current.score === null ? 'Por valorar' : current.score + ' de 25'}. ${current.situacion} · ${current.gaps} prácticas por revisar`
       : 'Al elegir perfiles o recursos aparecerán aquí los escenarios que puedes valorar.';
   }
   picker.addEventListener('change', draw);
@@ -155,11 +172,11 @@ export function setupMap(container: HTMLElement) {
     const previous = focusId ?? picker.value;
     items = scenarios(answers);
     canvas.style.minWidth = Math.max(320, 160 + items.length * 26) + 'px';
-    picker.replaceChildren(...items.map(({ asset, score }) => {
-      return new Option(`${asset.nombre} · ${asset.tipoAmenaza} · ${score ?? 'Por valorar'}`, asset.id);
+    picker.replaceChildren(...items.map(({ asset, tipo, id, score }) => {
+      return new Option(`${asset.nombre} · ${tipo} · ${score ?? 'Por valorar'}`, id);
     }));
     picker.hidden = !items.length;
-    if (items.some(item => item.asset.id === previous)) picker.value = previous;
+    if (items.some(item => item.id === previous)) picker.value = previous;
     summary.textContent = `${items.filter(item => item.score !== null).length} de ${items.length} riesgos valorados`;
     draw();
   };

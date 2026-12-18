@@ -1,5 +1,7 @@
 ---
 import data from '../data/diagnostico.json';
+import catalog from '../data/escenarios.json';
+import { definitions } from './risk-map';
 
 const levels = [
   { title: '¿Qué perfil te describe mejor?', options: Object.keys(data.perfiles) },
@@ -29,7 +31,7 @@ const icons: Record<string, string> = {
     <div class="plot" tabindex="0" role="region" aria-label="Mapa de riesgos por activo y amenaza">
       <canvas aria-label="X: activos. Y: amenazas. Z: riesgo de 1 a 25. Usa la lista para consultar cada punto."></canvas>
     </div>
-    <div class="key">○ Por valorar &nbsp; ● Importancia × probabilidad (1–25)</div>
+    <div class="key">○ Por valorar &nbsp; ● Impacto × probabilidad (1–25)</div>
     <select hidden aria-label="Consultar activo, amenaza y riesgo"></select>
     <p></p>
   </details>
@@ -61,6 +63,10 @@ const icons: Record<string, string> = {
             <label><input type={index === 1 ? 'radio' : 'checkbox'} name={`level${index}`} value={option} checked={option === 'No sé'} />{index === 0 && <span aria-hidden="true">{profiles[i]}</span>}{option}</label>
           ))}
         </div>
+        {index === 0 && (<fieldset><legend>¿De quién te preocupa protegerte?</legend>
+        {catalog.actores.map((label, i) => <label><input type="checkbox" name="actor" value={i} />{label}</label>)}
+        <p>Opcional. Puedes continuar si no sabes.</p>
+      </fieldset>)}
       </section>
     ))}
     <section class="panel" hidden>
@@ -102,17 +108,29 @@ const icons: Record<string, string> = {
     <section class="panel" hidden>
       <h2 tabindex="-1">¿Qué quieres atender primero?</h2>
       <p>Piensa en cómo te afectaría a ti y a otras personas. Valora cada situación para los próximos doce meses.</p>
-      {data.activos.map(asset => (
-        <article data-asset={asset.id}>
-          <h3>{asset.nombre}</h3>
-          <p>{asset.amenaza}</p>
+<fieldset><legend>¿Quién más podría verse afectado?</legend>
+        {catalog.afectados.map((label, i) => <label><input type="checkbox" name="affected" value={i} />{label}</label>)}
+        <p>Opcional. Puedes continuar si no sabes.</p>
+      </fieldset>
+      <fieldset><legend>¿Qué recursos puedes dedicar a protegerte?</legend>
+        {catalog.recursos.map((label, i) => <label><input type="checkbox" name="resource" value={i} />{label}</label>)}
+        <p>Opcional. Puedes continuar si no sabes.</p>
+      </fieldset>
+      <fieldset><legend>¿Con quién puedes contar si ocurre un incidente?</legend>
+        {catalog.apoyos.map((label, i) => <label><input type="checkbox" name="support" value={i} />{label}</label>)}
+        <p>Opcional. Puedes continuar si no sabes.</p>
+      </fieldset>
+      {definitions.map(entry => (
+        <article data-asset={entry.asset.id} data-scenario={entry.id}>
+          <h3>{entry.asset.nombre} · {entry.tipo}</h3>
+          <p>{entry.situacion}</p>
           <p data-finding></p>
-          {['Importancia del recurso · 1 mínima, 5 máxima', 'Probabilidad según tu criterio · 1 muy baja, 5 muy alta'].map((question, index) => (
+          {['¿Qué tan graves serían las consecuencias? · 1 leves, 5 muy graves', 'Probabilidad según tu criterio · 1 muy baja, 5 muy alta'].map((question, index) => (
             <div class="rating">
-              <label for={`${index ? 'chance' : 'value'}-${asset.id}`}>{question}</label>
+              <label for={`${index ? 'chance' : 'value'}-${entry.id}`}>{question}</label>
               <input type="range" min="0" max="5" step="1" value="0" aria-valuetext="No sé"
-                id={`${index ? 'chance' : 'value'}-${asset.id}`}
-                name={`${index ? 'chance' : 'value'}-${asset.id}`} />
+                id={`${index ? 'chance' : 'value'}-${entry.id}`}
+                name={`${index ? 'chance' : 'value'}-${entry.id}`} />
               <div class="ticks" aria-hidden="true">
                 {ratings.map((value, i) => <span class:list={{ selected: i === 0 }}>{value}</span>)}
               </div>
@@ -124,7 +142,7 @@ const icons: Record<string, string> = {
     <section class="panel" hidden>
       <h2 tabindex="-1">Tu Manual de cibercuidados</h2>
       <p id="profile"></p>
-      <p>Ordenamos tus prioridades multiplicando importancia por probabilidad. El resultado refleja tu valoración, no una medición objetiva del riesgo. Las situaciones sin puntuación quedan al final para que puedas revisarlas.</p>
+      <p>Ordenamos tus prioridades multiplicando impacto por probabilidad. El resultado refleja tu valoración, no una medición objetiva del riesgo. Las situaciones sin puntuación quedan al final para que puedas revisarlas.</p>
       <p><strong>🎨 Escala de prioridad:</strong></p>
       <ul class="priority-scale" aria-label="Escala de color de la prioridad">
         <li class="priority--very-low">1–5 · Muy baja</li>
@@ -133,6 +151,7 @@ const icons: Record<string, string> = {
         <li class="priority--high">16–20 · Alta</li>
         <li class="priority--very-high">21–25 · Muy alta</li>
       </ul>
+      <div id="response-plan"></div>
       <div id="results"></div>
       <h3>Guías de referencia en inglés</h3>
       <ul>
@@ -154,7 +173,8 @@ const icons: Record<string, string> = {
 
 <script>
   import data from '../data/diagnostico.json';
-  import { scenarios, setupMap } from './risk-map';
+  import { definitions, relevant, scenarios, setupMap } from './risk-map';
+  import catalog from '../data/escenarios.json';
 
   const root = document.querySelector<HTMLElement>('#assessment')!;
   const welcome = document.querySelector<HTMLElement>('#welcome')!;
@@ -197,7 +217,7 @@ const icons: Record<string, string> = {
     const input = event.target;
     if (!(input instanceof HTMLInputElement) || input.type !== 'range') return;
     syncRating(input);
-    updateMap(new FormData(form), input.closest<HTMLElement>('[data-asset]')?.dataset.asset);
+    updateMap(new FormData(form), input.closest<HTMLElement>('[data-scenario]')?.dataset.scenario ?? input.closest<HTMLElement>('[data-asset]')?.dataset.asset);
   });
   form.addEventListener('change', event => {
     const input = event.target;
@@ -291,17 +311,30 @@ const icons: Record<string, string> = {
     form.querySelector('#profile')!.textContent = (brief() ? [0, 1] : [0, 1, 2, 3]).flatMap(index =>
       answers.getAll('level' + index)).join(' · ');
     results.replaceChildren();
+    const support = answers.getAll('support').map(i => catalog.apoyos[Number(i)]);
+    const resources = answers.getAll('resource').map(i => catalog.recursos[Number(i)]);
+    const plan = form.querySelector<HTMLElement>('#response-plan')!;
+    plan.replaceChildren();
+    if (resources.length) addLine(plan, 'Recursos disponibles', resources.join(' · '));
+    if (answers.getAll('resource').includes('0')) addLine(plan, 'Por dónde empezar', 'Elige una medida de la primera tarjeta y deja las demás para otro momento.');
+    if (support.length) addLine(plan, 'A quién acudir', support.join(' · '));
     const entries = scenarios(answers);
-    for (const { asset, value, chance, score } of entries.sort((a, b) => (b.score ?? 0) - (a.score ?? 0))) {
+    for (const entry of entries.sort((a, b) => (b.score ?? 0) - (a.score ?? 0))) {
+      const { asset, value, chance, score } = entry;
       const article = document.createElement('article');
       const heading = document.createElement('h3');
-      heading.textContent = asset.nombre;
+      heading.textContent = asset.nombre + ' · ' + entry.tipo;
       const header = document.createElement('header');
       header.append(heading);
       addPriority(header, score, value, chance);
       article.append(header);
-      addLine(article, 'Posible situación', asset.amenaza);
+      addLine(article, 'Posible situación', entry.situacion);
+      if ('actor' in entry) addLine(article, 'Adversario potencial', catalog.actores[Number(entry.actor)]);
+      if ('impacto' in entry) addLine(article, 'Posibles consecuencias', String(entry.impacto));
+      const affected = answers.getAll('affected').map(i => catalog.afectados[Number(i)]);
+      if (affected.length) addLine(article, 'Personas a tener en cuenta', affected.join(' · '));
       for (const { control, answer } of checks(asset, answers)) {
+        if ('control' in entry && entry.control && control.id !== entry.control) continue;
         const section = document.createElement('section');
         if (control.id !== asset.id) {
           const title = document.createElement('h4');
@@ -357,7 +390,8 @@ const icons: Record<string, string> = {
     if (index === 5 || index === 6) {
       for (const article of form.querySelectorAll<HTMLElement>('[data-asset]')) {
         const id = article.dataset.asset!;
-        article.hidden = !answers.getAll('asset').includes(id);
+        const entry = definitions.find(item => item.id === article.dataset.scenario);
+        article.hidden = entry ? !relevant(entry, answers) : !answers.getAll('asset').includes(id);
         if (article.hidden) {
           article.querySelectorAll('input').forEach(input => {
             if (input.type === 'range') {

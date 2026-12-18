@@ -1,0 +1,51 @@
+{
+  "actores": [
+    "Personas que buscan robar cuentas o dinero",
+    "Personas conocidas con acceso o interés en mis dispositivos",
+    "Personas que acosan o buscan exponer datos"
+  ],
+  "afectados": [
+    "Familiares o amistades",
+    "Colegas o colaboradores",
+    "Fuentes o comunidades"
+  ],
+  "recursos": [
+    "Poco tiempo disponible",
+    "Puedo dedicar varias horas",
+    "Tengo asistencia técnica"
+  ],
+  "apoyos": [
+    "Persona de confianza",
+    "Equipo técnico o editorial",
+    "Organización de apoyo",
+    "No tengo apoyo identificado"
+  ],
+  "adicionales": [
+    {
+      "id": "correo-suplantacion",
+      "activo": "correo",
+      "tipo": "Suplantación",
+      "situacion": "Alguien suplanta a un contacto para que entregues un código o abras un enlace.",
+      "actor": 0,
+      "control": "phishing",
+      "impacto": "Pérdida de acceso o exposición de conversaciones y contactos."
+    },
+    {
+      "id": "movil-acceso-local",
+      "activo": "movil",
+      "tipo": "Acceso físico",
+      "situacion": "Una persona conocida usa el celular desbloqueado y lee mensajes o códigos.",
+      "actor": 1,
+      "control": "sms",
+      "impacto": "Exposición de conversaciones o acceso a cuentas vinculadas."
+    },
+    {
+      "id": "nube-divulgacion",
+      "activo": "nube",
+      "tipo": "Divulgación",
+      "situacion": "Alguien difunde archivos privados que quedaron accesibles mediante un enlace compartido.",
+      "actor": 2,
+      "impacto": "Exposición de documentos o de personas identificables en ellos."
+    }
+  ]
+}
