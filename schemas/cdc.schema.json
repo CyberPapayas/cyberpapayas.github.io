@@ -1,89 +1,116 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Civil Digital Countermeasure (CDC)",
-  "type": "array",
-  "items": {
-    "type": "object",
-    "required": [
-      "id",
-      "title",
-      "action",
-      "review",
-      "references",
-      "status",
-      "minimumBudget",
-      "awarenessUrl"
-    ],
-    "additionalProperties": false,
-    "properties": {
-      "id": {
-        "type": "string",
-        "pattern": "^CDC-[0-9]{3,}$"
-      },
-      "title": {
-        "type": "string",
-        "minLength": 1
-      },
-      "action": {
-        "type": "string",
-        "minLength": 1
-      },
-      "review": {
-        "type": "string",
-        "minLength": 1
-      },
-      "references": {
-        "type": "array",
-        "minItems": 1,
-        "uniqueItems": true,
-        "items": {
-          "type": "string",
-          "minLength": 1
-        }
-      },
-      "status": {
-        "enum": [
-          "draft",
-          "published",
-          "retired"
-        ]
-      },
-      "minimumBudget": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 4,
-        "description": "Presupuesto orientativo si se parte sin recursos adicionales. 0: sin coste adicional; 1: muy limitado; 2: bajo; 3: moderado; 4: flexible."
-      },
-      "awarenessUrl": {
-        "anyOf": [
-          {
-            "type": "string",
-            "pattern": "^(?:/blog/[^\\s]+|https?://[^/\\s]+[^\\s]*)$"
-          },
-          {
-            "type": "null"
-          }
-        ]
-      }
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "updatedAt",
+    "reviewStatus",
+    "measures"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
     },
-    "allOf": [
-      {
-        "if": {
-          "properties": {
-            "status": {
-              "const": "published"
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewStatus": {
+      "enum": [
+        "pending",
+        "in-review",
+        "reviewed"
+      ]
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "action",
+          "review",
+          "references",
+          "status",
+          "minimumBudget",
+          "awarenessUrl"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CDC-[0-9]{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review": {
+            "type": "string",
+            "minLength": 1
+          },
+          "references": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
             }
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "published",
+              "retired"
+            ]
+          },
+          "minimumBudget": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4,
+            "description": "Presupuesto orientativo si se parte sin recursos adicionales. 0: sin coste adicional; 1: muy limitado; 2: bajo; 3: moderado; 4: flexible."
+          },
+          "awarenessUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:/blog/[^\\s]+|https?://[^/\\s]+[^\\s]*)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
-        "then": {
-          "properties": {
-            "awarenessUrl": {
-              "type": "string",
-              "pattern": "^(?:/blog/[^\\s]+|https?://[^/\\s]+[^\\s]*)$"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "published"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "awarenessUrl": {
+                  "type": "string",
+                  "pattern": "^(?:/blog/[^\\s]+|https?://[^/\\s]+[^\\s]*)$"
+                }
+              }
             }
           }
-        }
+        ]
       }
-    ]
+    }
   }
 }

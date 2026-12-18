@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import catalog from '../../data/cdc.json';
+const { measures, version, updatedAt, reviewStatus } = catalog;
+
+const description = 'Consulta las medidas de cibercuidado que usa el Diagnóstico digital.';
+const reviews: Record<string, string> = { pending: 'Pendiente de revisión', 'in-review': 'En revisión', reviewed: 'Revisada' };
+const states: Record<string, string> = { draft: 'Borrador', published: 'Publicada', retired: 'Retirada' };
+const date = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<SiteLayout title="Catálogo CDC — CyberPapayas" {description}>
+  <main class="shell catalog">
+    <a href="/diagnostico-digital/">← Diagnóstico digital</a>
+    <h1>Catálogo de contramedidas</h1>
+    <p>Civil Digital Countermeasure (CDC) · {measures.length} fichas</p>
+    <p class="metadata">Versión {version} · {reviews[reviewStatus]} · Actualizado el <time datetime={updatedAt}>{date.format(new Date(updatedAt))}</time></p>
+    {measures.map(m => (
+      <article id={m.id}>
+        <a href={'#' + m.id}>{m.id}</a>
+        <h2>{m.title}</h2>
+        <p class="metadata">{states[m.status]}</p>
+        <p>{m.action}</p>
+        <p><strong>Cómo comprobarlo</strong> · {m.review}</p>
+        {m.awarenessUrl && <a href={m.awarenessUrl}>Leer la explicación</a>}
+      </article>
+    ))}
+  </main>
+</SiteLayout>
+<style>
+  .catalog { padding-block: 2rem 4rem; }
+  h1 { font-size: clamp(2.2rem, 7vw, 5rem); line-height: 1; }
+  article { max-width: 72ch; padding-block: 1.5rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  h2 { margin-block: .4rem; }
+  .metadata { font: .9rem/1.6 var(--font-mono); }
+</style>

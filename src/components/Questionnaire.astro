@@ -201,7 +201,8 @@ const icons: Record<string, string> = {
   import data from '../data/diagnostico.json';
   import { definitions, relevant, scenarios, setupMap } from './risk-map';
   import catalog from '../data/escenarios.json';
-  import measures from '../data/cdc.json';
+  import cdc from '../data/cdc.json';
+  const measures = cdc.measures;
   import weaknesses from '../data/cdw.json';
 
   const root = document.querySelector<HTMLElement>('#assessment')!;

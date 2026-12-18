@@ -1,458 +1,463 @@
-[
-  {
-    "id": "CDC-001",
-    "title": "Bloqueo de SMS",
-    "action": "Oculta las vistas previas y activa el bloqueo de la app de mensajes con código o biometría si tu sistema lo permite. Para MFA, considera una llave de seguridad o una app autenticadora.",
-    "review": "Comprueba qué se ve al llegar un SMS con la pantalla bloqueada.",
-    "references": [
-      "diagnostico.json#/controles/0"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-002",
-    "title": "Bloqueo de la app de correo",
-    "action": "Activa un bloqueo adicional de la app por código o biometría cuando esté disponible y oculta el contenido de las notificaciones.",
-    "review": "Verifica que la app vuelva a bloquearse al salir.",
-    "references": [
-      "diagnostico.json#/controles/1"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-003",
-    "title": "Bloqueo de WhatsApp",
-    "action": "Configura el bloqueo de WhatsApp con huella, rostro o código según lo que permita el equipo. Oculta las vistas previas y revisa los dispositivos vinculados.",
-    "review": "Comprueba el tiempo de bloqueo de WhatsApp y revisa los equipos vinculados.",
-    "references": [
-      "diagnostico.json#/controles/2"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-004",
-    "title": "Autenticación multifactor (MFA)",
-    "action": "Activa MFA primero en el correo y después en las cuentas que recuperas desde él. Prefiere una llave de seguridad compatible con FIDO2 o una app autenticadora si el servicio lo permite.",
-    "review": "Revisa los factores inscritos y retira los que ya no controlas después de comprobar el acceso con otro método.",
-    "references": [
-      "diagnostico.json#/controles/3"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-005",
-    "title": "Recuperación antes del incidente",
-    "action": "Antes de un incidente, configura un correo alternativo protegido y genera códigos de respaldo si están disponibles. Guárdalos en un lugar seguro separado del teléfono.",
-    "review": "Comprueba que aún controlas el canal alternativo y sabes dónde están los códigos.",
-    "references": [
-      "diagnostico.json#/controles/4"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-006",
-    "title": "Cómo reconocer el phishing dirigido (spear phishing)",
-    "action": "Busca señales como urgencia, un dominio casi idéntico al habitual o un archivo inesperado. Confirma por un canal conocido y entra al servicio desde su sitio oficial.",
-    "review": "Comprueba el remitente completo y el destino real del enlace. Incluso una cuenta conocida puede estar comprometida.",
-    "references": [
-      "diagnostico.json#/controles/5"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-007",
-    "title": "Política de rotación de contraseñas",
-    "action": "Define responsables y cambia las contraseñas ante indicios de compromiso. Al retirar a alguien, revoca su acceso y rota los secretos compartidos que conocía. Evita imponer cambios periódicos arbitrarios a las contraseñas personales.",
-    "review": "Revisa las bajas recientes y confirma que se retiraron los accesos y se actualizaron los secretos compartidos afectados.",
-    "references": [
-      "diagnostico.json#/controles/6"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-008",
-    "title": "Posible interceptación de llamadas",
-    "action": "Consulta los desvíos y cambios de la línea por el canal oficial del operador. Algunos corresponden al buzón de voz. Esta revisión no detecta todas las formas de interceptación.",
-    "review": "Para conversaciones sensibles acuerda un canal de llamadas con cifrado de extremo a extremo. Los ruidos en la llamada por sí solos no demuestran una escucha.",
-    "references": [
-      "diagnostico.json#/controles/7"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-009",
-    "title": "Ubicación de los datos",
-    "action": "Si necesitas alojar datos fuera de EE. UU., elige una plataforma que permita fijar la región y documente dónde residen las copias. Revisa también la jurisdicción del proveedor y quién controla las claves.",
-    "review": "Verifica la región contratada, las copias y el acceso del personal de soporte. La ubicación por sí sola no garantiza privacidad.",
-    "references": [
-      "diagnostico.json#/controles/8"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-010",
-    "title": "Claves del equipo y baúl corporativo",
-    "action": "Usen un gestor de contraseñas con baúl corporativo, MFA y permisos por grupo. Prefieran cuentas individuales donde sea posible.",
-    "review": "Comprueben quién puede consultar o exportar cada colección del baúl.",
-    "references": [
-      "diagnostico.json#/activos/0"
-    ],
-    "status": "draft",
-    "minimumBudget": 2,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-011",
-    "title": "Línea móvil, SIM y llamadas",
-    "action": "Consulta con tu operador qué protección ofrece para reemplazos de SIM, eSIM y portabilidad. Configura una clave de atención cuando esté disponible.",
-    "review": "Revisa avisos de activación o portabilidad. Perder señal por sí solo no confirma una clonación de SIM.",
-    "references": [
-      "diagnostico.json#/activos/1"
-    ],
-    "status": "draft",
-    "minimumBudget": 1,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-012",
-    "title": "Mensajería y llamadas privadas",
-    "action": "Acuerda con tus contactos una herramienta como Signal para mensajes y llamadas con cifrado de extremo a extremo. Verifica los números de seguridad por otra vía para conversaciones delicadas.",
-    "review": "Revisa los dispositivos vinculados y la protección de las copias de seguridad.",
-    "references": [
-      "diagnostico.json#/activos/2"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-013",
-    "title": "Datos y copias en la nube",
-    "action": "Adopta como política obligatoria el cifrado en tránsito y en reposo, incluidas las copias. Para información sensible, cifra antes de subirla y guarda la clave de recuperación por separado.",
-    "review": "Verifica la política obligatoria de cifrado, quién controla las claves y si puedes restaurar una copia.",
-    "references": [
-      "diagnostico.json#/activos/3"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-014",
-    "title": "Conexiones de red y VPN",
-    "action": "Define qué necesitas proteger. Para el trabajo, usa la VPN aprobada por tu equipo. Revisa el operador, sus auditorías y su política de registros. Descarga la aplicación oficial y usa sitios HTTPS.",
-    "review": "Mantén la aplicación actualizada y revisa su configuración. Una VPN no impide el phishing ni garantiza anonimato.",
-    "references": [
-      "diagnostico.json#/activos/4"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-015",
-    "title": "Aplicaciones y programas instalados",
-    "action": "Evita el software pirata, los cracks y los activadores de terceros. Busca una alternativa libre o con licencia y descárgala del sitio oficial.",
-    "review": "Revisa el origen y las actualizaciones de las aplicaciones instaladas.",
-    "references": [
-      "diagnostico.json#/activos/5"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-016",
-    "title": "Correo y cuentas vinculadas",
-    "action": "Crea una contraseña exclusiva y guárdala en un gestor. Cámbiala si se filtró o si alguien más pudo conocerla.",
-    "review": "Comprueba que reconoces los métodos de recuperación y las sesiones abiertas.",
-    "references": [
-      "diagnostico.json#/activos/6"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-017",
-    "title": "Celular y conversaciones",
-    "action": "Configura un bloqueo automático breve con un código privado.",
-    "review": "Con el teléfono bloqueado, revisa cuánto texto muestran las notificaciones.",
-    "references": [
-      "diagnostico.json#/activos/7"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-018",
-    "title": "Dinero y pagos",
-    "action": "Antes de transferir, llama al contacto usando el número que ya tenías.",
-    "review": "Acuerda con quienes hacen pagos cómo confirmar cambios urgentes.",
-    "references": [
-      "diagnostico.json#/activos/8"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-019",
-    "title": "Identidad de fuentes y personas entrevistadas",
-    "action": "Separa los identificadores del relato y limita quién puede vincularlos.",
-    "review": "Revisa si el contexto, la voz o una imagen permiten reconocer a la persona.",
-    "references": [
-      "diagnostico.json#/activos/9"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-020",
-    "title": "Documentos compartidos",
-    "action": "Reemplaza los enlaces abiertos por invitaciones a cuentas específicas.",
-    "review": "Revisa quién conserva acceso al terminar cada actividad.",
-    "references": [
-      "diagnostico.json#/activos/10"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-021",
-    "title": "Fotos y grabaciones originales",
-    "action": "Guarda una copia protegida en un lugar separado con acceso limitado.",
-    "review": "Prueba la recuperación de un archivo de muestra.",
-    "references": [
-      "diagnostico.json#/activos/11"
-    ],
-    "status": "draft",
-    "minimumBudget": 1,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-022",
-    "title": "Ubicación y recorridos",
-    "action": "Revisa letreros, referencias visibles y datos de ubicación. Acuerda cuándo es seguro publicar.",
-    "review": "Comprueba quién puede ver las publicaciones y los enlaces de ubicación en vivo.",
-    "references": [
-      "diagnostico.json#/activos/12"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-023",
-    "title": "Canales de difusión y redes sociales",
-    "action": "Revisa los roles de publicación y retira permisos innecesarios.",
-    "review": "Comprueba las aplicaciones conectadas y acuerda un canal alternativo para avisos.",
-    "references": [
-      "diagnostico.json#/activos/13"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-024",
-    "title": "Separar cuentas y audiencias",
-    "action": "Usa cuentas o perfiles separados para actividades personales y públicas. Revisa la sincronización de contactos y quién puede etiquetarte.",
-    "review": "Revisa qué cuenta está activa antes de publicar.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-025",
-    "title": "Reducir los datos expuestos en el dispositivo",
-    "action": "Mantén el sistema actualizado y comprueba el cifrado y el bloqueo del equipo. Si dispones de otro dispositivo, evalúa si separar actividades resulta sostenible.",
-    "review": "Revisa qué aplicaciones tienen permiso de ubicación.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-026",
-    "title": "Proteger contactos y grupos privados",
-    "action": "Acuerda un canal con cifrado de extremo a extremo y verifica al contacto por otra vía. Considera qué datos sobre participantes y horarios siguen visibles.",
-    "review": "Comprueba quién pertenece al grupo antes de enviar datos sensibles.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-027",
-    "title": "Separar accesos y revisar sesiones",
-    "action": "Usa una clave exclusiva, activa un segundo factor disponible y protege los métodos de recuperación. Revisa reenvíos y sesiones que no reconozcas.",
-    "review": "Revisa qué dispositivos tienen acceso a la cuenta.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-028",
-    "title": "Revisar imágenes antes de publicarlas",
-    "action": "Revisa ubicación y otros metadatos de la copia destinada a difusión. Acuerda con las personas retratadas qué se puede publicar y cuándo.",
-    "review": "Busca rostros, letreros y referencias al lugar en la imagen.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-029",
-    "title": "Limitar la exposición de expedientes y respaldos",
-    "action": "Restringe los permisos, cifra el material sensible antes de subirlo cuando corresponda y prueba la recuperación de una copia protegida.",
-    "review": "Revisa quién puede abrir el documento más sensible.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-030",
-    "title": "Preparar un plan de contacto ante un incidente",
-    "action": "Define cuándo activar el plan, quién contactará a las personas expuestas y qué información mínima compartir. Si sospechas compromiso, busca apoyo desde un equipo de confianza.",
-    "review": "Acuerda un medio de contacto alternativo con una persona de confianza.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-031",
-    "title": "Evaluar la privacidad de la conexión",
-    "action": "Evalúa con apoyo de confianza si una VPN o Tor Browser responde a tu situación. Considera también las cuentas en las que inicias sesión.",
-    "review": "Identifica qué servicio o intermediario podría registrar tu conexión.",
-    "references": [
-      "https://securityinabox.org/es/"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-032",
-    "title": "Detectar filtraciones conocidas con Have I Been Pwned",
-    "action": "Consulta si tu correo aparece en filtraciones conocidas en https://haveibeenpwned.com/. Si quieres recibir avisos de futuras coincidencias, configura las alertas. Si una filtración expuso tu contraseña, cámbiala en el servicio afectado y donde la hayas reutilizado.",
-    "review": "Comprueba qué datos figuran en cada filtración. Si no hay coincidencias, el servicio no encontró tu correo en los datos que conoce.",
-    "references": [
-      "https://haveibeenpwned.com/FAQs"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": "https://haveibeenpwned.com/FAQs"
-  },
-  {
-    "id": "CDC-033",
-    "title": "Revisa qué demos siguen compartidas",
-    "action": "Comprueba quién puede abrir el enlace. Para una demo privada usa una vista previa con acceso autenticado para el cliente y datos de muestra. En VS Code, comprueba la visibilidad del puerto y deja de compartirlo al terminar.",
-    "review": "Revisa qué demos siguen compartidas.",
-    "references": [
-      "https://code.visualstudio.com/docs/debugtest/port-forwarding"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-034",
-    "title": "Comprueba si el túnel sigue activo después de cerrar el editor",
-    "action": "Distingue el enlace a la demo del acceso remoto al editor. Para mostrar el proyecto comparte únicamente la vista previa. Revisa los túneles del editor y desactiva los que ya no uses.",
-    "review": "Comprueba si el túnel sigue activo después de cerrar el editor.",
-    "references": [
-      "https://code.visualstudio.com/docs/remote/tunnels"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-035",
-    "title": "Compara las claves autorizadas con tus equipos actuales",
-    "action": "Revisa las claves autorizadas en el servicio donde alojas el código. Retira las desconocidas o que ya no necesites.",
-    "review": "Compara las claves autorizadas con tus equipos actuales.",
-    "references": [
-      "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/reviewing-your-ssh-keys"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-036",
-    "title": "Separar la conexión de visitas",
-    "action": "Activa una red de invitados con acceso solo a internet. Conecta la caja y los equipos internos a la red privada. Si el router no ofrece aislamiento, consulta al proveedor antes de compartir la conexión del negocio.",
-    "review": "Revisa que el acceso a la red local esté desactivado para invitados; un nombre Wi-Fi distinto por sí solo no lo garantiza.",
-    "references": [
-      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-037",
-    "title": "Limitar permisos en la caja",
-    "action": "Usa el perfil de cajero durante la atención y reserva los permisos de administración para quien gestiona el negocio. Bloquea la sesión al dejar el puesto.",
-    "review": "Revisa qué operaciones permite la cuenta usada en el mostrador.",
-    "references": [
-      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  },
-  {
-    "id": "CDC-038",
-    "title": "Limitar acceso y conservación de datos de pedidos",
-    "action": "Recoge solo los datos necesarios para la entrega. Limita el acceso a quienes gestionan el pedido y establece cuándo retirar las copias que ya no necesitas.",
-    "review": "Revisa dónde quedan copias de un pedido después de entregarlo.",
-    "references": [
-      "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
-    ],
-    "status": "draft",
-    "minimumBudget": 0,
-    "awarenessUrl": null
-  }
-]
+{
+  "version": "0.1.0",
+  "updatedAt": "2026-12-18",
+  "reviewStatus": "pending",
+  "measures": [
+    {
+      "id": "CDC-001",
+      "title": "Bloqueo de SMS",
+      "action": "Oculta las vistas previas y activa el bloqueo de la app de mensajes con código o biometría si tu sistema lo permite. Para MFA, considera una llave de seguridad o una app autenticadora.",
+      "review": "Comprueba qué se ve al llegar un SMS con la pantalla bloqueada.",
+      "references": [
+        "diagnostico.json#/controles/0"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-002",
+      "title": "Bloqueo de la app de correo",
+      "action": "Activa un bloqueo adicional de la app por código o biometría cuando esté disponible y oculta el contenido de las notificaciones.",
+      "review": "Verifica que la app vuelva a bloquearse al salir.",
+      "references": [
+        "diagnostico.json#/controles/1"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-003",
+      "title": "Bloqueo de WhatsApp",
+      "action": "Configura el bloqueo de WhatsApp con huella, rostro o código según lo que permita el equipo. Oculta las vistas previas y revisa los dispositivos vinculados.",
+      "review": "Comprueba el tiempo de bloqueo de WhatsApp y revisa los equipos vinculados.",
+      "references": [
+        "diagnostico.json#/controles/2"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-004",
+      "title": "Autenticación multifactor (MFA)",
+      "action": "Activa MFA primero en el correo y después en las cuentas que recuperas desde él. Prefiere una llave de seguridad compatible con FIDO2 o una app autenticadora si el servicio lo permite.",
+      "review": "Revisa los factores inscritos y retira los que ya no controlas después de comprobar el acceso con otro método.",
+      "references": [
+        "diagnostico.json#/controles/3"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-005",
+      "title": "Recuperación antes del incidente",
+      "action": "Antes de un incidente, configura un correo alternativo protegido y genera códigos de respaldo si están disponibles. Guárdalos en un lugar seguro separado del teléfono.",
+      "review": "Comprueba que aún controlas el canal alternativo y sabes dónde están los códigos.",
+      "references": [
+        "diagnostico.json#/controles/4"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-006",
+      "title": "Cómo reconocer el phishing dirigido (spear phishing)",
+      "action": "Busca señales como urgencia, un dominio casi idéntico al habitual o un archivo inesperado. Confirma por un canal conocido y entra al servicio desde su sitio oficial.",
+      "review": "Comprueba el remitente completo y el destino real del enlace. Incluso una cuenta conocida puede estar comprometida.",
+      "references": [
+        "diagnostico.json#/controles/5"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-007",
+      "title": "Política de rotación de contraseñas",
+      "action": "Define responsables y cambia las contraseñas ante indicios de compromiso. Al retirar a alguien, revoca su acceso y rota los secretos compartidos que conocía. Evita imponer cambios periódicos arbitrarios a las contraseñas personales.",
+      "review": "Revisa las bajas recientes y confirma que se retiraron los accesos y se actualizaron los secretos compartidos afectados.",
+      "references": [
+        "diagnostico.json#/controles/6"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-008",
+      "title": "Posible interceptación de llamadas",
+      "action": "Consulta los desvíos y cambios de la línea por el canal oficial del operador. Algunos corresponden al buzón de voz. Esta revisión no detecta todas las formas de interceptación.",
+      "review": "Para conversaciones sensibles acuerda un canal de llamadas con cifrado de extremo a extremo. Los ruidos en la llamada por sí solos no demuestran una escucha.",
+      "references": [
+        "diagnostico.json#/controles/7"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-009",
+      "title": "Ubicación de los datos",
+      "action": "Si necesitas alojar datos fuera de EE. UU., elige una plataforma que permita fijar la región y documente dónde residen las copias. Revisa también la jurisdicción del proveedor y quién controla las claves.",
+      "review": "Verifica la región contratada, las copias y el acceso del personal de soporte. La ubicación por sí sola no garantiza privacidad.",
+      "references": [
+        "diagnostico.json#/controles/8"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-010",
+      "title": "Claves del equipo y baúl corporativo",
+      "action": "Usen un gestor de contraseñas con baúl corporativo, MFA y permisos por grupo. Prefieran cuentas individuales donde sea posible.",
+      "review": "Comprueben quién puede consultar o exportar cada colección del baúl.",
+      "references": [
+        "diagnostico.json#/activos/0"
+      ],
+      "status": "draft",
+      "minimumBudget": 2,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-011",
+      "title": "Línea móvil, SIM y llamadas",
+      "action": "Consulta con tu operador qué protección ofrece para reemplazos de SIM, eSIM y portabilidad. Configura una clave de atención cuando esté disponible.",
+      "review": "Revisa avisos de activación o portabilidad. Perder señal por sí solo no confirma una clonación de SIM.",
+      "references": [
+        "diagnostico.json#/activos/1"
+      ],
+      "status": "draft",
+      "minimumBudget": 1,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-012",
+      "title": "Mensajería y llamadas privadas",
+      "action": "Acuerda con tus contactos una herramienta como Signal para mensajes y llamadas con cifrado de extremo a extremo. Verifica los números de seguridad por otra vía para conversaciones delicadas.",
+      "review": "Revisa los dispositivos vinculados y la protección de las copias de seguridad.",
+      "references": [
+        "diagnostico.json#/activos/2"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-013",
+      "title": "Datos y copias en la nube",
+      "action": "Adopta como política obligatoria el cifrado en tránsito y en reposo, incluidas las copias. Para información sensible, cifra antes de subirla y guarda la clave de recuperación por separado.",
+      "review": "Verifica la política obligatoria de cifrado, quién controla las claves y si puedes restaurar una copia.",
+      "references": [
+        "diagnostico.json#/activos/3"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-014",
+      "title": "Conexiones de red y VPN",
+      "action": "Define qué necesitas proteger. Para el trabajo, usa la VPN aprobada por tu equipo. Revisa el operador, sus auditorías y su política de registros. Descarga la aplicación oficial y usa sitios HTTPS.",
+      "review": "Mantén la aplicación actualizada y revisa su configuración. Una VPN no impide el phishing ni garantiza anonimato.",
+      "references": [
+        "diagnostico.json#/activos/4"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-015",
+      "title": "Aplicaciones y programas instalados",
+      "action": "Evita el software pirata, los cracks y los activadores de terceros. Busca una alternativa libre o con licencia y descárgala del sitio oficial.",
+      "review": "Revisa el origen y las actualizaciones de las aplicaciones instaladas.",
+      "references": [
+        "diagnostico.json#/activos/5"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-016",
+      "title": "Correo y cuentas vinculadas",
+      "action": "Crea una contraseña exclusiva y guárdala en un gestor. Cámbiala si se filtró o si alguien más pudo conocerla.",
+      "review": "Comprueba que reconoces los métodos de recuperación y las sesiones abiertas.",
+      "references": [
+        "diagnostico.json#/activos/6"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-017",
+      "title": "Celular y conversaciones",
+      "action": "Configura un bloqueo automático breve con un código privado.",
+      "review": "Con el teléfono bloqueado, revisa cuánto texto muestran las notificaciones.",
+      "references": [
+        "diagnostico.json#/activos/7"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-018",
+      "title": "Dinero y pagos",
+      "action": "Antes de transferir, llama al contacto usando el número que ya tenías.",
+      "review": "Acuerda con quienes hacen pagos cómo confirmar cambios urgentes.",
+      "references": [
+        "diagnostico.json#/activos/8"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-019",
+      "title": "Identidad de fuentes y personas entrevistadas",
+      "action": "Separa los identificadores del relato y limita quién puede vincularlos.",
+      "review": "Revisa si el contexto, la voz o una imagen permiten reconocer a la persona.",
+      "references": [
+        "diagnostico.json#/activos/9"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-020",
+      "title": "Documentos compartidos",
+      "action": "Reemplaza los enlaces abiertos por invitaciones a cuentas específicas.",
+      "review": "Revisa quién conserva acceso al terminar cada actividad.",
+      "references": [
+        "diagnostico.json#/activos/10"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-021",
+      "title": "Fotos y grabaciones originales",
+      "action": "Guarda una copia protegida en un lugar separado con acceso limitado.",
+      "review": "Prueba la recuperación de un archivo de muestra.",
+      "references": [
+        "diagnostico.json#/activos/11"
+      ],
+      "status": "draft",
+      "minimumBudget": 1,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-022",
+      "title": "Ubicación y recorridos",
+      "action": "Revisa letreros, referencias visibles y datos de ubicación. Acuerda cuándo es seguro publicar.",
+      "review": "Comprueba quién puede ver las publicaciones y los enlaces de ubicación en vivo.",
+      "references": [
+        "diagnostico.json#/activos/12"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-023",
+      "title": "Canales de difusión y redes sociales",
+      "action": "Revisa los roles de publicación y retira permisos innecesarios.",
+      "review": "Comprueba las aplicaciones conectadas y acuerda un canal alternativo para avisos.",
+      "references": [
+        "diagnostico.json#/activos/13"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-024",
+      "title": "Separar cuentas y audiencias",
+      "action": "Usa cuentas o perfiles separados para actividades personales y públicas. Revisa la sincronización de contactos y quién puede etiquetarte.",
+      "review": "Revisa qué cuenta está activa antes de publicar.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-025",
+      "title": "Reducir los datos expuestos en el dispositivo",
+      "action": "Mantén el sistema actualizado y comprueba el cifrado y el bloqueo del equipo. Si dispones de otro dispositivo, evalúa si separar actividades resulta sostenible.",
+      "review": "Revisa qué aplicaciones tienen permiso de ubicación.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-026",
+      "title": "Proteger contactos y grupos privados",
+      "action": "Acuerda un canal con cifrado de extremo a extremo y verifica al contacto por otra vía. Considera qué datos sobre participantes y horarios siguen visibles.",
+      "review": "Comprueba quién pertenece al grupo antes de enviar datos sensibles.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-027",
+      "title": "Separar accesos y revisar sesiones",
+      "action": "Usa una clave exclusiva, activa un segundo factor disponible y protege los métodos de recuperación. Revisa reenvíos y sesiones que no reconozcas.",
+      "review": "Revisa qué dispositivos tienen acceso a la cuenta.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-028",
+      "title": "Revisar imágenes antes de publicarlas",
+      "action": "Revisa ubicación y otros metadatos de la copia destinada a difusión. Acuerda con las personas retratadas qué se puede publicar y cuándo.",
+      "review": "Busca rostros, letreros y referencias al lugar en la imagen.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-029",
+      "title": "Limitar la exposición de expedientes y respaldos",
+      "action": "Restringe los permisos, cifra el material sensible antes de subirlo cuando corresponda y prueba la recuperación de una copia protegida.",
+      "review": "Revisa quién puede abrir el documento más sensible.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-030",
+      "title": "Preparar un plan de contacto ante un incidente",
+      "action": "Define cuándo activar el plan, quién contactará a las personas expuestas y qué información mínima compartir. Si sospechas compromiso, busca apoyo desde un equipo de confianza.",
+      "review": "Acuerda un medio de contacto alternativo con una persona de confianza.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-031",
+      "title": "Evaluar la privacidad de la conexión",
+      "action": "Evalúa con apoyo de confianza si una VPN o Tor Browser responde a tu situación. Considera también las cuentas en las que inicias sesión.",
+      "review": "Identifica qué servicio o intermediario podría registrar tu conexión.",
+      "references": [
+        "https://securityinabox.org/es/"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-032",
+      "title": "Detectar filtraciones conocidas con Have I Been Pwned",
+      "action": "Consulta si tu correo aparece en filtraciones conocidas en https://haveibeenpwned.com/. Si quieres recibir avisos de futuras coincidencias, configura las alertas. Si una filtración expuso tu contraseña, cámbiala en el servicio afectado y donde la hayas reutilizado.",
+      "review": "Comprueba qué datos figuran en cada filtración. Si no hay coincidencias, el servicio no encontró tu correo en los datos que conoce.",
+      "references": [
+        "https://haveibeenpwned.com/FAQs"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": "https://haveibeenpwned.com/FAQs"
+    },
+    {
+      "id": "CDC-033",
+      "title": "Revisa qué demos siguen compartidas",
+      "action": "Comprueba quién puede abrir el enlace. Para una demo privada usa una vista previa con acceso autenticado para el cliente y datos de muestra. En VS Code, comprueba la visibilidad del puerto y deja de compartirlo al terminar.",
+      "review": "Revisa qué demos siguen compartidas.",
+      "references": [
+        "https://code.visualstudio.com/docs/debugtest/port-forwarding"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-034",
+      "title": "Comprueba si el túnel sigue activo después de cerrar el editor",
+      "action": "Distingue el enlace a la demo del acceso remoto al editor. Para mostrar el proyecto comparte únicamente la vista previa. Revisa los túneles del editor y desactiva los que ya no uses.",
+      "review": "Comprueba si el túnel sigue activo después de cerrar el editor.",
+      "references": [
+        "https://code.visualstudio.com/docs/remote/tunnels"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-035",
+      "title": "Compara las claves autorizadas con tus equipos actuales",
+      "action": "Revisa las claves autorizadas en el servicio donde alojas el código. Retira las desconocidas o que ya no necesites.",
+      "review": "Compara las claves autorizadas con tus equipos actuales.",
+      "references": [
+        "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/reviewing-your-ssh-keys"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-036",
+      "title": "Separar la conexión de visitas",
+      "action": "Activa una red de invitados con acceso solo a internet. Conecta la caja y los equipos internos a la red privada. Si el router no ofrece aislamiento, consulta al proveedor antes de compartir la conexión del negocio.",
+      "review": "Revisa que el acceso a la red local esté desactivado para invitados; un nombre Wi-Fi distinto por sí solo no lo garantiza.",
+      "references": [
+        "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-037",
+      "title": "Limitar permisos en la caja",
+      "action": "Usa el perfil de cajero durante la atención y reserva los permisos de administración para quien gestiona el negocio. Bloquea la sesión al dejar el puesto.",
+      "review": "Revisa qué operaciones permite la cuenta usada en el mostrador.",
+      "references": [
+        "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    },
+    {
+      "id": "CDC-038",
+      "title": "Limitar acceso y conservación de datos de pedidos",
+      "action": "Recoge solo los datos necesarios para la entrega. Limita el acceso a quienes gestionan el pedido y establece cuándo retirar las copias que ya no necesitas.",
+      "review": "Revisa dónde quedan copias de un pedido después de entregarlo.",
+      "references": [
+        "https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business"
+      ],
+      "status": "draft",
+      "minimumBudget": 0,
+      "awarenessUrl": null
+    }
+  ]
+}
