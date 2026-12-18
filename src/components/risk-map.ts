@@ -32,12 +32,12 @@ export function scenarios(answers: FormData) {
   });
 }
 
-export function setupMap(container: HTMLElement) {
+export function setupMap(container: HTMLElement, controls: HTMLElement) {
   const canvas = container.querySelector('canvas')!;
   const ctx = canvas.getContext('2d')!;
-  const picker = container.querySelector('select')!;
+  const picker = controls.querySelector('select')!;
   const summary = container.querySelector('output')!;
-  const detail = container.querySelector('p')!;
+  const detail = controls.querySelector('p')!;
   let items: ReturnType<typeof scenarios> = [];
   let targets: { x: number; y: number; index: number }[] = [];
 

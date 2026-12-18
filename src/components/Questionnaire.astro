@@ -26,15 +26,19 @@ const icons: Record<string, string> = {
     {['Perfil', 'Exposición', 'Riesgos', 'Manual'].map(label => <li>{label}</li>)}
   </ol>
   <div class="workspace">
+  <div class="risk-panel">
   <details open id="risk-map">
     <summary>Mapa de riesgos <output></output></summary>
     <div class="plot" tabindex="0" role="region" aria-label="Mapa de riesgos por activo y amenaza">
       <canvas aria-label="X: activos. Y: amenazas. Z: riesgo de 1 a 25. Usa la lista para consultar cada punto."></canvas>
     </div>
-    <div class="key">○ Por valorar &nbsp; ● Impacto × probabilidad (1–25)</div>
+  </details>
+  <div id="risk-controls">
+    <div class="key">○ Por valorar &nbsp; ● Valorado · Impacto × probabilidad (1–25)</div>
     <select hidden aria-label="Consultar activo, amenaza y riesgo"></select>
     <p></p>
-  </details>
+  </div>
+  </div>
   <form autocomplete="off" novalidate>
     <section id="experience">
       <h2 tabindex="-1">¿Qué tanto sabes de seguridad digital?</h2>
@@ -183,6 +187,8 @@ const icons: Record<string, string> = {
   const begin = document.querySelector<HTMLButtonElement>('#begin')!;
   const form = root.querySelector('form')!;
   const map = root.querySelector<HTMLDetailsElement>('#risk-map')!;
+  const riskPanel = map.closest<HTMLElement>('.risk-panel')!;
+  const riskControls = root.querySelector<HTMLElement>('#risk-controls')!;
   map.open = matchMedia('(min-width: 60rem)').matches;
   const experience = form.querySelector<HTMLElement>('#experience')!;
   const moreAssets = form.querySelector<HTMLButtonElement>('#more-assets')!;
@@ -192,7 +198,7 @@ const icons: Record<string, string> = {
     hidden[0]?.querySelector('input')?.focus();
     moreAssets.hidden = true;
   });
-  const updateMap = setupMap(map);
+  const updateMap = setupMap(map, riskControls);
   let wasOpen = true;
   window.addEventListener('beforeprint', () => {
     wasOpen = map.open;
@@ -385,7 +391,7 @@ const icons: Record<string, string> = {
   function show(index: number) {
     current = index;
     experience.hidden = index !== -1;
-    map.hidden = index === -1;
+    riskPanel.hidden = index === -1;
     if (index === 5) {
       const level = new FormData(form).get('experience');
       const optional = data.controles.filter(control => {
@@ -496,30 +502,31 @@ const icons: Record<string, string> = {
 <style>
   #assessment { margin: auto; scroll-margin-top: 1rem; }
   .workspace { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
-  #risk-map {
+  .risk-panel {
     position: sticky;
     top: 0;
     z-index: 1;
     align-self: start;
-    padding-inline: .85rem;
-    background: var(--dark-bg);
-    color: var(--dark-ink);
     min-width: 0;
   }
+  #risk-map { padding-inline: .85rem; background: var(--dark-bg); color: var(--dark-ink); }
+  #risk-controls { padding: .75rem .85rem; background: var(--light-bg); color: var(--light-ink); }
+  #risk-map:not([open]) + #risk-controls { display: none; }
   summary { cursor: pointer; padding-block: .75rem; font-weight: var(--weight-subheading); }
   output { font: 400 .75rem var(--font-mono); color: var(--papaya-bg); margin-inline-start: .4rem; }
   .plot { overflow-x: auto; }
   canvas { display: block; width: 100%; height: 335px; }
   .key { font: 400 .75rem/1.4 var(--font-mono); }
-  select { margin-top: .5rem; width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--dark-bg); }
-  #risk-map p { font-size: .9rem; }
+  select { margin-top: .5rem; width: 100%; min-height: 2.75rem; font: inherit; color: inherit; background: var(--light-bg); }
+  #risk-controls p { font-size: .9rem; }
   @media (max-width: 59.99rem) {
-    #risk-map { max-height: 45svh; overflow: auto; }
+    .risk-panel { max-height: 45svh; overflow: auto; }
     form :is(input, button) { scroll-margin-top: 47svh; }
   }
   @media (min-width: 60rem) {
     .workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3vw; }
-    #risk-map { grid-column: 2; grid-row: 1; padding-inline: 1.25rem; top: 1rem; }
+    .risk-panel { grid-column: 2; grid-row: 1; top: 1rem; }
+    #risk-map { padding-inline: 1.25rem; }
     form { grid-column: 1; grid-row: 1; }
     canvas { height: clamp(350px, 44vh, 420px); }
   }
@@ -588,7 +595,8 @@ const icons: Record<string, string> = {
     canvas { min-width: 0 !important; }
     .workspace { display: block; }
     #risk-map { position: static; max-height: none; overflow: visible; print-color-adjust: exact; break-inside: avoid; margin-bottom: 1rem; }
-    #risk-map select, #risk-map p { display: none; }
+    .risk-panel { position: static; max-height: none; overflow: visible; }
+    #risk-controls select, #risk-controls p { display: none; }
     .toolbar, .track, .actions { display: none; }
     #results { print-color-adjust: exact; }
     #results :global(section) { break-inside: avoid; }
