@@ -124,7 +124,15 @@ const icons: Record<string, string> = {
     <section class="panel" hidden>
       <h2 tabindex="-1">Tu Manual de cibercuidados</h2>
       <p id="profile"></p>
-      <p>Ordenamos tus prioridades multiplicando importancia por probabilidad. El resultado refleja tu valoración. Las situaciones sin puntuación quedan al final para que puedas revisarlas.</p>
+      <p>Ordenamos tus prioridades multiplicando importancia por probabilidad. El resultado refleja tu valoración, no una medición objetiva del riesgo. Las situaciones sin puntuación quedan al final para que puedas revisarlas.</p>
+      <p><strong>🎨 Escala de prioridad:</strong></p>
+      <ul class="priority-scale" aria-label="Escala de color de la prioridad">
+        <li class="priority--very-low">1–5 · Muy baja</li>
+        <li class="priority--low">6–10 · Baja</li>
+        <li class="priority--medium">11–15 · Media</li>
+        <li class="priority--high">16–20 · Alta</li>
+        <li class="priority--very-high">21–25 · Muy alta</li>
+      </ul>
       <div id="results"></div>
       <h3>Guías de referencia en inglés</h3>
       <ul>
@@ -245,8 +253,37 @@ const icons: Record<string, string> = {
   function addLine(parent: HTMLElement, label: string, text: string) {
     const line = document.createElement('p');
     const strong = document.createElement('strong');
-    strong.textContent = label + ' · ';
+    const markers: Record<string, string> = {
+      'Posible situación': '🔎',
+      'Por confirmar': '❔',
+      'Qué hacer': '🧭',
+      'Si ocurre': '🆘',
+    };
+    strong.textContent = `${markers[label] ?? ''}${markers[label] ? ' ' : ''}${label} · `;
     line.append(strong, text);
+    parent.append(line);
+  }
+
+  function addPriority(parent: HTMLElement, score: number | null, value: FormDataEntryValue | null, chance: FormDataEntryValue | null) {
+    const line = document.createElement('p');
+    const label = document.createElement('strong');
+    label.textContent = '🎯 Prioridad · ';
+    line.append(label);
+    if (!score) {
+      parent.classList.add('priority--pending');
+      line.append('Por valorar');
+    } else {
+      const levels = [
+        { max: 5, name: 'Muy baja', className: 'priority--very-low' },
+        { max: 10, name: 'Baja', className: 'priority--low' },
+        { max: 15, name: 'Media', className: 'priority--medium' },
+        { max: 20, name: 'Alta', className: 'priority--high' },
+        { max: 25, name: 'Muy alta', className: 'priority--very-high' },
+      ];
+      const level = levels.find(item => score <= item.max)!;
+      parent.classList.add(level.className);
+      line.append(level.name + " · " + score + " de 25 (" + value + " × " + chance + ")");
+    }
     parent.append(line);
   }
 
@@ -259,9 +296,10 @@ const icons: Record<string, string> = {
       const article = document.createElement('article');
       const heading = document.createElement('h3');
       heading.textContent = asset.nombre;
-      article.append(heading);
-      const priority = score ? `${value} × ${chance} = ${score} de 25` : 'Por valorar';
-      addLine(article, 'Prioridad', priority);
+      const header = document.createElement('header');
+      header.append(heading);
+      addPriority(header, score, value, chance);
+      article.append(header);
       addLine(article, 'Posible situación', asset.amenaza);
       for (const { control, answer } of checks(asset, answers)) {
         const section = document.createElement('section');
@@ -441,6 +479,23 @@ const icons: Record<string, string> = {
   #assessment :global(p) { margin-block: .6rem; }
   #results :global(h4) { margin: 1.25rem 0 .5rem; font-size: 1.15rem; }
   #results :global(section + section) { border-top: 1px solid var(--rule); margin-top: 1.25rem; }
+  #results { display: grid; gap: 1rem; }
+  #assessment #results :global(article) {
+    border: 1px solid var(--rule);
+    padding: clamp(.85rem, 3vw, 1.25rem);
+    color: #20231f;
+  }
+  #results :global(article) { background: var(--light-bg); }
+  #results :global(article > header) { margin: calc(-1 * clamp(.85rem, 3vw, 1.25rem)); margin-bottom: 1rem; padding: clamp(.85rem, 3vw, 1.25rem); }
+  #results :global(header h3) { margin: 0; }
+  #results :global(.priority--pending) { background: #f3f3f3; }
+  .priority-scale { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+  .priority-scale li { display: inline-block; padding: .3rem .5rem; border: 1px solid #555; color: #20231f; font-size: .9rem; }
+  .priority--very-low, #results :global(.priority--very-low) { background: #dff2df; }
+  .priority--low, #results :global(.priority--low) { background: #eaf1ca; }
+  .priority--medium, #results :global(.priority--medium) { background: #fff0b8; }
+  .priority--high, #results :global(.priority--high) { background: #ffdfbf; }
+  .priority--very-high, #results :global(.priority--very-high) { background: #f6c6c3; }
   .options { display: grid; gap: .5rem; margin-block: 1.5rem; }
   label, button { cursor: pointer; min-height: 2.8rem; padding: .65rem; border: 1px solid var(--rule); }
   label { display: flex; align-items: baseline; gap: .5rem; }
@@ -479,6 +534,7 @@ const icons: Record<string, string> = {
     #risk-map { position: static; max-height: none; overflow: visible; print-color-adjust: exact; break-inside: avoid; margin-bottom: 1rem; }
     #risk-map select, #risk-map p { display: none; }
     .toolbar, .track, .actions { display: none; }
+    #results { print-color-adjust: exact; }
     #results :global(section) { break-inside: avoid; }
     #results :global(h3) { break-after: avoid; }
   }
