@@ -1,5 +1,5 @@
 import catalog from '../data/escenarios.json';
-import data from '../data/diagnostico.json';
+import data from '../data/diagnostic';
 
 const assetLabels: Record<string, string> = {
   'lan-local': 'LAN', 'caja-local': 'Caja', 'pedidos-local': 'Pedidos',

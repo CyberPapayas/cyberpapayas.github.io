@@ -2,6 +2,12 @@
   "json.schemas": [
     {
       "fileMatch": [
+        "/src/data/cda.json"
+      ],
+      "url": "./schemas/cda.schema.json"
+    },
+    {
+      "fileMatch": [
         "/src/data/cdw.json"
       ],
       "url": "./schemas/cdw.schema.json"

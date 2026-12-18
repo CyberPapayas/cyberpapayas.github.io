@@ -64,29 +64,7 @@
             "minItems": 1,
             "uniqueItems": true,
             "items": {
-              "type": "string",
-              "enum": [
-                "equipo",
-                "linea",
-                "mensajes",
-                "nube",
-                "conexion",
-                "programas",
-                "correo",
-                "movil",
-                "dinero",
-                "fuentes",
-                "archivos",
-                "material",
-                "ubicacion",
-                "redes",
-                "demo",
-                "entorno-remoto",
-                "claves-ssh",
-                "lan-local",
-                "caja-local",
-                "pedidos-local"
-              ]
+              "$ref": "cda.schema.json#/definitions/assetId"
             }
           },
           "controlIds": {

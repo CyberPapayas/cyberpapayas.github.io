@@ -1,0 +1,207 @@
+{
+  "version": "0.1.0",
+  "updatedAt": "2026-12-18",
+  "reviewStatus": "pending",
+  "assets": [
+    {
+      "id": "CDA-001",
+      "key": "equipo",
+      "title": "Claves del equipo y baúl corporativo",
+      "description": "Las credenciales compartidas y los permisos de cada integrante para consultar o usar las cuentas del equipo.",
+      "references": [
+        "diagnostico.json#/activos/0"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-002",
+      "key": "linea",
+      "title": "Línea móvil, SIM y llamadas",
+      "description": "El control de tu número de teléfono y la recepción de llamadas, mensajes y códigos de verificación.",
+      "references": [
+        "diagnostico.json#/activos/1"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-003",
+      "key": "mensajes",
+      "title": "Mensajería y llamadas privadas",
+      "description": "El contenido de tus conversaciones y los datos que revelan con quién hablas y cuándo.",
+      "references": [
+        "diagnostico.json#/activos/2"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-004",
+      "key": "nube",
+      "title": "Datos y copias en la nube",
+      "description": "Los archivos y respaldos que conserva un proveedor, incluidos los datos que guarda en otras ubicaciones.",
+      "references": [
+        "diagnostico.json#/activos/3"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-005",
+      "key": "conexion",
+      "title": "Conexiones de red y VPN",
+      "description": "Los datos que viajan por la red y los registros que permiten relacionar tu actividad en línea contigo o con tu organización.",
+      "references": [
+        "diagnostico.json#/activos/4"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-006",
+      "key": "programas",
+      "title": "Aplicaciones y programas instalados",
+      "description": "Las aplicaciones que usas, sus instaladores y actualizaciones. Importa que provengan de quien dice distribuirlas y que nadie las haya alterado.",
+      "references": [
+        "diagnostico.json#/activos/5"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-007",
+      "key": "correo",
+      "title": "Correo y cuentas vinculadas",
+      "description": "El acceso a tu buzón, tus contactos y los enlaces que permiten recuperar otras cuentas.",
+      "references": [
+        "diagnostico.json#/activos/6"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-008",
+      "key": "movil",
+      "title": "Celular y conversaciones",
+      "description": "El acceso al celular y a lo que queda a la vista en la pantalla, las notificaciones y las aplicaciones abiertas.",
+      "references": [
+        "diagnostico.json#/activos/7"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-009",
+      "key": "dinero",
+      "title": "Dinero y pagos",
+      "description": "Los fondos que administras y las instrucciones de pago, en especial el monto y la cuenta de destino.",
+      "references": [
+        "diagnostico.json#/activos/8"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-010",
+      "key": "fuentes",
+      "title": "Identidad de fuentes y personas entrevistadas",
+      "description": "Los datos que permiten vincular un testimonio con una persona y los medios para seguir en contacto con ella.",
+      "references": [
+        "diagnostico.json#/activos/9"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-011",
+      "key": "archivos",
+      "title": "Documentos compartidos",
+      "description": "El contenido de los documentos que compartes y el control sobre quién puede leerlos, modificarlos o distribuirlos.",
+      "references": [
+        "diagnostico.json#/activos/10"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-012",
+      "key": "material",
+      "title": "Fotos y grabaciones originales",
+      "description": "Los originales de fotos, audios y videos y la posibilidad de recuperarlos si pierdes el equipo donde los guardas.",
+      "references": [
+        "diagnostico.json#/activos/11"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-013",
+      "key": "ubicacion",
+      "title": "Ubicación y recorridos",
+      "description": "Los lugares que frecuentas, tus rutas y los espacios de encuentro que pueden revelar una foto o una convocatoria.",
+      "references": [
+        "diagnostico.json#/activos/12"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-014",
+      "key": "redes",
+      "title": "Canales de difusión y redes sociales",
+      "description": "El control de tus perfiles y de quién puede publicar en ellos, así como el vínculo entre tu identidad y tu actividad pública.",
+      "references": [
+        "diagnostico.json#/activos/13"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-015",
+      "key": "demo",
+      "title": "Demos de proyectos para clientes",
+      "description": "Las versiones de prueba que compartes con clientes y la información del proyecto que se puede consultar en ellas.",
+      "references": [
+        "diagnostico.json#/activos/14"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-016",
+      "key": "entorno-remoto",
+      "title": "Acceso remoto al entorno de programación",
+      "description": "Las sesiones y túneles que permiten usar tu editor y acceder a los archivos de trabajo desde otro equipo.",
+      "references": [
+        "diagnostico.json#/activos/15"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-017",
+      "key": "claves-ssh",
+      "title": "Claves de acceso a repositorios",
+      "description": "Las claves SSH y las autorizaciones que permiten consultar o modificar el código de tus proyectos y los de tus clientes.",
+      "references": [
+        "diagnostico.json#/activos/16"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-018",
+      "key": "lan-local",
+      "title": "Red local del negocio (LAN y Wi-Fi)",
+      "description": "La red que conecta los equipos del negocio, el acceso a esos equipos y la configuración del router.",
+      "references": [
+        "diagnostico.json#/activos/17"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-019",
+      "key": "caja-local",
+      "title": "Caja y sistema de ventas",
+      "description": "Los registros de ventas y los permisos para cobrar, cambiar precios, autorizar devoluciones o administrar la caja.",
+      "references": [
+        "diagnostico.json#/activos/18"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "CDA-020",
+      "key": "pedidos-local",
+      "title": "Pedidos y datos de entrega",
+      "description": "Los datos de cada pedido, incluidos los nombres, teléfonos y domicilios que necesitas para realizar las entregas.",
+      "references": [
+        "diagnostico.json#/activos/19"
+      ],
+      "status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import catalog from '../../data/cda.json';
+import cdw from '../../data/cdw.json';
+import cdc from '../../data/cdc.json';
+import scenarios from '../../data/escenarios.json';
+
+const { assets, version, updatedAt, reviewStatus } = catalog;
+const description = 'Consulta qué protege cada activo del Diagnóstico digital, sus debilidades y las medidas de cibercuidado relacionadas.';
+const reviews: Record<string, string> = { pending: 'Pendiente de revisión', 'in-review': 'En revisión', reviewed: 'Revisado' };
+const states: Record<string, string> = { draft: 'Borrador', published: 'Publicado', retired: 'Retirado' };
+const date = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UTC' });
+const entries = assets.map(asset => {
+  const weaknesses = cdw.weaknesses.filter(w => w.assetIds.includes(asset.id));
+  const controls = new Set(weaknesses.flatMap(w => w.controlIds));
+  for (const scenario of scenarios.adicionales) {
+    if (scenario.activo === asset.key && scenario.cdc) controls.add(scenario.cdc);
+  }
+  return { asset, weaknesses, measures: cdc.measures.filter(m => controls.has(m.id)) };
+});
+---
+<SiteLayout title="Catálogo CDA — CyberPapayas" {description}>
+  <main class="shell catalog">
+    <a href="/diagnostico-digital/">← Diagnóstico digital</a>
+    <h1>Catálogo de activos</h1>
+    <p>Civil Digital Asset (CDA) · {assets.length} fichas</p>
+    <p class="metadata">Versión {version} · {reviews[reviewStatus]} · Actualizado el <time datetime={updatedAt}>{date.format(new Date(updatedAt))}</time></p>
+    {entries.map(({ asset, weaknesses, measures }) => (
+      <article id={asset.id}>
+        <a href={'#' + asset.id}>{asset.id}</a>
+        <h2>{asset.title}</h2>
+        <p class="metadata">{states[asset.status]}</p>
+        <p><strong>Qué se protege</strong> · {asset.description}</p>
+        <h3>Debilidades relacionadas</h3>
+        <ul>{weaknesses.map(w => <li><a href={'/cdw/#' + w.id}>{w.id} · {w.title}</a></li>)}</ul>
+        <h3>Contramedidas relacionadas</h3>
+        <ul>{measures.map(m => <li><a href={'/cdc/#' + m.id}>{m.id} · {m.title}</a></li>)}</ul>
+      </article>
+    ))}
+  </main>
+</SiteLayout>
+<style>
+  .catalog { padding-block: 2rem 4rem; }
+  h1 { font-size: clamp(2.2rem, 7vw, 5rem); line-height: 1; }
+  article { max-width: 72ch; padding-block: 1.5rem; border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  h2 { margin-block: .4rem; }
+  .metadata { font: .9rem/1.6 var(--font-mono); }
+</style>

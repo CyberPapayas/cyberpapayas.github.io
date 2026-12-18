@@ -2,6 +2,8 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import catalog from '../../data/cdw.json';
 import cdc from '../../data/cdc.json';
+import cda from '../../data/cda.json';
+const assets = new Map(cda.assets.map(asset => [asset.id, asset.title]));
 const titles = new Map(cdc.measures.map(m => [m.id, m.title]));
 const { weaknesses, version, updatedAt, reviewStatus } = catalog;
 
@@ -23,6 +25,8 @@ const date = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeZone: 'UT
         <p class="metadata">{states[m.status]}</p>
         <p>{m.description}</p>
         <p><strong>Cómo comprobarlo</strong> · {m.assessment.question}</p>
+        <h3>Activos relacionados</h3>
+        <ul>{m.assetIds.map(id => <li><a href={'/cda/#' + id}>{id} · {assets.get(id)}</a></li>)}</ul>
         <h3>Contramedidas relacionadas</h3>
         <ul>{m.controlIds.map(id => <li><a href={'/cdc/#' + id}>{id} · {titles.get(id)}</a></li>)}</ul>
       </article>

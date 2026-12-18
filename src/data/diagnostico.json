@@ -281,7 +281,6 @@
     {
       "id": "equipo",
       "tipoAmenaza": "Acceso indebido",
-      "nombre": "Claves del equipo y baúl corporativo",
       "amenaza": "Alguien podría conservar o copiar credenciales de la organización.",
       "pregunta": "¿Usan un baúl de claves corporativo con cuentas individuales y permisos por función?",
       "debilidad": "Las claves compartidas por chat o en documentos pueden quedar fuera del control del equipo.",
@@ -292,7 +291,6 @@
     {
       "id": "linea",
       "tipoAmenaza": "Interceptación",
-      "nombre": "Línea móvil, SIM y llamadas",
       "amenaza": "Otra persona podría recibir llamadas o códigos destinados a tu número.",
       "pregunta": "¿Tienes una clave de atención con el operador o una protección adicional para cambios de SIM y portabilidad?",
       "debilidad": "Los cambios de línea podrían depender de comprobaciones débiles.",
@@ -303,7 +301,6 @@
     {
       "id": "mensajes",
       "tipoAmenaza": "Interceptación",
-      "nombre": "Mensajería y llamadas privadas",
       "amenaza": "Terceros podrían acceder al contenido de conversaciones sensibles.",
       "pregunta": "¿Usas un servicio con cifrado de extremo a extremo para tus conversaciones sensibles?",
       "debilidad": "El canal usado puede exponer el contenido durante el envío.",
@@ -314,7 +311,6 @@
     {
       "id": "nube",
       "tipoAmenaza": "Divulgación",
-      "nombre": "Datos y copias en la nube",
       "amenaza": "Un acceso indebido al almacenamiento podría revelar archivos sensibles.",
       "pregunta": "¿Exiges cifrado para los archivos y respaldos que guardas en la nube?",
       "debilidad": "Los archivos o sus copias pueden quedar legibles para terceros.",
@@ -325,7 +321,6 @@
     {
       "id": "conexion",
       "tipoAmenaza": "Interceptación",
-      "nombre": "Conexiones de red y VPN",
       "amenaza": "La red local o el proveedor de la VPN podrían observar información sobre tus conexiones.",
       "pregunta": "Cuando necesitas una VPN, ¿compruebas quién la opera y qué registros conserva?",
       "debilidad": "Una VPN puede trasladar la confianza a un proveedor desconocido.",
@@ -336,7 +331,6 @@
     {
       "id": "programas",
       "tipoAmenaza": "Software malicioso",
-      "nombre": "Aplicaciones y programas instalados",
       "amenaza": "Un instalador manipulado podría capturar información del equipo.",
       "pregunta": "¿Instalas programas desde fuentes oficiales y evitas versiones pirateadas o con cracks?",
       "debilidad": "Un activador o instalador de origen incierto puede incluir programas maliciosos.",
@@ -347,7 +341,6 @@
     {
       "id": "correo",
       "tipoAmenaza": "Acceso indebido",
-      "nombre": "Correo y cuentas vinculadas",
       "amenaza": "Alguien podría entrar al correo y restablecer otras contraseñas.",
       "pregunta": "¿Usas una contraseña exclusiva para el correo?",
       "debilidad": "Una contraseña repetida puede exponer varias cuentas.",
@@ -358,7 +351,6 @@
     {
       "id": "movil",
       "tipoAmenaza": "Acceso indebido",
-      "nombre": "Celular y conversaciones",
       "amenaza": "Otra persona podría leer mensajes al tener el teléfono en sus manos.",
       "pregunta": "¿Se bloquea automáticamente el celular y exige un código o biometría para abrirlo?",
       "debilidad": "El celular puede quedar accesible después de usarlo.",
@@ -369,7 +361,6 @@
     {
       "id": "dinero",
       "tipoAmenaza": "Suplantación",
-      "nombre": "Dinero y pagos",
       "amenaza": "Alguien podría hacerse pasar por un contacto y desviar un pago.",
       "pregunta": "¿Confirmas los cambios de cuenta de destino por un canal que ya conocías?",
       "debilidad": "Una solicitud falsa podría pasar por una instrucción legítima.",
@@ -380,7 +371,6 @@
     {
       "id": "fuentes",
       "tipoAmenaza": "Divulgación",
-      "nombre": "Identidad de fuentes y personas entrevistadas",
       "amenaza": "Un testimonio podría revelar quién lo entregó y exponer a esa persona a represalias.",
       "pregunta": "¿Guardas por separado los testimonios y los datos que identifican a cada persona, con acceso restringido?",
       "debilidad": "Quien consulta el relato podría asociarlo con una identidad.",
@@ -391,7 +381,6 @@
     {
       "id": "archivos",
       "tipoAmenaza": "Divulgación",
-      "nombre": "Documentos compartidos",
       "amenaza": "Un enlace reenviado podría dar acceso a expedientes o listas privadas.",
       "pregunta": "¿Restringes los documentos privados a las cuentas que necesitan consultarlos?",
       "debilidad": "Los permisos pueden incluir a personas ajenas a la actividad.",
@@ -402,7 +391,6 @@
     {
       "id": "material",
       "tipoAmenaza": "Pérdida",
-      "nombre": "Fotos y grabaciones originales",
       "amenaza": "Una pérdida o daño del equipo podría borrar la única copia de una grabación.",
       "pregunta": "¿Tienes una copia protegida en otro lugar y has comprobado que puedes recuperarla?",
       "debilidad": "Puede faltar una copia recuperable del material.",
@@ -413,7 +401,6 @@
     {
       "id": "ubicacion",
       "tipoAmenaza": "Divulgación",
-      "nombre": "Ubicación y recorridos",
       "amenaza": "Una publicación podría revelar dónde estás o dónde se reúne el grupo.",
       "pregunta": "¿Revisas las pistas de ubicación antes de compartir fotos, rutas o convocatorias?",
       "debilidad": "El fondo de una imagen o sus datos pueden revelar un lugar sensible.",
@@ -424,7 +411,6 @@
     {
       "id": "redes",
       "tipoAmenaza": "Suplantación",
-      "nombre": "Canales de difusión y redes sociales",
       "amenaza": "Una persona con acceso a la cuenta podría publicar mensajes en tu nombre.",
       "pregunta": "¿Revisas quién tiene permisos para publicar y retiras los accesos que ya no se usan?",
       "debilidad": "Los permisos antiguos podrían seguir activos.",
@@ -434,7 +420,6 @@
     },
     {
       "id": "demo",
-      "nombre": "Demos de proyectos para clientes",
       "tipoAmenaza": "Exposición de demos",
       "amenaza": "Una persona ajena al proyecto podría abrir una demo compartida y ver información del cliente.",
       "pregunta": "¿Restringes las demos privadas a personas autorizadas y retiras el enlace al terminar?",
@@ -445,7 +430,6 @@
     },
     {
       "id": "entorno-remoto",
-      "nombre": "Acceso remoto al entorno de programación",
       "tipoAmenaza": "Acceso al entorno",
       "amenaza": "Una sesión remota que ya no necesitas podría mantener accesible tu entorno de trabajo.",
       "pregunta": "¿Cierras los túneles de acceso remoto al editor cuando dejan de ser necesarios?",
@@ -456,7 +440,6 @@
     },
     {
       "id": "claves-ssh",
-      "nombre": "Claves de acceso a repositorios",
       "tipoAmenaza": "Acceso al código",
       "amenaza": "Una clave de un equipo antiguo podría seguir dando acceso al código de un cliente.",
       "pregunta": "¿Revisas las claves SSH autorizadas y retiras las de equipos que ya no usas?",
@@ -467,7 +450,6 @@
     },
     {
       "id": "lan-local",
-      "nombre": "Red local del negocio (LAN y Wi-Fi)",
       "tipoAmenaza": "Acceso desde la red de visitas",
       "amenaza": "Un dispositivo conectado como visitante podría alcanzar equipos internos del negocio.",
       "pregunta": "¿La red de visitas tiene bloqueado el acceso a los equipos internos y a la administración del router?",
@@ -478,7 +460,6 @@
     },
     {
       "id": "caja-local",
-      "nombre": "Caja y sistema de ventas",
       "tipoAmenaza": "Cambios sin autorización",
       "amenaza": "Alguien con el acceso de caja podría modificar precios o autorizar devoluciones.",
       "pregunta": "¿La cuenta de uso diario de la caja limita los cambios de precios, devoluciones y administración según la función?",
@@ -489,7 +470,6 @@
     },
     {
       "id": "pedidos-local",
-      "nombre": "Pedidos y datos de entrega",
       "tipoAmenaza": "Divulgación",
       "amenaza": "Un registro de pedidos accesible a terceros podría revelar teléfonos y domicilios de clientes.",
       "pregunta": "¿Limitas quién puede consultar los datos de entrega y revisas cuándo dejan de ser necesarios?",

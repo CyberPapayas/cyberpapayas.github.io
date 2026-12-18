@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Civil Digital Asset (CDA)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "updatedAt",
+    "reviewStatus",
+    "assets"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewStatus": {
+      "enum": [
+        "pending",
+        "in-review",
+        "reviewed"
+      ]
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "key",
+          "title",
+          "description",
+          "references",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/assetId"
+          },
+          "key": {
+            "type": "string",
+            "description": "Clave del activo en el diagnóstico y los escenarios.",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "references": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "published",
+              "retired"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "assetId": {
+      "type": "string",
+      "enum": [
+        "CDA-001",
+        "CDA-002",
+        "CDA-003",
+        "CDA-004",
+        "CDA-005",
+        "CDA-006",
+        "CDA-007",
+        "CDA-008",
+        "CDA-009",
+        "CDA-010",
+        "CDA-011",
+        "CDA-012",
+        "CDA-013",
+        "CDA-014",
+        "CDA-015",
+        "CDA-016",
+        "CDA-017",
+        "CDA-018",
+        "CDA-019",
+        "CDA-020"
+      ]
+    }
+  }
+}

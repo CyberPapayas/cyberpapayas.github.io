@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "updatedAt": "2026-12-18",
   "reviewStatus": "pending",
   "weaknesses": [
@@ -9,8 +9,8 @@
       "description": "Un código puede quedar visible incluso con la pantalla bloqueada.",
       "category": "Dispositivos",
       "assetIds": [
-        "movil",
-        "correo"
+        "CDA-008",
+        "CDA-007"
       ],
       "controlIds": [
         "CDC-001"
@@ -35,7 +35,7 @@
       "description": "Las claves compartidas por chat o en documentos pueden quedar fuera del control del equipo.",
       "category": "Cuentas",
       "assetIds": [
-        "equipo"
+        "CDA-001"
       ],
       "controlIds": [
         "CDC-010"
@@ -59,7 +59,7 @@
       "description": "Los cambios de línea podrían depender de comprobaciones débiles.",
       "category": "Comunicaciones",
       "assetIds": [
-        "linea"
+        "CDA-002"
       ],
       "controlIds": [
         "CDC-011"
@@ -83,7 +83,7 @@
       "description": "El canal usado puede exponer el contenido durante el envío.",
       "category": "Comunicaciones",
       "assetIds": [
-        "mensajes"
+        "CDA-003"
       ],
       "controlIds": [
         "CDC-012"
@@ -107,7 +107,7 @@
       "description": "Los archivos o sus copias pueden quedar legibles para terceros.",
       "category": "Datos",
       "assetIds": [
-        "nube"
+        "CDA-004"
       ],
       "controlIds": [
         "CDC-013"
@@ -131,7 +131,7 @@
       "description": "Una VPN puede trasladar la confianza a un proveedor desconocido.",
       "category": "Comunicaciones",
       "assetIds": [
-        "conexion"
+        "CDA-005"
       ],
       "controlIds": [
         "CDC-014"
@@ -155,7 +155,7 @@
       "description": "Un activador o instalador de origen incierto puede incluir programas maliciosos.",
       "category": "Dispositivos",
       "assetIds": [
-        "programas"
+        "CDA-006"
       ],
       "controlIds": [
         "CDC-015"
@@ -179,7 +179,7 @@
       "description": "Una contraseña repetida puede exponer varias cuentas.",
       "category": "Cuentas",
       "assetIds": [
-        "correo"
+        "CDA-007"
       ],
       "controlIds": [
         "CDC-016",
@@ -204,8 +204,8 @@
       "description": "El celular puede quedar accesible después de usarlo.",
       "category": "Dispositivos",
       "assetIds": [
-        "movil",
-        "mensajes"
+        "CDA-008",
+        "CDA-003"
       ],
       "controlIds": [
         "CDC-017"
@@ -230,7 +230,7 @@
       "description": "Una solicitud falsa podría pasar por una instrucción legítima.",
       "category": "Pagos",
       "assetIds": [
-        "dinero"
+        "CDA-009"
       ],
       "controlIds": [
         "CDC-018"
@@ -254,7 +254,7 @@
       "description": "Quien consulta el relato podría asociarlo con una identidad.",
       "category": "Datos",
       "assetIds": [
-        "fuentes"
+        "CDA-010"
       ],
       "controlIds": [
         "CDC-019"
@@ -278,8 +278,8 @@
       "description": "Los permisos pueden incluir a personas ajenas a la actividad.",
       "category": "Datos",
       "assetIds": [
-        "archivos",
-        "nube"
+        "CDA-011",
+        "CDA-004"
       ],
       "controlIds": [
         "CDC-020"
@@ -304,7 +304,7 @@
       "description": "Puede faltar una copia recuperable del material.",
       "category": "Datos",
       "assetIds": [
-        "material"
+        "CDA-012"
       ],
       "controlIds": [
         "CDC-021"
@@ -328,7 +328,7 @@
       "description": "El fondo de una imagen o sus datos pueden revelar un lugar sensible.",
       "category": "Datos",
       "assetIds": [
-        "ubicacion"
+        "CDA-013"
       ],
       "controlIds": [
         "CDC-022"
@@ -352,7 +352,7 @@
       "description": "Los permisos antiguos podrían seguir activos.",
       "category": "Cuentas",
       "assetIds": [
-        "redes"
+        "CDA-014"
       ],
       "controlIds": [
         "CDC-023"
@@ -376,8 +376,8 @@
       "description": "Los enlaces de recuperación podrían quedar accesibles al prestar el celular.",
       "category": "Dispositivos",
       "assetIds": [
-        "movil",
-        "correo"
+        "CDA-008",
+        "CDA-007"
       ],
       "controlIds": [
         "CDC-002",
@@ -403,8 +403,8 @@
       "description": "Un celular desbloqueado podría dejar a la vista conversaciones y códigos de verificación.",
       "category": "Comunicaciones",
       "assetIds": [
-        "movil",
-        "mensajes"
+        "CDA-008",
+        "CDA-003"
       ],
       "controlIds": [
         "CDC-003",
@@ -430,7 +430,7 @@
       "description": "Una contraseña robada podría bastar para entrar.",
       "category": "Cuentas",
       "assetIds": [
-        "correo"
+        "CDA-007"
       ],
       "controlIds": [
         "CDC-004"
@@ -454,7 +454,7 @@
       "description": "Perder el equipo podría dejarte sin acceso.",
       "category": "Cuentas",
       "assetIds": [
-        "correo"
+        "CDA-007"
       ],
       "controlIds": [
         "CDC-005"
@@ -478,7 +478,7 @@
       "description": "Los detalles personales pueden hacer creíble una suplantación.",
       "category": "Cuentas",
       "assetIds": [
-        "correo"
+        "CDA-007"
       ],
       "controlIds": [
         "CDC-006"
@@ -502,7 +502,7 @@
       "description": "Una clave expuesta podría seguir vigente.",
       "category": "Cuentas",
       "assetIds": [
-        "equipo"
+        "CDA-001"
       ],
       "controlIds": [
         "CDC-007"
@@ -526,7 +526,7 @@
       "description": "Un desvío desconocido podría redirigir llamadas entrantes.",
       "category": "Comunicaciones",
       "assetIds": [
-        "linea"
+        "CDA-002"
       ],
       "controlIds": [
         "CDC-008"
@@ -550,7 +550,7 @@
       "description": "La ubicación de las copias puede diferir de la del archivo principal.",
       "category": "Datos",
       "assetIds": [
-        "nube"
+        "CDA-004"
       ],
       "controlIds": [
         "CDC-009"
@@ -574,7 +574,7 @@
       "description": "Una persona ajena al proyecto podría abrir una demo compartida y ver información del cliente.",
       "category": "Desarrollo independiente",
       "assetIds": [
-        "demo"
+        "CDA-015"
       ],
       "controlIds": [
         "CDC-033"
@@ -598,7 +598,7 @@
       "description": "Una sesión remota que ya no necesitas podría mantener accesible tu entorno de trabajo.",
       "category": "Desarrollo independiente",
       "assetIds": [
-        "entorno-remoto"
+        "CDA-016"
       ],
       "controlIds": [
         "CDC-034"
@@ -622,7 +622,7 @@
       "description": "Una clave de un equipo antiguo podría seguir dando acceso al código de un cliente.",
       "category": "Desarrollo independiente",
       "assetIds": [
-        "claves-ssh"
+        "CDA-017"
       ],
       "controlIds": [
         "CDC-035"
@@ -646,7 +646,7 @@
       "description": "Un dispositivo conectado como visitante podría alcanzar equipos internos del negocio.",
       "category": "Pequeño comercio",
       "assetIds": [
-        "lan-local"
+        "CDA-018"
       ],
       "controlIds": [
         "CDC-036"
@@ -670,7 +670,7 @@
       "description": "Alguien con el acceso de caja podría modificar precios o autorizar devoluciones.",
       "category": "Pequeño comercio",
       "assetIds": [
-        "caja-local"
+        "CDA-019"
       ],
       "controlIds": [
         "CDC-037"
@@ -694,7 +694,7 @@
       "description": "Un registro de pedidos accesible a terceros podría revelar teléfonos y domicilios de clientes.",
       "category": "Pequeño comercio",
       "assetIds": [
-        "pedidos-local"
+        "CDA-020"
       ],
       "controlIds": [
         "CDC-038"
