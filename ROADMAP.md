@@ -278,6 +278,7 @@ Values retain the supplied notation: periods separate thousands and commas mark 
 - [ ] Expand scenario coverage beyond email, mobile devices and cloud storage.
 - [ ] Build **Civil Digital Weakness (CDW)** from weaknesses already described in assets and controls. Give each observable condition a stable ID such as `CDW-001`. Record its title, description, category, assessment question and answer indicating exposure, references, and editorial status.
 - [ ] Link CDW entries to assets, controls and scenarios through `assetIds`, `controlIds` and `scenarioIds`. Each relationship is many-to-many. Assess impact and likelihood per scenario and attach incident response guidance to that scenario.
+- [ ] Create the **Civil Digital Attack Pattern (CDAP)** catalog for recurring attack patterns affecting civil society, with stable IDs such as `CDAP-001`.
 - [ ] Verify the full questionnaire, risk map and personalized manual in desktop and mobile browsers, including unanswered ratings and cases without an identified support network.
 
 ## Next Action
