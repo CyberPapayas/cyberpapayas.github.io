@@ -7,7 +7,7 @@ const levels = [
   { title: '¿Qué actividades realizas?', options: Object.keys(data.actividades) },
   { title: '¿En qué condiciones las realizas?', options: Object.keys(data.contextos) },
 ];
-const ratings = ['1', '2', '3', '4', '5', 'No sé'];
+const ratings = ['No sé', '1', '2', '3', '4', '5'];
 const profiles = ['📣', '🎙️', '🏢', '🤝', '🏛️', '👤'];
 const icons: Record<string, string> = {
   equipo: '🔑', linea: '📞', mensajes: '💬', nube: '☁️', conexion: '🌐',
@@ -108,12 +108,15 @@ const icons: Record<string, string> = {
           <p>{asset.amenaza}</p>
           <p data-finding></p>
           {['Importancia del recurso · 1 mínima, 5 máxima', 'Probabilidad según tu criterio · 1 muy baja, 5 muy alta'].map((question, index) => (
-            <fieldset>
-              <legend>{question}</legend>
-              {ratings.map(value => (
-                <label><input type="radio" name={`${index ? 'chance' : 'value'}-${asset.id}`} value={value} checked={value === 'No sé'} />{value}</label>
-              ))}
-            </fieldset>
+            <div class="rating">
+              <label for={`${index ? 'chance' : 'value'}-${asset.id}`}>{question}</label>
+              <input type="range" min="0" max="5" step="1" value="0" aria-valuetext="No sé"
+                id={`${index ? 'chance' : 'value'}-${asset.id}`}
+                name={`${index ? 'chance' : 'value'}-${asset.id}`} />
+              <div class="ticks" aria-hidden="true">
+                {ratings.map((value, i) => <span class:list={{ selected: i === 0 }}>{value}</span>)}
+              </div>
+            </div>
           ))}
         </article>
       ))}
@@ -177,9 +180,20 @@ const icons: Record<string, string> = {
     return ['basic', 'unknown'].includes(form.querySelector<HTMLInputElement>('[name=experience]:checked')!.value);
   }
   const edited = new Set<HTMLInputElement>();
+  function syncRating(input: HTMLInputElement) {
+    const ticks = input.parentElement!.querySelectorAll('.ticks span');
+    ticks.forEach((tick, i) => tick.classList.toggle('selected', i === input.valueAsNumber));
+    input.setAttribute('aria-valuetext', ticks[input.valueAsNumber].textContent!);
+  }
+  form.addEventListener('input', event => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== 'range') return;
+    syncRating(input);
+    updateMap(new FormData(form), input.closest<HTMLElement>('[data-asset]')?.dataset.asset);
+  });
   form.addEventListener('change', event => {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement)) return;
+    if (!(input instanceof HTMLInputElement) || input.type === 'range') return;
     edited.add(input);
     if (current === 0) applyProfiles(new FormData(form));
     if (current >= 0 && current < 4) suggest(new FormData(form));
@@ -307,7 +321,12 @@ const icons: Record<string, string> = {
         const id = article.dataset.asset!;
         article.hidden = !answers.getAll('asset').includes(id);
         if (article.hidden) {
-          article.querySelectorAll('input').forEach(input => input.checked = input.defaultChecked);
+          article.querySelectorAll('input').forEach(input => {
+            if (input.type === 'range') {
+              input.value = input.defaultValue;
+              syncRating(input);
+            } else input.checked = input.defaultChecked;
+          });
         }
         const note = article.querySelector('[data-finding]');
         if (note) note.textContent = finding(data.activos.find(asset => asset.id === id)!, answers);
@@ -338,6 +357,7 @@ const icons: Record<string, string> = {
   });
   function reset() {
     form.reset();
+    form.querySelectorAll<HTMLInputElement>('input[type=range]').forEach(syncRating);
     updateMap(new FormData(form));
     edited.clear();
     results.replaceChildren();
@@ -429,6 +449,24 @@ const icons: Record<string, string> = {
   .resource { margin-block: .5rem; }
   fieldset { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
   fieldset label { display: inline-flex; margin: .3rem .25rem 0 0; }
+  .rating { margin-top: 1.25rem; }
+  .rating label { display: block; border: 0; padding: 0; min-height: 0; }
+  .rating input {
+    display: block;
+    width: calc(100% - 2rem);
+    margin: 0 1rem;
+    height: 2.75rem;
+    cursor: pointer;
+    accent-color: var(--light-ink);
+  }
+  .ticks {
+    display: flex;
+    justify-content: space-between;
+    margin: -.25rem 1.5rem 0;
+    font-size: .875rem;
+  }
+  .ticks span { width: 0; display: flex; justify-content: center; white-space: nowrap; }
+  .ticks .selected { font-weight: var(--weight-heading); text-decoration: underline .2rem var(--papaya-bg); text-underline-offset: .18em; }
   button { background: var(--light-bg); color: var(--light-ink); font-weight: var(--weight-subheading); }
   #clear { border: 0; text-decoration: underline; white-space: nowrap; }
   #next { background: var(--papaya-bg); color: var(--papaya-ink); border-color: transparent; }
