@@ -281,6 +281,45 @@ Values retain the supplied notation: periods separate thousands and commas mark 
 - [ ] Create the **Civil Digital Attack Pattern (CDAP)** catalog for recurring attack patterns affecting civil society, with stable IDs such as `CDAP-001`.
 - [ ] Verify the full questionnaire, risk map and personalized manual in desktop and mobile browsers, including unanswered ratings and cases without an identified support network.
 
+### Diagnostic development plan
+
+Follow the [eight-step flow](docs/diagnostic-flow.md) and the
+[CDDC distribution contract](https://github.com/Civil-Digital-Defense-Commons/knowledge/blob/main/ARCHITECTURE.md).
+Obtain explicit approval before implementing each MVP.
+
+#### MVP 1 · 2D attack surface · Steps 1–4
+
+Use a reviewed, versioned CDDC distribution with fictional examples. Report
+mapping gaps upstream. Do not define catalog terms in the application.
+
+- [ ] Complete steps 1–4 without a matching profile.
+- [ ] Combine suggestions without duplicates and offer the full list at each selection step.
+- [ ] Explain why a pair appeared and let the person change its status.
+- [ ] Remove an asset without leaving stale entries in the matrix.
+- [ ] Offer equivalent list controls on mobile and by keyboard, without relying on color or hover.
+
+Pause here for feedback before building MVP 2.
+
+#### MVP 2 · Threats and weaknesses · Steps 5–6
+
+- [ ] Distinguish an applicable route from a confirmed weakness.
+- [ ] Allow unanswered checks without assuming exposure.
+- [ ] Show threats even when no weakness has been documented.
+- [ ] Include accidental events without requiring an actor or attack vector.
+
+#### MVP 3 · 3D risk surface · Step 7
+
+- [ ] Keep scenarios sharing a coordinate individually inspectable.
+- [ ] Document the aggregation rule before showing one height for multiple scenarios.
+- [ ] Distinguish unrated scenarios from low scores.
+- [ ] Keep events without a vector visible in the table.
+
+#### MVP 4 · Personal protection plan · Step 8
+
+- [ ] Adjust recommendations without changing the original assessment.
+- [ ] If no option fits, explain which constraint matters and let the person revisit it.
+- [ ] Distinguish choosing a measure from confirming its implementation.
+
 ## Next Action
 
 Complete the first website integration of the prepared brand system:

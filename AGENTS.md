@@ -1,5 +1,10 @@
 # CyberPapayas · GitHub Pages
 
+- El [flujo del diagnóstico](docs/diagnostic-flow.md) y su interfaz Astro
+  pertenecen a este repositorio. Sigue el [plan de desarrollo](ROADMAP.md#diagnostic-development-plan).
+  Pide aprobación expresa antes de implementar cada MVP o integrar una
+  distribución de CDDC. No edites `knowledge` desde una tarea del sitio.
+
 - Conserva los cambios ajenos y limita el diff a la solicitud. Usa Node.js 24, el lockfile y Astro estático. Consulta [README.md](README.md) para comandos.
 - Lee [ROADMAP.md](ROADMAP.md) cuando necesites contexto sobre decisiones, prioridades o deudas pendientes.
 - Antes de implementar una mejora o deuda propuesta, si el usuario aún no ha decidido qué hacer con ella, pregúntale si prefiere anotarla en el ROADMAP, implementarla ahora o descartarla. Si ya eligió, sigue su decisión.
