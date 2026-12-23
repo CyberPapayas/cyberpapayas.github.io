@@ -1,6 +1,7 @@
 # CyberPapayas · GitHub Pages
 
 - Usa Beads para gestionar tareas del sitio. Consulta `bd ready` para ver las disponibles y `bd show <id>` para leer los detalles.
+- Al iniciar una tarea, ejecuta `bd prime`. Si verificas un hallazgo que servirá en futuras sesiones, guárdalo con `bd remember`.
 
 - El [flujo del diagnóstico](docs/diagnostic-flow.md) y su interfaz Astro
   pertenecen a este repositorio. Sigue el [plan de desarrollo](ROADMAP.md#diagnostic-development-plan).
