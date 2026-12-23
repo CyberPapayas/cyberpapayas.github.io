@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "cyberpapayas_github_io",
+  "project_id": "9d968dfb-8c23-4e24-b0cc-02ee43eaec2b"
+}

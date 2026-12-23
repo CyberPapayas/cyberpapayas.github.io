@@ -1,5 +1,7 @@
 # CyberPapayas · GitHub Pages
 
+- Usa Beads para gestionar tareas del sitio. Consulta `bd ready` para ver las disponibles y `bd show <id>` para leer los detalles.
+
 - El [flujo del diagnóstico](docs/diagnostic-flow.md) y su interfaz Astro
   pertenecen a este repositorio. Sigue el [plan de desarrollo](ROADMAP.md#diagnostic-development-plan).
   Pide aprobación expresa antes de implementar cada MVP o integrar una
