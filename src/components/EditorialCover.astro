@@ -1,0 +1,90 @@
+---
+import mark from '@cyberpapayas/brand/assets/logos/imagotipo.svg?url';
+import visual from '@cyberpapayas/brand/identity/visual.json';
+
+interface Props { title: string; series: string }
+const { title, series } = Astro.props;
+const { widthPx, heightPx } = visual.referenceFormats.feed;
+const { background, foreground, accent } = visual.colorComposition.percentByRole;
+---
+
+<div class="cover" data-piece="cover" style={{
+  aspectRatio: `${widthPx} / ${heightPx}`,
+  gridTemplateRows: `${background}% ${foreground}% ${accent}%`,
+}}>
+  <div class="opening">
+    <div class="series">
+      <span data-field="series">{series}</span>
+      <svg aria-hidden="true" viewBox="0 0 120 36" fill="currentColor">
+        <path d="M0 0h10v36H0zm17 0h6v36h-6zm13 0h4v36h-4zm11 0h3v36h-3zm10 0h2v36h-2zm9 0h1v36h-1z"/>
+        <path d="M102 0v36M84 18h36" stroke="currentColor" stroke-width="3"/>
+      </svg>
+    </div>
+    <h1 data-field="title">{title}</h1>
+  </div>
+  <div class="signal" aria-hidden="true">
+    <svg viewBox="0 0 1080 630" fill="none">
+      <!-- Una onda cruza el horizonte; las dos mitades comparten la misma curva. -->
+      <defs>
+        <g id="cover-wave">
+          {Array.from({ length: 32 }, (_, i) => (
+            <path d={`M-40 ${120 + i * 15} C 290 ${-130 + i * 28}, 400 ${550 - i * 12}, 730 ${278 + i * 9} S 1100 ${102 + i * 15}, 1200 ${190 + i * 14}`} />
+          ))}
+        </g>
+        <clipPath id="cover-sky"><rect width="1080" height="225"/></clipPath>
+        <clipPath id="cover-ground"><rect y="225" width="1080" height="405"/></clipPath>
+      </defs>
+      <use href="#cover-wave" clip-path="url(#cover-sky)" stroke="currentColor" stroke-width="3"/>
+      <use href="#cover-wave" clip-path="url(#cover-ground)" stroke="var(--papaya-bg)" stroke-width="3"/>
+      <g stroke="currentColor" stroke-width="22">
+        <path d="M599 91a230 230 0 0 1 322 0M641 134a170 170 0 0 1 238 0M683 177a110 110 0 0 1 154 0"/>
+      </g>
+      <circle cx="760" cy="225" r="31" fill="var(--papaya-accent)"/>
+      <g stroke="var(--papaya-accent)" stroke-width="3">
+        <path d="M760 260V590" stroke-dasharray="6 10"/>
+        <path d="M66 506v56m-28-28h56m638 0h56m-28-28v56m254-56v56m-28-28h56"/>
+      </g>
+    </svg>
+  </div>
+  <div class="signature">
+    <img src={mark} alt="CyberPapayas" />
+    <span data-field="category">Cibercuidados</span>
+  </div>
+</div>
+
+<style>
+  .cover {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 36rem);
+    margin-inline: auto;
+    color: var(--papaya-ink);
+    font-synthesis: none;
+  }
+  /* El espacio inferior reserva la parte de la onda que entra en el plano naranja. */
+  .opening { background: var(--papaya-bg); padding: 4.5cqi 6cqi 21cqi; }
+  .series, .signature {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqi;
+    white-space: nowrap;
+    font: 400 3.7cqi/1.1 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .045em;
+  }
+  .series { border-bottom: .3cqi solid; padding-bottom: 3cqi; }
+  .series svg { width: 13cqi; }
+  h1 {
+    margin-top: 4cqi;
+    font-size: 12.8cqi;
+    letter-spacing: -.055em;
+    line-height: .95;
+    text-wrap: balance;
+  }
+  .signal { background: var(--papaya-ink); position: relative; }
+  .signal svg { position: absolute; width: 100%; bottom: 0; }
+  .signature { background: var(--papaya-accent); padding-inline: 6cqi; }
+  .signature img { width: 42cqi; }
+</style>

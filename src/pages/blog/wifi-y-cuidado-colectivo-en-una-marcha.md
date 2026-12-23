@@ -1,6 +1,7 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
 title: Qué nos dice el Wi-Fi en una marcha
+cover: signal
 description: Qué indica que un celular busque una red Wi-Fi y cómo documentar un incidente cuidando a quienes participan en la marcha.
 technical: wifi-y-cuidado-colectivo-en-una-marcha
 ---

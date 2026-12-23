@@ -24,6 +24,14 @@ npm.cmd run preview
 
 Astro genera el sitio estático en `dist/`. No se versionan `dist/`, `.astro/` ni `node_modules/`.
 
+### Portada editorial 4:5 · piloto
+
+`cover: signal` activa el motivo de ondas en el artículo de Wi-Fi. El título del
+Markdown es el único `h1` y forma parte de `src/components/EditorialCover.astro`.
+El artículo sin `cover` conserva su cabecera habitual. Para revisar la pieza, abre
+`/blog/wifi-y-cuidado-colectivo-en-una-marcha/` en la previsualización. Pasa la
+URL local completa a `npm run render:cover -- <URL>` desde `production`.
+
 ## Desarrollo codespaces
 
 ```
