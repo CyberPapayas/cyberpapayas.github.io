@@ -24,6 +24,18 @@ npm.cmd run preview
 
 Astro genera el sitio estático en `dist/`. No se versionan `dist/`, `.astro/` ni `node_modules/`.
 
+## Desarrollo codespaces
+
+```
+nvm install 24
+gh repo clone CyberPapayas/brand ../brand
+gh repo clone CyberPapayas/production ../production
+(cd ../brand && npm pack)            # Debe generar cyberpapayas-brand-0.5.3.tgz
+(cd ../production && npm pack)       # Debe generar cyberpapayas-production-0.1.2.tgz
+npm ci
+npm run dev -- --host 0.0.0.0
+``` 
+
 ## Paquete `@cyberpapayas/brand`
 
 El sitio consume el paquete privado de identidad visual y verbal CyberPapayas.
