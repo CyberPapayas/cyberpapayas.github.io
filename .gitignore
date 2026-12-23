@@ -13,3 +13,4 @@ dist/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+.memsearch/
