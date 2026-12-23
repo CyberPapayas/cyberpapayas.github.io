@@ -1,0 +1,28 @@
+{
+  "name": "CyberPapayas · Astro",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "CyberPapayas/brand": {
+          "permissions": { "contents": "read" }
+        },
+        "CyberPapayas/production": {
+          "permissions": { "contents": "read" }
+        }
+      }
+    }
+  },
+  "postCreateCommand": [
+    "bash",
+    "-ec",
+    "for pkg in brand production; do version=$(node -p 'require(\"./package-lock.json\").packages[\"node_modules/@cyberpapayas/\" + process.argv[1]].version' \"$pkg\"); mkdir -p \"../$pkg\"; gh release download \"v$version\" --repo \"CyberPapayas/$pkg\" --pattern \"cyberpapayas-$pkg-$version.tgz\" --dir \"../$pkg\" --clobber; done; npm ci"
+  ],
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "CyberPapayas · Astro" }
+  }
+}
