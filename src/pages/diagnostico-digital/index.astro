@@ -1,153 +1,127 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import Questionnaire from '../../components/Questionnaire.astro';
-import { diagnosticVersion } from '../../data/diagnostic-version';
-
-const title = 'Diagnóstico digital — CyberPapayas';
-const description = 'Identifica qué necesitas proteger, qué amenazas podrían afectarte y cómo cuidar de ti y de las personas que te rodean.';
-const steps = [
-  {
-    title: 'Identifica qué necesitas proteger',
-    description: 'Selecciona las actividades que realizas y el tipo de información que manejas. Así podrás identificar qué necesitas cuidar y qué amenazas podrían afectarte.',
-  },
-  {
-    title: 'Revisa qué podría estar expuesto',
-    description: 'Responde preguntas sobre cómo usas tus cuentas, dispositivos y archivos para identificar posibles debilidades.',
-  },
-  {
-    title: 'Evalúa tus riesgos',
-    description: 'Valora del 1 al 5 cuánto te importa proteger cada recurso y qué tan probable consideras cada situación de riesgo.',
-  },
-  {
-    title: 'Consulta tu Manual de cibercuidados',
-    description: 'Encuentra recomendaciones según tus respuestas para reducir la exposición y saber cómo actuar si ocurre un incidente.',
-  },
-];
+import { pilot } from '../../lib/diagnostic/knowledge';
+const description = 'Identifica qué necesitas proteger y explora por qué canales podría quedar expuesto.';
 ---
-
-<SiteLayout {title} {description}>
+<SiteLayout title="Diagnóstico digital — CyberPapayas" {description}>
   <div class="shell diagnosis">
-    <div id="welcome">
-    <section class="opening" aria-labelledby="diagnosis-title">
-      <div class="opening-copy">
-        <h1 id="diagnosis-title">Diagnóstico digital</h1>
-        <p><strong>v{diagnosticVersion}</strong></p>
-        <p>{description} En cuatro pasos podrás construir tu <strong>Manual de cibercuidados personalizado</strong>.</p>
-        <button class="start" type="button" id="begin" hidden>Comenzar mi diagnóstico →</button>
-        <noscript>Activa JavaScript para hacer el diagnóstico en tu navegador.</noscript>
-        <a class="text-link" href="#como-funciona">Ver cómo funciona ↓</a>
-        <a class="text-link" href="/cda/">Consultar el catálogo de activos</a>
-        <a class="text-link" href="/cdw/">Consultar el catálogo de debilidades</a>
-        <a class="text-link" href="/cdc/">Consultar el catálogo de contramedidas</a>
-      </div>
-      <div class="motif" aria-hidden="true"><i></i><i></i><i></i></div>
-    </section>
-
-    <section class="flow" aria-labelledby="como-funciona">
-      <h2 id="como-funciona" tabindex="-1">Cómo funciona</h2>
-      <ol class="steps">
-        {steps.map(({ title, description }) => (
-          <li>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-
-    <div class="notes">
-      <section aria-labelledby="before-title">
-        <h2 id="before-title">Antes de comenzar</h2>
-        <p>Puedes usar el diagnóstico sin conocimientos técnicos.</p>
-        <ul>
-          <li>Selecciona todas las actividades o perfiles que te correspondan.</li>
-          <li>Responde según lo que haces hoy. Puedes elegir «No sé» si tienes dudas.</li>
-          <li>Evita compartir nombres, contraseñas o información confidencial.</li>
-        </ul>
-      </section>
-      <section class="privacy" aria-labelledby="privacy-title">
-        <h2 id="privacy-title">Tu privacidad</h2>
-        <p>El diagnóstico usa reglas fijas en tu navegador, sin registro ni inteligencia artificial. Tus respuestas se mantienen en memoria. Al salir o recargar se borran. Si guardas una copia del manual, quedará en el dispositivo que elijas.</p>
-      </section>
-    </div>
-
-    </div>
-    <Questionnaire />
-    <section class="help" aria-labelledby="help-title">
+    <header>
       <div>
-        <h2 id="help-title">¿Ya estás enfrentando un incidente digital?</h2>
-        <p>Si perdiste acceso a una cuenta, recibes amenazas o sospechas que te están vigilando, consulta el Kit de Primeros Auxilios Digitales.</p>
+        <p class="meta">CyberPapayas / Piloto experimental</p>
+        <h1>Diagnóstico digital</h1>
+        <p>{description} Esta versión no calcula riesgos.</p>
       </div>
-      <a class="text-link" href="https://digitalfirstaid.org/es/">Necesito ayuda ahora <span aria-hidden="true">↗</span></a>
+      <aside>
+        <strong>Tu información se queda aquí.</strong>
+        <p>Descargamos catálogos públicos de <a href={pilot}>Civil Digital Defense Commons</a>.
+          Tus respuestas se mantienen en memoria y se borran al recargar.</p>
+      </aside>
+    </header>
+    <noscript>Activa JavaScript para explorar los catálogos.</noscript>
+    <div id="loading" hidden>
+      <p role="status"></p>
+      <button id="retry" hidden>Volver a intentar</button>
+    </div>
+    <section id="journey" hidden aria-labelledby="question">
+      <ol class="progress" aria-label="Etapas del diagnóstico">
+        {['Perfil','Actividades','Activos','Superficie'].map((label,i) =>
+          <li><span>0{i+1}</span> {label}</li>)}
+      </ol>
+      <h2 id="question" tabindex="-1"></h2>
+      <p id="hint"></p>
+      <div id="options"></div>
+      <section id="surface" hidden aria-label="Explorar canales">
+        <div class="actions">
+          <button id="layout"></button>
+          <button id="review" aria-pressed="false">Revisar modelo</button>
+          <button id="download" hidden>Exportar revisión JSON</button>
+        </div>
+        <p id="mode"></p>
+        <p id="summary" class="meta" aria-live="polite"></p>
+        <div id="grid"></div>
+      </section>
+      <div class="actions controls">
+        <button id="back">← Volver</button>
+        <span id="count" aria-live="polite"></span>
+        <button class="primary" id="next">Continuar →</button>
+        <button id="restart" hidden>Reiniciar</button>
+      </div>
     </section>
+    <dialog aria-labelledby="pair-title">
+      <form method="dialog">
+        <p class="meta" id="pair-id"></p>
+        <h2 id="pair-title"></h2>
+        <p id="asset-description"></p>
+        <p id="channel-description"></p>
+        <p id="evidence"></p>
+        <label for="answer" id="prompt"></label>
+        <select id="answer"></select>
+        <label id="notes" hidden>Observaciones sin datos personales
+          <textarea id="note" maxlength="600" rows="3"></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="cancel">Cancelar</button>
+          <button class="primary">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+    <footer>
+      <a href="https://digitalfirstaid.org/es/">Necesito ayuda ante un incidente ↗</a>
+      <a href="/cda/">Activos</a><a href="/cdw/">Debilidades</a><a href="/cdc/">Contramedidas</a>
+    </footer>
   </div>
 </SiteLayout>
-
-<style>
-  .diagnosis { padding-block: clamp(1.5rem, 5vw, 5rem); }
-  .opening, .notes, .help { display: grid; }
-  .opening { border-block: 2px solid var(--light-ink); }
-  .opening-copy { padding-block: clamp(1.5rem, 5vw, 4rem); }
-  h1 { font-size: clamp(2.8rem, 8vw, 7rem); line-height: .95; overflow-wrap: anywhere; }
-  h2 { font-size: clamp(1.65rem, 4vw, 2.9rem); line-height: 1.08; }
-  h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.12; }
-  p { max-width: 58ch; }
-  .opening-copy > p { margin-block-start: 1rem; }
-  .start {
-    display: block;
-    font-weight: var(--weight-subheading);
-    border: 0;
-    cursor: pointer;
-    min-height: 3rem;
-    margin-block: 1.3rem .35rem;
-    padding: .45rem .9rem;
-    background: var(--papaya-bg);
-    color: var(--papaya-ink);
-  }
-  .start:hover { text-decoration: underline; }
-  .motif {
-    position: relative;
-    min-height: 8rem;
-    overflow: hidden;
-    background: var(--dark-bg);
-    background-image: linear-gradient(var(--dark-rule) 1px, transparent 1px),
-      linear-gradient(90deg, var(--dark-rule) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-  }
-  .motif i {
-    position: absolute;
-    inset: 55% auto auto 57%;
-    width: min(28%, 10rem);
-    aspect-ratio: 1;
-    border: 2px solid var(--dark-ink);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-  }
-  .motif i:nth-child(2) { width: min(47%, 17rem); border-color: var(--papaya-bg); }
-  .motif i:nth-child(3) { width: min(67%, 24rem); }
-  .flow, .notes, .help { margin-block-start: clamp(1.75rem, 5vw, 4.5rem); }
-  .steps { margin-block-end: 0; padding-inline-start: 1.8rem; }
-  .steps li { padding: .9rem 0 .9rem .4rem; border-block-start: 1px solid var(--rule); }
-  .steps li::marker { font: 400 .9rem var(--font-mono); }
-  .steps p, .notes p, .help p { margin-block-start: .5rem; }
-  .notes { gap: 1.5rem; }
-  .notes ul { margin-block-end: 0; padding-inline-start: 1.25rem; }
-  .privacy { border-block-start: .3rem solid var(--papaya-bg); padding-block-start: .75rem; }
-  .help {
-    align-items: center;
-    gap: .75rem 1.5rem;
-    padding: clamp(1rem, 3vw, 2rem);
-    background: var(--dark-bg);
-    color: var(--dark-ink);
-  }
-  .help .text-link { justify-self: start; color: var(--papaya-bg); text-decoration: underline; }
-  @media print {
-    .help, :global(.site-header), :global(.site-footer) { display: none; }
-  }
-  @media (min-width: 48rem) {
-    .opening { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-    .opening-copy { padding-inline-end: 1.5rem; }
-    .notes, .help { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-    .help .text-link { justify-self: end; }
+<script>
+  import '../../lib/diagnostic/journey';
+</script>
+<style is:global>
+  .diagnosis {
+    padding-block: 2rem 4rem;
+    overflow-wrap: anywhere;
+    & header, & footer, & .actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
+    & header { border-top:2px solid; padding-block:1.5rem; justify-content:space-between; }
+    & header > div { flex: 2 1 32rem; }
+    & aside { flex:1 1 17rem; padding:1.25rem; background:var(--dark-bg); color:var(--dark-ink); }
+    & aside a {color:var(--papaya-bg)}
+    & .meta, & .progress { font: .87rem/1.4 var(--font-mono); }
+    & h1 {font-size:clamp(2.25rem,6vw,5rem);line-height:1;margin:.5rem 0 1rem}
+    & h2 {font-size:clamp(1.7rem,4vw,3rem);line-height:1.08;scroll-margin-top:1rem}
+    & p {max-width:65ch;margin-block:.5rem}
+    & .progress {display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0 0 2rem;padding:0}
+    & li {border-top:4px solid var(--rule);padding:.5rem .15rem;font-size:clamp(.64rem,2.6vw,.92rem)}
+    & li span {display:block;font-size:1rem}
+    & li[aria-current] {background:var(--papaya-bg);color:var(--papaya-ink);border-color:currentColor}
+    & #options {display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+    & #options label {display:flex;gap:.75rem;align-items:flex-start;border:1px solid var(--rule);padding:1rem;cursor:pointer}
+    & #options label:has(:checked) {border-color:currentColor;box-shadow:inset 5px 0 var(--papaya-bg)}
+    & input {flex:none;width:1.25rem;height:1.25rem;accent-color:var(--light-ink)}
+    & small {display:block;margin-top:.35rem;color:var(--muted)}
+    & button, & select, & textarea {color:inherit;background:var(--light-bg);font:inherit;border:1px solid;padding:.6rem .8rem;min-height:46px;cursor:pointer}
+    & select, & textarea {width:100%;margin-block:.5rem}
+    & textarea {cursor:text}
+    & button:disabled {cursor:not-allowed;color:var(--muted);border-color:var(--rule)}
+    & button:enabled:hover {text-decoration:underline}
+    & .primary, & button[aria-pressed=true], & button.marked {background:var(--papaya-bg);color:var(--papaya-ink)}
+    & .actions {margin-block:1rem;gap:.6rem}
+    & .controls {border-top:1px solid var(--rule);padding-top:1rem}
+    & .controls .primary, & #restart {margin-left:auto}
+    & #grid {overflow:auto;max-height:72vh;margin-top:1rem}
+    & table {width:100%;border-spacing:0;font-size:.93rem}
+    & th, & td {padding:.35rem;min-width:10rem;text-align:left}
+    & th {position:sticky;background:var(--dark-bg);color:var(--dark-ink);z-index:1}
+    & th small {color:inherit}
+    & th[scope=row] {left:0;min-width:7rem}
+    & th[scope=col] {top:0}
+    & th:first-child[scope=col] {left:0;z-index:2;min-width:7rem}
+    & td button {width:100%}
+    & #grid button {scroll-margin:7rem 0 1rem 12rem}
+    & #grid :focus-visible {outline-offset:-4px}
+    & #grid article {border-top:2px solid;padding-block:.8rem}
+    & article button {display:block;width:100%;text-align:left;margin-top:.5rem}
+    & dialog {width:min(32rem,94%);background:var(--light-bg);color:var(--light-ink);padding:1.35rem;border:2px solid}
+    & dialog h2 {font-size:1.75rem}
+    & dialog::backdrop {background:rgb(0 0 0 / .6)}
+    & footer {border-top:2px solid;padding-top:1rem;margin-top:2rem}
+    & footer a:first-child {margin-right:auto}
   }
 </style>
